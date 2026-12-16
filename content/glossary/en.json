@@ -1,0 +1,257 @@
+{
+ "chislo": {
+  "term": "number",
+  "def": "A number tells how many of something there are. Three apples: the number 3. Five fingers on a hand: the number 5. There are lots of numbers: 1, 2, 3, 4, 5 and on and on.",
+  "example": "How many ears do you have? The number 2."
+ },
+ "cifra": {
+  "term": "digit",
+  "def": "Digits are the symbols we use to write numbers, like letters are used to write words. There are only ten digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.",
+  "example": "The number 13 is written with two digits: 1 and 3."
+ },
+ "odnoznachnoe": {
+  "term": "one-digit number",
+  "def": "A number written with just one digit. The one-digit numbers are 0 to 9.",
+  "example": "5 and 9 are one-digit numbers: each has one digit."
+ },
+ "dvuznachnoe": {
+  "term": "two-digit number",
+  "def": "A number written with two digits. For example 10, 13, 27.",
+  "example": "13 is written with the digits 1 and 3, so 13 is a two-digit number."
+ },
+ "edinica": {
+  "term": "ones",
+  "def": "Ones are single things, one by one. One stick is one one. Five loose sticks are 5 ones.",
+  "example": "In 13 there is one ten and 3 ones: three sticks lie loose, away from the bundle."
+ },
+ "desyatok": {
+  "term": "ten (a group of ten)",
+  "def": "A ten is 10 things together. 10 sticks tied with a rubber band make one ten. A ten is handy: counting bundles is faster than counting sticks one by one.",
+  "example": "In 13 there is one ten and 3 more ones."
+ },
+ "cifry-v-chisle": {
+  "term": "what the digits in a number mean",
+  "def": "In a number with two digits, the left digit tells how many tens there are. The right digit tells how many ones. So 13 means one ten and three ones.",
+  "example": "In 16 the digit 1 is one ten and the digit 6 is six ones."
+ },
+ "chisla-do-20": {
+  "term": "numbers up to 20",
+  "def": "The numbers from 0 to 20. In this topic we only work with these.",
+  "example": "15 and 8 are within 20, but 45 is not."
+ },
+ "chast": {
+  "term": "part",
+  "def": "A part is a piece of a whole. If a chocolate bar is broken into two pieces, each piece is a part. Numbers work the same way: a number can be split into parts.",
+  "example": "5 sweets lie on two plates: 2 on one and 3 on the other. 2 and 3 are parts of 5."
+ },
+ "razlozhit": {
+  "term": "split a number into parts",
+  "def": "This means dividing a number into two parts that put back together make the number again. There are no more and no fewer things: we just sorted them into two piles.",
+  "example": "Split 6 into 1 and 5: 6 = 1 + 5. Check: 1 and 5 together make 6."
+ },
+ "sostav-chisla": {
+  "term": "number bond",
+  "def": "A number bond shows which two parts a number is made of. The same number can be made in different ways.",
+  "example": "A number bond for 7: 3 and 4, because 3 + 4 = 7. Another way to make 7 is 2 and 5."
+ },
+ "para-do-10": {
+  "term": "pair that makes 10",
+  "def": "Two numbers that together make exactly 10. There are not many of them, and it helps to know them by heart.",
+  "example": "9 and 1, 8 and 2, 7 and 3, 6 and 4, 5 and 5. Every pair makes 10 together."
+ },
+ "dopolnit-do-10": {
+  "term": "make up to 10",
+  "def": "Find how many more a number needs to become exactly 10. To check, use your fingers: how many more do you need?",
+  "example": "Make 8 up to 10. It needs 2 more, because 8 + 2 = 10."
+ },
+ "rovno": {
+  "term": "exactly",
+  "def": "Exactly 10 means not more and not less, just ten.",
+  "example": "A full ten frame has exactly 10 counters."
+ },
+ "ostavshayasya-chast": {
+  "term": "the part that is left",
+  "def": "What is still left after a part has been taken. You took one piece of the chocolate bar: the rest is the part that is left.",
+  "example": "5 = 2 + 3. If 2 are already taken, the part that is left is 3."
+ },
+ "znak": {
+  "term": "sign (+, −, =)",
+  "def": "A sign is a little symbol that tells you what to do or what you get. + says add, − says take away, = says the same amount.",
+  "example": "In 5 + 3 = 8 you can see two signs: plus and equals."
+ },
+ "slozhenie": {
+  "term": "addition",
+  "def": "Addition is when you put some things together with others and count how many there are in all. “Add” means “find how many altogether”.",
+  "example": "3 sweets and 2 more sweets. Add: 3 + 2 = 5."
+ },
+ "pribavit": {
+  "term": "add (to)",
+  "def": "To add means to put some more. There were a few, we put more, now there are more.",
+  "example": "Add 3 to 5: there were 5, we put 3 more, now there are 8."
+ },
+ "plyus": {
+  "term": "plus",
+  "def": "Plus is the sign +. It says: put more.",
+  "example": "We read 5 + 3 as “five plus three”."
+ },
+ "slagaemoe": {
+  "term": "addend",
+  "def": "Addends are the numbers we add together. They stand on both sides of the plus.",
+  "example": "In 8 + 5 the addends are 8 and 5. The first addend is 8, the second is 5."
+ },
+ "summa": {
+  "term": "sum (total)",
+  "def": "The sum is what you get when numbers are added. It is the answer to an addition.",
+  "example": "In 8 + 5 = 13 the sum is 13."
+ },
+ "ravno": {
+  "term": "equals",
+  "def": "The sign = means “the same amount”. Both sides have the same quantity, like a balance with both pans level. It does not mean “the answer comes next”.",
+  "example": "5 + 3 = 8 is read “five plus three equals eight”. 5 + 3 and 8 are the same amount."
+ },
+ "vychitanie": {
+  "term": "subtraction",
+  "def": "Subtraction is when you take some things away and count how many are left.",
+  "example": "There were 7 apples and 2 were taken away. Subtract: 7 − 2 = 5."
+ },
+ "otnyat": {
+  "term": "take away (subtract)",
+  "def": "To take away means to remove a part. There were many, we removed some, fewer are left.",
+  "example": "Take 2 away from 9: there were 9, we removed 2, 7 are left."
+ },
+ "minus": {
+  "term": "minus",
+  "def": "Minus is the sign −. It says: take away.",
+  "example": "We read 9 − 4 as “nine minus four”."
+ },
+ "umenshaemoe": {
+  "term": "the number you start with (minuend)",
+  "def": "The number you take away from. A part is removed from it. It stands before the minus.",
+  "example": "In 13 − 5 the number we start with is 13: we remove from thirteen."
+ },
+ "vychitaemoe": {
+  "term": "the number you take away (subtrahend)",
+  "def": "The number that is taken away. It tells how many to remove. It stands after the minus.",
+  "example": "In 13 − 5 the number we take away is 5."
+ },
+ "raznost": {
+  "term": "difference",
+  "def": "The difference is what you get after subtracting. It is the answer to a subtraction.",
+  "example": "In 13 − 5 = 8 the difference is 8."
+ },
+ "ostalos": {
+  "term": "how many are left",
+  "def": "The question of how many things have not been removed. There were some, a part was taken, and those still here are “left”.",
+  "example": "There were 9 sweets and 4 were eaten. 5 are left."
+ },
+ "primer": {
+  "term": "calculation",
+  "def": "In maths a calculation is a short line with numbers where you need to find the answer.",
+  "example": "8 + 5 = ? is a calculation. The answer is 13."
+ },
+ "reshit": {
+  "term": "solve",
+  "def": "To solve a calculation or a problem means to find the answer.",
+  "example": "Solve 6 + 2. The answer is 8."
+ },
+ "otvet": {
+  "term": "answer",
+  "def": "The answer is the number we find when we solve a calculation or a problem.",
+  "example": "In 6 + 2 the answer is 8."
+ },
+ "zadacha": {
+  "term": "word problem",
+  "def": "A word problem is a little story with numbers and a question at the end. You work out what to do and find the answer.",
+  "example": "Mia has 4 balloons and is given 3 more. How many balloons? Answer: 7."
+ },
+ "deistvie": {
+  "term": "step (operation)",
+  "def": "An operation is what we do with numbers: add or take away.",
+  "example": "In 9 + 4 − 3 there are two operations: first add, then take away."
+ },
+ "proverka": {
+  "term": "check",
+  "def": "A check is a way to make sure the answer is right. We do the opposite: if we added, we take away, and the other way round. If we get back to where we started, the answer is right.",
+  "example": "13 − 5 = 8. Check: 8 + 5 = 13. It matches, so it is right."
+ },
+ "kvadratik": {
+  "term": "box (missing number)",
+  "def": "In a sum a box means “a number is hiding here”. You need to work out which one.",
+  "example": "7 + □ = 10. The number hiding in the box is 3."
+ },
+ "neizvestnoe-slagaemoe": {
+  "term": "missing addend",
+  "def": "An addend we do not know yet. A box is drawn in its place, and we have to find it.",
+  "example": "In 8 + □ = 13 the box is the missing addend. It is 5."
+ },
+ "perekhod": {
+  "term": "crossing ten (bridging ten)",
+  "def": "This is when counting takes you past the number 10. Picture a staircase: you walk up the steps and go past step number 10.",
+  "example": "8 + 5: start at 8, go past 10 and arrive at 13. That is crossing ten. But 8 + 1 = 9 is not: we did not reach 10."
+ },
+ "desyatiramka": {
+  "term": "ten frame",
+  "def": "A frame of 10 squares in two rows of five. You put one counter in each square. When all 10 squares are filled, the frame is full.",
+  "example": "Put 8 counters in a ten frame: two squares stay empty."
+ },
+ "fishka": {
+  "term": "counter",
+  "def": "A counter is a small round thing: a button, a bottle top, a cardboard circle. One counter stands for one thing.",
+  "example": "8 counters in the frame is the number 8."
+ },
+ "polnaya-ramka": {
+  "term": "full and empty frame",
+  "def": "The frame is full when all 10 squares are filled. It is empty when there is no counter in it.",
+  "example": "A full frame has 10 counters, an empty one has none."
+ },
+ "nol": {
+  "term": "zero",
+  "def": "Zero is the number for “nothing”. It tells us there are no things at all.",
+  "example": "You took all the sticks away and 0 are left."
+ },
+ "chislovaya-pryamaya": {
+  "term": "number line",
+  "def": "A line where numbers stand in order: 0, 1, 2, 3 and on. You can hop along it like stepping stones over a stream. Going right the numbers grow, going left they get smaller.",
+  "example": "A hop from 8 to 10 of length 2, then a hop from 10 to 13 of length 3."
+ },
+ "dvoynyashki": {
+  "term": "doubles",
+  "def": "A double is a sum where both numbers are the same. They are easy to remember.",
+  "example": "6 + 6 = 12 and 7 + 7 = 14 are doubles."
+ },
+ "schet-vpered": {
+  "term": "count on",
+  "def": "Start from the bigger number and say the numbers in order. Say as many numbers as you are adding. Do not say the starting number.",
+  "example": "9 + 3: ten, eleven, twelve. We said three numbers, so the answer is 12."
+ },
+ "schet-nazad": {
+  "term": "count back",
+  "def": "Start from the number you take away from and say the numbers in reverse order. Say as many numbers as you are taking away.",
+  "example": "13 − 2: twelve, eleven. The answer is 11."
+ },
+ "bolshe-menshe": {
+  "term": "more and fewer",
+  "def": "More means there are lots. Fewer means there are not many. Of 9 and 4, the number 9 is bigger and 4 is smaller.",
+  "example": "There were 5 sweets, now there are 8: there are more. There were 8, now 5: there are fewer."
+ },
+ "sleva-napravo": {
+  "term": "left to right",
+  "def": "We read and work out sums in order, like words in a book: from the left edge to the right.",
+  "example": "9 + 4 + 3: first 9 + 4, then add 3 to the answer."
+ },
+ "krugloe-chislo": {
+  "term": "round number",
+  "def": "A round number ends in zero: 10, 20, 30, 40. It is that many tens and no loose ones.",
+  "example": "40 is 4 tens and 0 ones."
+ },
+ "zvezdochka": {
+  "term": "star challenge",
+  "def": "A harder problem. Try it when the rest feels easy. If it does not work out, that is fine: you can come back later.",
+  "example": "A star ★ challenge: find all the pairs of cards that add up to 15."
+ },
+ "peremestit": {
+  "term": "move over",
+  "def": "To move over means to take a thing from one pile and put it in another. There are no more and no fewer things because of it.",
+  "example": "We moved 2 counters from the blue pile into the frame. There are still the same number of counters in all."
+ }
+}

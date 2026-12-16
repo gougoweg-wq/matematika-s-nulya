@@ -1,0 +1,25 @@
+---
+// Термин в тексте: <Term id="desyatok">десятка</Term>. Нажал или навёл: всплывает объяснение.
+import { entry, langOf } from '../../lib/glossary';
+import { url } from '../../lib/site';
+interface Props { id: string }
+const lang = langOf(Astro.url);
+const e = entry(Astro.props.id, lang);
+---
+<span class="term" tabindex="0"><slot /><span class="term-pop" role="tooltip"><b>{e.term}</b> {e.def}{e.example && <em> {e.example}</em>} <a href={url(`${lang}/slovar/#${Astro.props.id}`)}>→</a></span></span>
+<script>
+  // Подсказка не должна вылезать за край экрана (телефон).
+  const fit = (el: Element) => {
+    const pop = el.querySelector<HTMLElement>('.term-pop');
+    if (!pop) return;
+    pop.style.left = '0px';
+    const r = pop.getBoundingClientRect();
+    const over = r.right - (document.documentElement.clientWidth - 8);
+    if (over > 0) pop.style.left = `${-Math.min(over, r.left - 8)}px`;
+  };
+  document.querySelectorAll('.term').forEach((el) => {
+    el.addEventListener('mouseenter', () => fit(el));
+    el.addEventListener('focusin', () => fit(el));
+    el.addEventListener('pointerdown', () => fit(el));
+  });
+</script>

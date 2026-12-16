@@ -36,7 +36,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
-   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $2$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $4$ twice. $4$ of the $6$ is already gone, so only $2$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left."
   },
@@ -121,7 +121,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $1$ from ten.",
-   "sub-plus-rest": "The leftover $1$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $1$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $6$ twice. $6$ of the $7$ is already gone, so only $1$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left."
   }
@@ -140,7 +140,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $3$ from ten.",
-   "sub-plus-rest": "The leftover $3$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $3$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $2$ twice. $2$ of the $5$ is already gone, so only $3$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $12$ to leave 10? Then take away what is left."
   }
@@ -160,7 +160,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
-   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $2$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $7$ twice. $7$ of the $9$ is already gone, so only $2$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $17$ to leave 10? Then take away what is left.",
    "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
@@ -252,7 +252,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
-   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $2$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $1$ twice. $1$ of the $3$ is already gone, so only $2$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $11$ to leave 10? Then take away what is left."
   }
@@ -271,7 +271,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $1$ from ten.",
-   "sub-plus-rest": "The leftover $1$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $1$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $4$ twice. $4$ of the $5$ is already gone, so only $1$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left."
   }
@@ -290,7 +290,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
-   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $2$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $6$ twice. $6$ of the $8$ is already gone, so only $2$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left."
   }
@@ -330,7 +330,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
-   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $2$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $12$ to leave 10? Then take away what is left.",
    "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
   }
@@ -513,7 +513,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $4$ from ten.",
-   "sub-plus-rest": "The leftover $4$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $4$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left.",
    "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
   }
@@ -533,7 +533,7 @@
   ],
   "mistakes": {
    "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $3$ from ten.",
-   "sub-plus-rest": "The leftover $3$ must be taken away from ten, not added to it. We are subtracting.",
+   "sub-plus-rest": "The $3$ that is left must be taken away from ten, not added to it. We are subtracting.",
    "minus-units-again": "You took away $6$ twice. $6$ of the $9$ is already gone, so only $3$ is left to take away.",
    "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left.",
    "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."

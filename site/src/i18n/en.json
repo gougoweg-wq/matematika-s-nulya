@@ -61,5 +61,8 @@
   "trainer.sub": "Endless questions. The timer is generous and can be paused.",
   "footer": "Maths from Zero RTS · free for students and teachers",
   "topic.before.none": "You can start right away",
-  "topic.after.none": "Next come topics of later grades"
+  "topic.after.none": "Next come topics of later grades",
+  "glossary.title": "Glossary",
+  "glossary.sub": "Every word used in the topics, with a simple explanation and an example.",
+  "nav.glossary": "Glossary"
 }

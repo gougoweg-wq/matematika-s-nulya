@@ -140,3 +140,21 @@ footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 22px
 
 summary.kicker { list-style: none; cursor: pointer; }
 summary.kicker::-webkit-details-marker { display: none; }
+
+/* Термины и словарик */
+.term { position: relative; border-bottom: 2px dotted var(--violet); cursor: help; outline: none; }
+.term:focus-visible { background: var(--violet-soft); border-radius: 4px; }
+.term-pop { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 6px); width: min(280px, 78vw);
+  background: var(--ink); color: #fff; font-size: 14px; line-height: 1.45; padding: 10px 12px; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(4, 7, 37, .25); font-weight: 400; }
+.term-pop b { color: var(--lime); }
+.term-pop em { display: block; margin-top: 4px; color: var(--violet-line); font-style: normal; }
+.term-pop a { color: var(--lime); }
+.term:hover .term-pop, .term:focus .term-pop, .term:focus-within .term-pop { display: block; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.word { background: #fff; border: 1px solid var(--violet-line); border-radius: var(--radius); padding: 14px 16px; }
+.word dt { font-family: var(--font-head); font-weight: 600; color: var(--violet); margin-bottom: 6px; }
+.word dd { margin: 0; }
+.word .ex { display: block; margin-top: 6px; color: var(--muted); }
+.word:target { outline: 3px solid var(--lime); }
+@media print { .term { border-bottom: 0; } .term-pop { display: none !important; } .word { break-inside: avoid; } }

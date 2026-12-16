@@ -1,0 +1,10 @@
+---
+// Блок «Слова этой темы»: <Words ids="desyatok,edinicy,slagaemoe" />
+import { entry, langOf } from '../../lib/glossary';
+interface Props { ids: string }
+const lang = langOf(Astro.url);
+const list = Astro.props.ids.split(',').map((s) => s.trim()).filter(Boolean).map((id) => ({ id, ...entry(id, lang) }));
+---
+<dl class="words">
+  {list.map((w) => <div class="word"><dt>{w.term}</dt><dd>{w.def}{w.example && <span class="ex">{w.example}</span>}</dd></div>)}
+</dl>

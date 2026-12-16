@@ -25,6 +25,7 @@ const other = LANGS.filter((l) => l !== lang);
         <div class="wrap">
           <a class="logo" href={url(`${lang}/`)}><span class="ltr" aria-label="RTS"><b>&gt;</b>[rts&gt;</span> {t(lang, 'site')}</a>
           <a href={url(`${lang}/trenazher/`)}>{t(lang, 'nav.trainer')}</a>
+          <a href={url(`${lang}/slovar/`)}>{t(lang, 'nav.glossary')}</a>
           <a href={url(`${lang}/poisk/`)}>{t(lang, 'nav.search')}</a>
           <button type="button" id="teacher-toggle" aria-pressed="false">{t(lang, 'nav.teacher')}</button>
           {altPath !== undefined && other.map((l) => <a href={url(`${l}/${altPath}`)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
