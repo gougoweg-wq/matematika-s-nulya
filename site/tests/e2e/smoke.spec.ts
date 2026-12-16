@@ -1,6 +1,6 @@
 // Смоук: тестовая тема открывается на 3 ширинах, без ошибок в консоли, PDF есть (ТЗ этап 1)
 import { test, expect } from '@playwright/test';
-const TOPIC = '/ru/tema/perehod-cherez-desyatok/';
+const TOPIC = 'ru/tema/perehod-cherez-desyatok/';
 for (const width of [360, 768, 1280]) {
   test(`тема на ширине ${width}`, async ({ page }) => {
     const errors: string[] = [];
@@ -16,7 +16,7 @@ for (const width of [360, 768, 1280]) {
   });
 }
 test('главная → программа → тема', async ({ page }) => {
-  await page.goto('/ru/');
+  await page.goto('ru/');
   await expect(page.locator('h1')).toBeVisible();
   await page.locator('summary', { hasText: 'Англия' }).click();
   await page.getByRole('link', { name: 'Year 1 (KS1)' }).click();
