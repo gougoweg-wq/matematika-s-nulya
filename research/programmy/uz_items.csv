@@ -1,0 +1,300 @@
+program,grade_label,age,strand,code,topic_ru,topic_en,source_url
+uz,1 sinf / 1 кл.,7,logic,ч.1 ур.1-3,"Свойства предметов, сходство и различие, расположение предметов (слева, справа, над, под)","Properties of objects, similarity and difference, position",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,"ч.1 ур.4,10",Счёт предметов,Counting objects,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,geometry,ч.1 ур.5,Плоские и объёмные фигуры,Flat and solid shapes,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,logic,ч.1 ур.6,Последовательность во времени,Sequence in time,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,logic,ч.1 ур.7-8,"Группы предметов, сравнение групп","Groups of objects, comparing groups",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.1 ур.9,Числа от 1 до 10,Numbers 1 to 10,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.1 ур.11-12,Сложение и вычитание (первое знакомство),Addition and subtraction (introduction),https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.1 ур.13,Сравнение чисел,Comparing numbers,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.1 ур.14-18,Числа и цифры 1-5,Numbers and digits 1 to 5,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.1 ур.21-25,"Числа и цифры 6, 7, 8, 9 и 0","Numbers and digits 6, 7, 8, 9 and 0",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.1 ур.26-29,"Число 10, натуральные числа, чётные и нечётные","Number 10, natural numbers, even and odd",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,geometry,ч.1 ур.30-31,"Точка, прямая и кривая линии, отрезок, ломаная","Point, straight and curved lines, segment, broken line",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.1 ур.32-37,"Компоненты сложения и вычитания, неизвестное слагаемое, уменьшаемое, вычитаемое, связь действий","Addends, minuend, subtrahend, unknown component, inverse relation",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.1 ур.38-41,"Переместительное свойство сложения, таблица сложения, сравнение выражений","Commutative property, addition table, comparing expressions",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.2 ур.42-49,"Числа от 11 до 20, запись в десятичной системе, сравнение","Numbers 11 to 20, place value, comparing",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,algebra,ч.2 ур.50-51,Скобки в выражениях,Brackets in expressions,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.2 ур.52-57,Сложение и вычитание однозначных чисел с переходом через десяток,Adding and subtracting single digits across ten,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.2 ур.58-62,"Круглые числа, числа 21-100, чтение и запись, сравнение двузначных","Round numbers, numbers 21 to 100, reading, writing, comparing",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.2 ур.63-68,Сложение и вычитание двузначных чисел,Adding and subtracting two-digit numbers,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,arithmetic,ч.2 ур.69-74,"Связь сложения и вычитания, многокомпонентное сложение, сочетательное свойство, составные выражения","Inverse relation, multi-term addition, associative property, compound expressions",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,word_problems,ч.3 ур.1-5,"Структура задачи, алгоритм решения, простые задачи","Parts of a word problem, solving algorithm, simple problems",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,word_problems,ч.3 ур.6-11,Задачи на нахождение целого и частей,Problems on finding the whole and parts,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,word_problems,ч.3 ур.14-21,"Задачи на увеличение и уменьшение числа, на сравнение","Increase, decrease and comparison problems",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,word_problems,ч.3 ур.22-26,"Составные задачи, недостающие данные, нестандартные задачи, задачи в два действия","Compound problems, missing data, non-standard, two-step problems",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,measures,ч.3 ур.30-34,"Длина: сантиметр, дециметр, измерение отрезков","Length: centimetre, decimetre, measuring segments",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,measures,ч.3 ур.35-42,"Масса и объём, единицы, величины и их свойства","Mass and volume, units, quantities and their properties",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,geometry,ч.4 ур.112-118,"Отрезок и его длина, ломаная, многоугольник, периметр","Segment and length, broken line, polygon, perimeter",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,geometry,ч.4 ур.119-125,"Прямоугольник и квадрат, угол, четырёхугольники, области и границы, равные фигуры","Rectangle and square, angle, quadrilaterals, regions, equal shapes",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,geometry,ч.4 ур.126-128,"Симметрия, фигуры с осями симметрии, объёмные фигуры","Symmetry, shapes with axes of symmetry, solid shapes",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,algebra,ч.4 ур.129-135,"Равенства и неравенства, числовые и буквенные выражения, свойства действий","Equalities and inequalities, numeric and letter expressions, properties of operations",https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,number,ч.4 ур.136,Римские цифры,Roman numerals,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,1 sinf / 1 кл.,7,algebra,ч.4 ур.137-140,Уравнения и решение задач уравнением,Equations and solving problems by equations,https://infoedu.uz/darsliklar/1/1-sinf-matematika
+uz,2 sinf / 2 кл.,8,number,ч.1 ур.1-8,"Повторение: числа до 100, сложение и вычитание","Review: numbers to 100, addition and subtraction",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.1 ур.9-18,"Сложение и вычитание круглых чисел и с переходом (31+9, 30-7, 21+39, 50-22)",Adding and subtracting round numbers and with regrouping,https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.1 ур.19-26,"Сложение и вычитание с переходом через разряд (25+6, 43-7, 28+14)","Addition and subtraction with regrouping (25+6, 43-7, 28+14)",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.1 ур.27-32,"Сложение и вычитание в столбик, свойства сложения","Column addition and subtraction, properties of addition",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.1 ур.33-37,"Приёмы устного счёта, вычитание суммы из числа и числа из суммы","Mental strategies, subtracting a sum",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,word_problems,ч.1 ур.38-41,Решение задач и практические задания,Word problems and practical tasks,https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,number,ч.2 ур.42-49,"Сотня, трёхзначные числа: названия, запись, сравнение","Hundreds, three-digit numbers: names, writing, comparing",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.2 ур.50-56,"Сложение и вычитание трёхзначных чисел, сложение нескольких чисел в столбик","Adding and subtracting three-digit numbers, column addition of several numbers",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,measures,ч.2 ур.58-62,"Метр, дециметр, сантиметр, миллиметр","Metre, decimetre, centimetre, millimetre",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,geometry,ч.2 ур.63,"Длина ломаной, периметр многоугольника","Length of a broken line, perimeter of a polygon",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,algebra,ч.2 ур.64-68,"Связь сложения и вычитания, обратные операции, уравнения",Inverse operations and equations,https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,measures,ч.2 ур.69-73,"Часы и минуты, вычисления со временем","Hours and minutes, time calculations",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,"ч.3 (начало, до ур.98; оглавление частично)","Смысл умножения и деления, умножение и деление на 2 и 3","Meaning of multiplication and division, tables of 2 and 3",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.3 ур.99-104,"Умножение и деление на 4 и 5, увеличение и уменьшение в несколько раз","Tables of 4 and 5, several times more or fewer",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.3 ур.105-112,"Умножение и деление на 6, 7, 8, 9","Tables of 6, 7, 8, 9",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.3 ур.113-116,"Таблица умножения, связь умножения и деления, делители и кратные","Multiplication table, inverse relation, divisors and multiples",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.4 ур.117-120,"Свойства умножения, свойства нуля и единицы","Properties of multiplication, zero and one",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,algebra,ч.4 ур.121-125,"Выражения в два действия, порядок действий","Two-step expressions, order of operations",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,algebra,ч.4 ур.126-128,Уравнения,Equations,https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.4 ур.130-133,"Умножение и деление на 10 и 100, тысяча, километр","Multiplying and dividing by 10 and 100, thousand, kilometre",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,arithmetic,ч.4 ур.134-142,"Умножение и деление круглых чисел, умножение суммы на число, распределительное свойство, умножение двузначного","Round numbers, distributive property, multiplying two-digit numbers",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,geometry,ч.4 ур.143-146,"Объёмные фигуры, объём фигур, окружность и круг","Solid shapes, volume of shapes, circle and disc",https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,2 sinf / 2 кл.,8,logic,ч.2-4,Логические задачи в конце частей,Logic problems closing each part,https://infoedu.uz/darsliklar/2/2-sinf-matematika
+uz,3 sinf / 3 кл.,9,number,ч.1 ур.1-9,"Повторение: числа до 1000, длина, умножение, свойства 0 и 1, время, прямоугольник","Review: numbers to 1000, length, multiplication, 0 and 1, time, rectangle",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,number,ч.1 ур.10-15,"Многозначные числа, позиционная система счисления, чтение, запись, сравнение, разрядные слагаемые","Multi-digit numbers, place-value system, reading, comparing, expanded form",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.1 ур.16-22,Сложение и вычитание многозначных чисел,Adding and subtracting multi-digit numbers,https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.1 ур.23-25,"Умножение и деление на 10, 100, 1000, круглые числа","Multiplying and dividing by 10, 100, 1000, round numbers",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.1 ур.26-34,"Умножение на однозначное, двузначное и трёхзначное число, нули в середине","Multiplication by one-, two- and three-digit numbers, zeros in the middle",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,word_problems,ч.1 ур.35-38,"Задачи, цена, количество, стоимость","Word problems, price, quantity, cost",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,measures,ч.1 ур.39,"Часы, минуты, секунды","Hours, minutes, seconds",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.2,"Деление суммы на число, деление двузначного на однозначное, остаток, деление с остатком","Dividing a sum, remainder, division with remainder",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.2,"Деление уголком, нули в частном и делимом, деление многозначных чисел","Long division, zeros, multi-digit division",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,arithmetic,ч.2,"Деление на двузначное и трёхзначное число уголком, делители и кратные","Long division by two- and three-digit numbers, divisors and multiples",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.2,"Деление отрезка на равные части, периметр прямоугольника и правильных фигур","Dividing a segment, perimeter of rectangle and regular shapes",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.2,"Площадь: свойства, нестандартные способы, площадь нестандартных фигур","Area: properties, non-standard methods",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,measures,ч.3,"Единицы массы, длины, площади, объёма и связи между ними","Units of mass, length, area, volume and conversions",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.3,"Параллелепипед и куб, длины рёбер, развёртки","Cuboid and cube, edge lengths, nets",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.3,"Круг и окружность, построение окружности, узоры, доли круга","Circle and disc, construction, patterns, parts of a circle",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,number,ч.3,"Доля числа, нахождение части числа",Fractions of a quantity,https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.3,Параллельные и перпендикулярные прямые,Parallel and perpendicular lines,https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,number,ч.3,"Координатный луч, сравнение чисел и сложение на числовом луче","Number ray, comparing and adding on the number line",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,algebra,ч.3,"Равенства и неравенства, простые и составные уравнения, упрощение уравнений","Equalities, inequalities, simple and compound equations",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.3,"Координатный угол, точки на плоскости, осевая симметрия","Coordinate angle, plotting points, axial symmetry",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,geometry,ч.4 ур.111-113,"Периметр правильных фигур, площадь прямоугольника и квадрата, объём прямоугольного параллелепипеда","Perimeter of regular shapes, area of rectangle and square, volume of cuboid",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,word_problems,ч.4 ур.117-120,"Задачи на движение: скорость, время, расстояние","Motion problems: speed, time, distance",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,word_problems,ч.4 ур.121-124,"Задачи на цену, количество, стоимость","Price, quantity, cost problems",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,word_problems,ч.4 ур.125-127,Задачи на производительность,Work-rate problems,https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,logic,ч.4 ур.128-135,"Множества, подмножества, принадлежность, диаграмма Эйлера-Венна, пересечение и объединение","Sets, subsets, Euler-Venn diagram, intersection and union",https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,3 sinf / 3 кл.,9,logic,ч.4 ур.136-137,Высказывания,Statements,https://infoedu.uz/darsliklar/3/3-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.1 ур.1-4,"Повторение: многозначные числа и действия, компоненты действий",Review: multi-digit numbers and operations,https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,word_problems,ч.1 ур.5-7,"Повторение: задачи на движение, формулы, производительность","Review: motion, formulas, work rate",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,algebra,ч.1 ур.8-11,"Повторение: уравнения и неравенства, координатный луч и угол, время, площадь и периметр","Review: equations, inequalities, coordinates, time, area, perimeter",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.1 ур.12-20,"Делители и кратные, признаки делимости на 10, 5, 2, 3, 9, 4","Divisors, multiples, divisibility tests for 10, 5, 2, 3, 9, 4",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,data_probability,ч.1 ур.21-26,"Множества и данные, способы представления данных, среднее арифметическое, частота","Sets and data, presenting data, mean, frequency",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.1 ур.27-29,"Параллельные и перпендикулярные прямые, координатный луч и угол","Parallel and perpendicular lines, coordinate ray and angle",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,data_probability,ч.1 ур.30-35,"Столбчатая и линейная диаграммы, графики","Bar charts, line charts, graphs",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,logic,ч.1 ур.36-39,"Диаграмма Венна, экологические задачи","Venn diagram, ecological problems",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,measures,ч.2 ур.41-45,"Числовой луч и шкала, расстояние от точки до 0 и между точками, движение точки по лучу","Number line and scale, distances, moving a point",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,word_problems,ч.2 ур.46-55,"Путь, время, скорость, встречное движение, движение вдогонку, движение с опозданием","Distance, time, speed, towards, chasing, delayed motion",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.2 ур.56-65,"Точные и приближённые значения, погрешность измерения, округление до десятков, сотен, с избытком и недостатком, оценка","Exact and approximate values, error, rounding, estimation",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,arithmetic,ч.2 ур.66-69,"Удобные способы вычислений, способы вычисления площади","Convenient calculation methods, area methods",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,arithmetic,ч.3 ур.72-73,Деление (углубление),Division (extension),https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.3 ур.74-78,"Доли и части, нахождение части числа, части величин","Fractions and parts, part of a quantity",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.3 ур.79-87,"Правильные и неправильные дроби, смешанные числа, дроби на числовом луче, выделение целой части, сравнение дробей","Proper, improper, mixed numbers, number line, comparing fractions",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,arithmetic,ч.3 ур.88-98,"Сложение и вычитание дробей и смешанных чисел, вычитание из единицы, с переходом через единицу",Adding and subtracting fractions and mixed numbers,https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,arithmetic,ч.3 ур.99-100,Умножение дроби на натуральное число,Multiplying a fraction by a whole number,https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.3 ур.101-107,"Десятичные дроби, разряды (десятые, сотые, тысячные), запись длины и массы десятичной дробью","Decimal fractions, place values, length and mass as decimals",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,number,ч.3 ур.108,Процент,Percent,https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.4 ур.109-112,Осевая и центральная симметрия,Axial and central symmetry,https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.4 ур.113-114,"Площадь нестандартных фигур, достраивание до прямоугольника","Area of irregular shapes, completing to a rectangle",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.4 ур.115-120,"Прямоугольный параллелепипед, призма, пирамида и их развёртки","Cuboid, prism, pyramid and nets",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.4 ур.121-126,"Круг и шар, цилиндр, конус и их развёртки","Disc and sphere, cylinder, cone and nets",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,4 sinf / 4 кл.,10,geometry,ч.4 ур.127-134,"Сравнение углов, градусная мера, измерение транспортиром, построение угла","Comparing angles, degrees, protractor, constructing angles",https://infoedu.uz/darsliklar/4/4-sinf-matematika
+uz,5 sinf / 5 кл.,11,number,1-я глава (ч.1),Натуральные числа до 1 000 000 и до 10 000 000,Whole numbers to 1 million and 10 million,https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,arithmetic,2 (ч.1),"Умножение и деление на 10, 100, 1000 и на десятки, сотни, тысячи","Multiplying and dividing by 10, 100, 1000 and by tens, hundreds, thousands",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,arithmetic,2 (ч.1),Порядок действий в выражениях без скобок и со скобками,Order of operations with and without brackets,https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,word_problems,2 (ч.1),"Текстовые задачи, задание «Подумай» (нестандартная задача)","Word problems, problem-solving task",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,number,3 (ч.1),"Деление как дробь, обыкновенная дробь в десятичную","Division as a fraction, fraction to decimal",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,arithmetic,3 (ч.1),Сложение и вычитание смешанных чисел,Adding and subtracting mixed numbers,https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,arithmetic,3 (ч.1),"Умножение дробей: на натуральное число, правильных и неправильных, смешанных","Multiplying fractions: by whole numbers, proper, improper, mixed",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,word_problems,3 (ч.1),"Часть остатка, текстовые задачи на дроби","Part of the remainder, fraction word problems",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,geometry,4 (ч.1),"Основание и высота треугольника, площадь треугольника","Base and height, area of a triangle",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,geometry,4 (ч.1),Площадь составных фигур из прямоугольников и треугольников,Area of composite shapes,https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,geometry,5 (ч.1),"Объём тел, рисование тел на трёхмерной и квадратной сетке","Volume of solids, drawing solids on grids",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,measures,5 (ч.1),"Объём в см³ и м³, объём прямоугольного параллелепипеда и куба, объём жидкости","Volume in cm3 and m3, cuboid, cube, liquids",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,number,6 (ч.1),"Понятие отношения, равные отношения","Ratio, equivalent ratios",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,word_problems,6 (ч.1),"Нахождение величины по отношению и по сумме, отношение трёх величин, задачи","Finding quantities from ratios and totals, three-part ratios",https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism
+uz,5 sinf / 5 кл.,11,arithmetic,7 (ч.2),"Десятичные дроби: умножение на 10, 100, 1000 и на десятки, сотни, тысячи","Decimals: multiplying by 10, 100, 1000",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,arithmetic,7 (ч.2),"Деление десятичных дробей на 10, 100, 1000 и на десятки, сотни, тысячи","Dividing decimals by 10, 100, 1000",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,measures,7 (ч.2),"Перевод единиц измерения, текстовые задачи","Converting units, word problems",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,number,8 (ч.2),"Норма: нахождение нормы, общего количества, числа единиц","Rate: finding the rate, total, number of units",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,number,9 (ч.2),"Понятие процента, связь обыкновенных, десятичных дробей и процентов","Percent, fractions, decimals and percentages",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,word_problems,9 (ч.2),"Процент от величины, НДС, скидка, процент по вкладу","Percentage of a quantity, VAT, discount, deposit interest",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,data_probability,10 (ч.2),"Среднее значение, среднее, сумма и количество","Average, mean, total and count",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,geometry,11 (ч.2),"Углы на прямой, вертикальные углы, углы вокруг точки, неизвестные углы","Angles on a line, vertical angles, angles at a point",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,geometry,12 (ч.2),"Виды треугольников, построение, углы треугольника","Types of triangles, construction, angle sum",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,5 sinf / 5 кл.,11,geometry,13 (ч.2),"Параллелограмм, ромб, трапеция: свойства, построение, неизвестные углы","Parallelogram, rhombus, trapezium: properties, construction, unknown angles",https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism
+uz,6 sinf / 6 кл.,12,algebra,1 алгебра,"Алгебраические выражения: запись, упрощение, значение выражения","Algebraic expressions: writing, simplifying, evaluating",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,algebra,1 алгебра,Решение уравнений,Solving equations,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,number,2 дроби,Деление правильной дроби на натуральное число,Dividing a fraction by a whole number,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,number,2 дроби,"Деление натурального числа на дробь, дроби на дробь","Dividing a whole number by a fraction, fraction by fraction",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,word_problems,2 дроби,Текстовые задачи на дроби,Fraction word problems,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,number,3 отношения,"Отношение и дробь, текстовые задачи","Ratio and fraction, word problems",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,number,3 отношения,"Отношение трёх величин, изменяющиеся отношения","Three-part ratios, changing ratios",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,number,4 проценты,Нахождение числа по его проценту и части,Finding the whole from a percent or part,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,word_problems,4 проценты,"Процент роста и убыли, текстовые задачи","Percent increase and decrease, word problems",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,geometry,5 углы,Неизвестные углы в геометрических фигурах,Unknown angles in geometric figures,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,geometry,6 круг,Элементы круга и окружности,Elements of a circle,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,geometry,6 круг,"Длина окружности, периметр полукруга и четверти круга","Circumference, perimeter of semicircle and quarter circle",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,geometry,6 круг,"Площадь круга, полукруга, четверти круга","Area of a circle, semicircle, quarter circle",https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,6 sinf / 6 кл.,12,geometry,6 круг,Площадь и периметр составных фигур,Area and perimeter of composite shapes,https://infoedu.uz/darsliklar/6/6-sinf-matematika
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,повторение,Повторение курса 6 класса,Grade 6 review,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §1,Числовые выражения,Numeric expressions,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §2-3,"Алгебраические выражения, равенства, формулы","Algebraic expressions, identities, formulas",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §4-5,"Раскрытие скобок, коэффициент, свойства арифметических действий","Removing brackets, coefficient, properties of operations",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §6-7,Степень с натуральным показателем и её свойства,Natural exponents and their properties,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §8-9,"Одночлен, стандартный вид, умножение и деление одночленов","Monomials, standard form, multiplication and division",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §10-12,"Многочлены, подобные члены, сложение и вычитание","Polynomials, like terms, addition and subtraction",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §13-14,Умножение и деление многочленов,Multiplying and dividing polynomials,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,1 §15,Разложение многочлена на множители,Factorising polynomials,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,2 §1-2,"Квадрат суммы и разности, разность квадратов","Square of sum and difference, difference of squares",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,2 §3-4,"Куб суммы и разности, сумма и разность кубов","Cube of sum and difference, sum and difference of cubes",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,2 §5-6,"Способы разложения на множители, применение формул сокращённого умножения","Factorisation methods, applying special products",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,3 §1-2,"Алгебраическая дробь, сокращение, общий знаменатель","Algebraic fractions, reducing, common denominator",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,3 §3-4,"Сложение, вычитание, умножение и деление алгебраических дробей",Operations with algebraic fractions,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,4 §1-2,"Уравнение и его корень, линейные уравнения с одним неизвестным","Equation and root, linear equations",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,4 §3,Способ решения уравнений аль-Хорезми,Al-Khwarizmi's method for equations,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,word_problems,4 §4,Решение задач с помощью уравнений,Problems via equations,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,functions,5 §1,Декартова система координат,Cartesian coordinates,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,functions,5 §2-3,"Понятие функции, линейная функция","Function concept, linear function",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,algebra,6 §1-2,Системы линейных уравнений и способы решения,Linear systems and solving methods,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,word_problems,6 §3,Задачи с помощью систем линейных уравнений,Problems via linear systems,https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf algebra / 7 кл. алгебра,13,data_probability,7 §1-3,"Основные правила комбинаторики, виды и способы решения комбинаторных задач","Combinatorics: basic rules, types of problems, methods",https://infoedu.uz/darsliklar/7/7-sinf-algebra
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,1 §1-3,"Простейшие фигуры, отрезок, угол: сравнение и измерение","Basic figures, segment, angle: comparing and measuring",https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,1 §5-6,"Виды углов, перпендикулярные прямые","Types of angles, perpendicular lines",https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,2 §8,"Треугольники, виды и элементы","Triangles, types and elements",https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,"2 §9,11,12",Три признака равенства треугольников,Three triangle congruence criteria,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,2 §10,Свойства равнобедренного треугольника,Isosceles triangle properties,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,3 §14-15,Параллельные прямые и признаки параллельности,Parallel lines and criteria,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,3 §16,Углы при параллельных прямых и секущей,Angles with parallels and a transversal,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,4 §18,Сумма внутренних углов треугольника,Angle sum of a triangle,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,4 §19,Прямоугольные треугольники,Right triangles,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,4 §20,Свойство биссектрисы угла,Angle bisector property,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,4 §21,Соотношения между сторонами и углами треугольника,Relations between sides and angles of a triangle,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,7 sinf geometriya / 7 кл. геометрия,13,geometry,5 §23,Геометрические построения циркулем и линейкой,Compass and straightedge constructions,https://infoedu.uz/darsliklar/7/7-sinf-geometriya
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,повторение,Повторение курса алгебры 7 класса,Grade 7 algebra review,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,1 §1-6,"Алгебраические выражения, дроби и действия над ними, тождественные преобразования дробно-рациональных выражений",Algebraic fractions and rational expressions,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,functions,1 §7,"Функция y=k/x, свойства, график","Function y=k/x, properties, graph",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,1 §8,Арифметический корень n-й степени и его свойства,Arithmetic nth roots and properties,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,1 §9-10,Степень с рациональным показателем и упрощение выражений,Rational exponents and simplification,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,2 §11-14,"Числовые неравенства, основные свойства, сложение и умножение неравенств, возведение в степень",Numeric inequalities and properties,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,2 §15-16,"Неравенства с одним неизвестным, системы неравенств, числовые промежутки","Inequalities with one unknown, systems, intervals",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,2 §17,"Модуль числа, уравнения и неравенства с модулем","Absolute value, equations and inequalities",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,number,2 §18-21,"Приближённые вычисления, погрешность, оценка погрешности, округление, относительная погрешность","Approximation, error, rounding, relative error",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,3 §22-23,Квадратные уравнения и неполные квадратные уравнения,Quadratic equations and incomplete forms,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,3 §24,"Формулы корней, дискриминант","Quadratic formula, discriminant",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,3 §25,"Теорема Виета, разложение квадратного трёхчлена на множители","Vieta's theorem, factorising quadratic trinomial",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,algebra,3 §26,Биквадратные уравнения и сводящиеся к квадратным,Biquadratic equations and reducible ones,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,word_problems,3 §27,Задачи с помощью квадратных уравнений,Problems via quadratic equations,https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,data_probability,4 §28-29,"Анализ данных, представление данных, среднее, мода, медиана","Data analysis, mean, mode, median",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf algebra / 8 кл. алгебра,14,data_probability,4 §30-31,"Комбинаторные задачи выбора, основное правило комбинаторики","Combinatorial selection, basic counting rule",https://infoedu.uz/darsliklar/8/8-sinf-algebra
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,1 §1,"Свойство внутренних и внешних углов многоугольника, параллелограмм и его признаки","Polygon angle properties, parallelogram and its criteria",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,1 §1,"Прямоугольник, ромб, квадрат, трапеция","Rectangle, rhombus, square, trapezium",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,1 §2,"Теорема Фалеса, средняя линия треугольника и трапеции","Thales' theorem, midlines",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,2 §3,"Синус, косинус, тангенс, котангенс острого угла","Sine, cosine, tangent, cotangent of acute angle",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,2 §4,"Теорема Пифагора, обратная теорема, применения","Pythagorean theorem, converse, applications",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,2 §5,"Основное тригонометрическое тождество, значения для 30°, 45°, 60°","Basic trigonometric identity, values for 30, 45, 60 degrees",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,2 §6,"Решение прямоугольных треугольников, таблица значений","Solving right triangles, tables",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,3 §7,"Координаты точки, середина отрезка, расстояние между точками, уравнение окружности и прямой","Coordinates, midpoint, distance, equations of circle and line",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,3 §8,"Векторы: понятие, сложение, вычитание, умножение на число, координаты, векторный метод","Vectors: concept, operations, coordinates, vector method",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,4 §9,"Площадь многоугольника: прямоугольник, параллелограмм, треугольник, ромб, трапеция",Area of polygons,https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,5 §10,"Окружность и прямая, касательная, центральный и вписанный углы, хорды","Circle and line, tangent, central and inscribed angles, chords",https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,8 sinf geometriya / 8 кл. геометрия,14,geometry,5,Замечательные точки треугольника,Remarkable points of a triangle,https://infoedu.uz/darsliklar/8/8-sinf-geometriya
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,повторение,Повторение курса 8 класса,Grade 8 review,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,functions,1 §1-5,"Квадратичная функция, y=x², y=ax², y=ax²+bx+c, построение графика",Quadratic function and graphs,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,1 §6-8,"Квадратные неравенства, решение по графику, метод интервалов","Quadratic inequalities, interval method",https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,functions,1 §9-11,"Область определения, возрастание и убывание, чётность и нечётность функции","Domain, monotonicity, parity",https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,1 §12,Уравнения и неравенства со степенью,Equations and inequalities with powers,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,2 §13-15,"Системы уравнений второй степени и неравенств, разные способы решения",Systems with second-degree equations and inequalities,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,2 §16,Доказательство простых неравенств,Proving simple inequalities,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,geometry,3 §17,Радианная мера угла,Radian measure of an angle,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,functions,3 §18-20,"Поворот точки, определение синуса, косинуса, тангенса, котангенса, знаки","Unit circle, definitions, signs",https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,3 §21-23,"Соотношения между тригонометрическими функциями одного угла, тождества, чётность",Trig relationships and identities,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,3 §24-27,"Формулы сложения, двойного угла, приведения, суммы и разности","Addition, double-angle, reduction, sum-to-product formulas",https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,4 §28,Числовые последовательности,Sequences,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,4 §29-30,Арифметическая прогрессия и сумма первых n членов,Arithmetic progression and sum,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,4 §31-32,Геометрическая прогрессия и сумма первых n членов,Geometric progression and sum,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,algebra,4 §33,Бесконечно убывающая геометрическая прогрессия,Infinite geometric series,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,data_probability,5 §34-36,"События, вероятность события, относительная частота","Events, probability, relative frequency",https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf algebra / 9 кл. алгебра,15,data_probability,5 §37-38,Случайные величины и их числовые характеристики,Random variables and numerical characteristics,https://infoedu.uz/darsliklar/9/9-sinf-algebra
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,повторение,"Повторение: треугольники и четырёхугольники, теорема Пифагора, периметр и площадь, планиметрия в пространственных телах","Review: triangles, quadrilaterals, Pythagoras, area, planimetry in solids",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,1,"Подобие многоугольников, подобные треугольники и их свойства",Similar polygons and triangles,https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,1,"Три признака подобия треугольников, подобие прямоугольных треугольников","Three similarity criteria, right triangles",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,1,"Геометрические преобразования: движение, параллельный перенос, осевая и центральная симметрия, поворот","Transformations: translation, reflection, rotation",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,1,"Гомотетия и подобие, построение подобных многоугольников","Homothety, similar figures",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,2,"Синус, косинус, тангенс, котангенс угла от 0 до 180 градусов",Trig functions for 0 to 180 degrees,https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,2,"Площадь треугольника через синус, теоремы синусов и косинусов, решение треугольников","Area via sine, sine and cosine rules, solving triangles",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,2,"Угол между векторами, скалярное произведение","Angle between vectors, dot product",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,3,"Вписанные и описанные многоугольники, правильные многоугольники и их окружности","Inscribed and circumscribed polygons, regular polygons",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,3,"Длина окружности и дуги, радианная мера, площадь круга и его частей","Circumference, arc length, radians, circle area",https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,9 sinf geometriya / 9 кл. геометрия,15,geometry,4,"Проекции отрезков, пропорциональные отрезки, среднее пропорциональное, пропорциональные отрезки в окружности",Proportional segments in triangles and circles,https://infoedu.uz/darsliklar/9/9-sinf-geometriya
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,повторение,"Повторение: квадратичная функция, квадратные неравенства, тригонометрические тождества, прогрессии","Review: quadratics, inequalities, trig identities, progressions",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,1,"Функция, способы задания, область определения и значений","Function, definition methods, domain and range",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,1,"Арифметические действия над функциями, сложная, обратная и периодическая функция","Operations on functions, composite, inverse, periodic",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,1,"Свойства функций, простые преобразования графиков","Function properties, graph transformations",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,1,"Линейное и квадратичное моделирование, проект","Linear and quadratic modelling, project",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,2,Рациональные уравнения и системы,Rational equations and systems,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,2,Рациональные неравенства и системы,Rational inequalities and systems,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,2,Иррациональные уравнения и системы,Irrational equations and systems,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,3,"Показательная функция, свойства, график",Exponential function,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,3,"Логарифм, логарифмическая функция, свойства и график",Logarithm and logarithmic function,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,3,Преобразование логарифмических выражений,Logarithmic expressions,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,3,Показательные и логарифмические уравнения и системы,Exponential and logarithmic equations and systems,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,3,Показательные и логарифмические неравенства,Exponential and logarithmic inequalities,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,other,3,"Показательное моделирование: сложный процент, рост, радиоактивный распад","Exponential modelling: compound interest, growth, decay",https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,4,"Тригонометрические функции, их свойства и графики, периодические процессы",Trigonometric functions and graphs,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,functions,4,Обратные тригонометрические функции,Inverse trigonometric functions,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,5,Тригонометрические уравнения и способы их решения,Trigonometric equations,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,algebra,5,Тригонометрические неравенства,Trigonometric inequalities,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,data_probability,6,Случайные события,Random events,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf algebra / 10 кл. алгебра,16,data_probability,6,Определения вероятности,Definitions of probability,https://infoedu.uz/darsliklar/10/10-sinf-matematika
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,1 §1-3,"Систематическое повторение планиметрии: логическая структура, задачи и методы",Systematic review of plane geometry,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,2 §4,Основные понятия стереометрии,Basics of solid geometry,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,2 §5,Прямые и плоскости в пространстве,Lines and planes in space,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,2 §6-8,"Многогранники: изображение, модели, простые сечения","Polyhedra: drawing, models, simple sections",https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,3 §11-12,"Взаимное расположение прямых, скрещивающиеся прямые","Position of lines, skew lines",https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,3 §13-14,"Параллельность прямой и плоскости, двух плоскостей",Parallelism of line-plane and plane-plane,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,3 §15,Параллельное проектирование,Parallel projection,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,4 §17-18,"Перпендикулярные прямые и плоскости, перпендикуляр, наклонная, расстояние","Perpendicular lines and planes, distance",https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,4 §19,Теорема о трёх перпендикулярах,Three perpendiculars theorem,https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,10 sinf geometriya / 10 кл. геометрия,16,geometry,4 §20-21,"Перпендикулярность плоскостей, ортогональная проекция","Perpendicular planes, orthogonal projection",https://infoedu.uz/darsliklar/10/10-sinf-geometriya
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §1-2,"Отношение приращений переменных, определение предела приращений, приращение функции","Ratio of increments, increment of a function",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §3-4,Понятие предела,Concept of a limit,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §5-6,"Производная, её геометрический и физический смысл",Derivative: geometric and physical meaning,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §7-9,Правила вычисления производной,Differentiation rules,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §10-12,Производная сложной функции,Chain rule,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §13-14,Касательная и нормаль к графику функции,Tangent and normal lines,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §18-21,Исследование функции с помощью производной и построение графиков,"Function study with derivatives, graphing",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §22-25,"Экстремальные задачи: геометрические, физические, экономические",Optimisation problems,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §26-28,Приближённые вычисления,Approximate calculations,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,I гл. §29-32,Моделирование с помощью производной,Modelling with derivatives,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,II гл. §37-39,Первообразная и неопределённый интеграл,Antiderivative and indefinite integral,https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,II гл. §40-43,"Таблица интегралов, простейшие правила интегрирования","Table of integrals, basic rules",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,II гл. §44-46,"Определённый интеграл, формула Ньютона-Лейбница","Definite integral, Newton-Leibniz formula",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,calculus,стандарт аттестации,"Площадь криволинейной трапеции, объёмы тел вращения (углублённый уровень)","Area of curvilinear trapezoid, volumes of revolution (advanced)",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf algebra va analiz / 11 кл. алгебра и начала анализа,17,data_probability,стандарт аттестации,"Комбинаторика (перестановки, размещения, сочетания), вероятность, статистика","Combinatorics, probability, statistics",https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,I гл. §1,Декартова система координат в пространстве,Cartesian coordinates in space,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,I гл. §2,Векторы в пространстве и действия над ними,Vectors in space,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,I гл. §3,Преобразования в пространстве и подобие,Transformations and similarity in space,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,II гл. §5,Многогранные углы и многогранники,Polyhedral angles and polyhedra,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,II гл. §6-7,"Призма, площадь поверхности и объём призмы",Prism: surface area and volume,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,II гл. §8,Цилиндр: поверхность и объём,Cylinder: surface and volume,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,III гл.,Пирамида и усечённая пирамида,Pyramid and frustum,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,III гл.,Конус и усечённый конус,Cone and frustum,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,IV гл.,"Шар и его элементы, объём частей шара","Sphere, ball, volume of parts",https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,IV гл.,Площадь поверхности сферы,Sphere surface area,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz,11 sinf geometriya / 11 кл. геометрия,17,geometry,V гл.,"Повторение стереометрии, тесты",Solid geometry review,https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,number,1,Числа и действия (2 задания),Numbers and operations,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,algebra,2,Алгебраические преобразования (11 заданий),Algebraic transformations,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,algebra,3,Уравнения и неравенства (8 заданий),Equations and inequalities,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,functions,4,Функции (3 задания),Functions,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,calculus,5,Основы математического анализа (4 задания),Calculus basics,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,geometry,6,"Геометрия (14 заданий: 7 закрытых, 3 на соответствие, 4 открытых)",Geometry,https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz_dtm,Milliy sertifikat (вступительный) / нац. сертификат,17-18,data_probability,7,"Множества, высказывания, анализ данных, комбинаторика, вероятность, моделирование (3 задания)","Sets, statements, data, combinatorics, probability, modelling",https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi
+uz,9 sinf attestatsiya / итоговая аттестация 9 кл.,15,other,спецификация 2025/26,"Письменный экзамен: 20 заданий, 12 алгебра и 8 геометрия, 180 минут","Written exam: 20 tasks, 12 algebra, 8 geometry, 180 min",https://infoedu.uz/9-sinf-matematika-fanidan-imtihon-o%CA%BBtkazish-tartibi
+uz,11 sinf attestatsiya / итоговая аттестация 11 кл.,17,other,спецификация 2025/26,"Основной уровень: 20 заданий, 180 минут, алгебра, начала анализа, комбинаторика, вероятность, геометрия (призма, цилиндр, шар, конус, пирамида, векторы)","Basic level: 20 tasks, 180 min",https://api-portal.gov.uz/uploads/9/2026/04/16/0060a29a-9c89-17b0-5b72-0bee24038bc0_media_.pdf
+uz,11 sinf attestatsiya / итоговая аттестация 11 кл.,17,other,спецификация 2025/26 углублённый,"Углублённый уровень: 25 заданий, 180 минут, добавлены сложные уравнения, интегралы и объёмы тел вращения, статистика","Advanced level: 25 tasks, 180 min",https://api-portal.gov.uz/uploads/9/2026/04/16/0060a29a-9c89-17b0-5b72-0bee24038bc0_media_.pdf

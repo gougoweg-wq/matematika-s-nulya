@@ -1,0 +1,334 @@
+# Карта тем ядра, исходник (черновик v0, 16.12.2026).
+# Формат строки: strand | slug | название ru | title en | доп. пререквизиты (slug через запятую) | флаги
+# Порядок строк внутри класса = порядок изучения.
+# Пререквизит по умолчанию: предыдущая тема той же ветки (strand). Флаг "noauto" отключает его.
+# Флаги: key = ключевая тема (кандидат на ролик); only=<программы> = тема есть не во всех программах.
+# Класс ядра = класс РФ, где тема впервые появляется; темы, которых нет в РФ, стоят в классе по возрасту
+# самой ранней программы. 12 = выше программы РФ (A-level, IB HL, AP, Further Maths).
+# strand: num числа, ari действия, alg алгебра, fun функции, geo геометрия, mea величины,
+#         dat данные и вероятность, wrd текстовые задачи, log логика, cal анализ, mec механика
+
+## 1
+log | sravnenie-predmetov | Сравниваем и группируем предметы | Sorting and grouping objects | | noauto
+geo | gde-nahoditsya | Где находится: слева, справа, выше, ниже, между | Position: left, right, above, below, between | | noauto
+num | schet-do-10 | Счёт до 10: число и цифра | Counting to 10: numbers and digits | | noauto
+num | sravnenie-chisel | Больше, меньше, равно: знаки >, <, = | Comparing numbers: >, <, = | | key
+num | sostav-chisla | Состав числа до 10 | Number bonds to 10 | | key
+ari | slozhenie-vychitanie-10 | Сложение и вычитание в пределах 10 | Addition and subtraction within 10 | sostav-chisla | noauto
+ari | svyaz-slozheniya-vychitaniya | Как связаны сложение и вычитание | How addition and subtraction are related | |
+wrd | zadacha-odno-deystvie | Текстовая задача: условие, вопрос, ответ | Word problems: one step | slozhenie-vychitanie-10 | noauto
+geo | figury | Фигуры: круг, треугольник, квадрат, прямоугольник | 2D shapes | |
+geo | tochka-liniya-otrezok | Точка, линия, отрезок, ломаная | Points, lines, line segments | |
+mea | dlina-santimetr | Длина: сантиметр и линейка | Length: centimetres and rulers | tochka-liniya-otrezok | noauto
+num | chisla-do-20 | Числа от 11 до 20: десяток и единицы | Numbers 11 to 20: tens and ones | |
+ari | slozhenie-vychitanie-20-bez-perehoda | Сложение и вычитание до 20 без перехода через десяток | Adding and subtracting within 20 (no bridging) | chisla-do-20 |
+ari | perehod-cherez-desyatok | Сложение и вычитание с переходом через десяток | Adding and subtracting across ten | | key
+wrd | zadachi-bolshe-menshe-na | Задачи «больше на» и «меньше на» | Word problems: how many more, how many fewer | perehod-cherez-desyatok |
+mea | massa-obem-kg-l | Масса и вместимость: килограмм и литр | Mass and capacity: kilograms and litres | |
+mea | chasy-celyy-chas | Часы: целый час и половина | Telling time: o'clock and half past | | only=uk,us,cambridge,ib
+mea | dengi-monety | Деньги: монеты и купюры | Money: coins and notes | |
+log | zakonomernosti | Закономерности и узоры | Patterns | |
+dat | piktogrammy | Таблицы и картинки-диаграммы | Tables and pictograms | | noauto
+
+## 2
+num | chisla-do-100 | Числа до 100: десятки и единицы | Numbers to 100: place value | chisla-do-20 |
+num | sravnenie-do-100 | Сравнение чисел до 100 | Comparing numbers to 100 | |
+num | chetnye-nechetnye | Чётные и нечётные числа | Odd and even numbers | |
+ari | slozhenie-vychitanie-100-ustno | Сложение и вычитание до 100 в уме | Mental addition and subtraction to 100 | chisla-do-100 |
+ari | svoystva-slozheniya | Переместительное и сочетательное свойства сложения | Properties of addition | |
+ari | stolbik-do-100 | Сложение и вычитание столбиком до 100 | Column addition and subtraction to 100 | | key
+alg | vyrazheniya-skobki | Выражения, скобки и порядок действий | Expressions, brackets and order of operations | svoystva-slozheniya | noauto
+alg | prostye-uravneniya | Найди неизвестное: □ + 5 = 12 | Missing number problems | svyaz-slozheniya-vychitaniya |
+mea | metr-detsimetr-millimetr | Метр, дециметр, миллиметр | Metres, decimetres, millimetres | dlina-santimetr |
+geo | ugol-pryamoy-ugol | Угол и прямой угол | Angles and right angles | |
+geo | pryamougolnik-kvadrat | Прямоугольник и квадрат: свойства | Rectangles and squares: properties | |
+geo | perimetr | Периметр | Perimeter | metr-detsimetr-millimetr |
+mea | vremya-chas-minuta | Время: часы и минуты | Time: hours and minutes | chasy-celyy-chas |
+ari | smysl-umnozheniya | Умножение: сумма одинаковых слагаемых | Multiplication as repeated addition | slozhenie-vychitanie-100-ustno | key
+ari | smysl-deleniya | Деление: поровну и по сколько | Division: sharing and grouping | |
+ari | tablica-2-3 | Таблица умножения на 2 и на 3 | Times tables: 2 and 3 | |
+num | polovina-chetvert | Половина и четверть | Halves and quarters | smysl-deleniya |
+wrd | zadachi-dva-deystviya | Задачи в два действия | Two-step word problems | vyrazheniya-skobki |
+wrd | zadachi-umnozhenie-delenie | Задачи на умножение и деление | Word problems: multiplication and division | smysl-deleniya |
+log | verno-neverno | Верно или неверно: все, некоторые, ни один | True or false: all, some, none | |
+dat | stolbchatye-diagrammy | Столбчатые диаграммы | Bar charts | |
+
+## 3
+num | chisla-do-1000 | Трёхзначные числа | Three-digit numbers | chisla-do-100 |
+num | okruglenie | Округление до десятков и сотен | Rounding to 10 and 100 | | only=uk,us,cambridge,ib,uz
+ari | tablica-umnozheniya | Таблица умножения целиком (4–9) | Multiplication tables 4 to 9 | tablica-2-3 | key
+ari | umnozhenie-0-1-10 | Умножение и деление на 0, 1, 10 | Multiplying and dividing by 0, 1, 10 | |
+ari | svoystva-umnozheniya | Свойства умножения: переместительное, сочетательное, распределительное | Properties of multiplication | |
+ari | vnetablichnoe-umnozhenie | Умножение и деление двузначного на однозначное в уме | Mental multiplication beyond the tables | |
+ari | delenie-s-ostatkom | Деление с остатком | Division with remainders | | key
+ari | stolbik-do-1000 | Сложение и вычитание столбиком до 1000 | Column addition and subtraction to 1000 | stolbik-do-100,chisla-do-1000 |
+ari | umnozhenie-stolbik-odnoznachnoe | Умножение и деление столбиком на однозначное | Written multiplication and division by one digit | |
+alg | poryadok-deystviy | Порядок действий в выражениях | Order of operations | vyrazheniya-skobki,tablica-umnozheniya |
+alg | uravneniya-komponenty | Уравнения: находим неизвестный компонент | Equations: finding the unknown | prostye-uravneniya |
+num | doli | Доли: половина, треть, четверть и другие | Unit fractions | polovina-chetvert | key
+mea | ploshchad | Площадь: квадратный сантиметр | Area: square centimetres | perimetr |
+geo | ploshchad-pryamougolnika | Площадь прямоугольника | Area of a rectangle | ploshchad |
+mea | massa-gramm | Масса: грамм и килограмм | Mass: grams and kilograms | massa-obem-kg-l |
+mea | kilometr-edinicy-dliny | Километр и переход между единицами длины | Kilometres and converting length units | metr-detsimetr-millimetr |
+mea | vremya-sutki-kalendar | Сутки, неделя, месяц, год, календарь | Days, weeks, months, years, calendar | vremya-chas-minuta |
+geo | krug-okruzhnost | Окружность и круг: центр, радиус, диаметр | Circles: centre, radius, diameter | |
+geo | vidy-treugolnikov | Виды треугольников | Types of triangles | |
+geo | osevaya-simmetriya | Осевая симметрия | Line symmetry | |
+wrd | cena-kolichestvo-stoimost | Задачи: цена, количество, стоимость | Price, quantity, cost problems | umnozhenie-stolbik-odnoznachnoe | key
+wrd | vo-skolko-raz | Задачи «во сколько раз больше/меньше» | How many times more or fewer | |
+log | perebor-variantov | Перебор вариантов | Listing all possibilities | |
+dat | tablicy-dannyh | Собираем данные в таблицу | Collecting data in tables | |
+
+## 4
+num | mnogoznachnye-chisla | Многозначные числа: классы и разряды | Large numbers: place value to millions | chisla-do-1000 |
+num | rimskie-cifry | Римские цифры | Roman numerals | | only=uk,cambridge
+ari | stolbik-mnogoznachnye | Сложение и вычитание многозначных чисел | Adding and subtracting large numbers | stolbik-do-1000,mnogoznachnye-chisla |
+ari | umnozhenie-10-100-1000 | Умножение и деление на 10, 100, 1000 | Multiplying and dividing by 10, 100, 1000 | |
+ari | umnozhenie-na-dvuznachnoe | Умножение столбиком на двузначное и трёхзначное | Long multiplication | |
+ari | delenie-ugolkom-odnoznachnoe | Деление уголком на однозначное | Short division | | key
+ari | delenie-ugolkom-dvuznachnoe | Деление уголком на двузначное | Long division | |
+num | dolya-chisla | Часть от числа и число по его части | Finding a fraction of an amount | doli,delenie-ugolkom-odnoznachnoe |
+mea | edinicy-velichin | Единицы массы, времени, площади и их перевод | Converting units of mass, time and area | kilometr-edinicy-dliny,massa-gramm |
+mea | nemetricheskie-edinicy | Дюймы, футы, фунты: неметрические единицы | Imperial and US customary units | | only=us,uk
+wrd | skorost-vremya-rasstoyanie | Скорость, время, расстояние | Speed, time and distance | | key
+wrd | zadachi-na-dvizhenie | Задачи на встречное движение и в противоположные стороны | Motion problems: towards and apart | |
+wrd | zadachi-na-rabotu | Задачи на работу и производительность | Work-rate problems | |
+geo | prostranstvennye-figury | Объёмные фигуры: куб, шар, пирамида, цилиндр, конус | 3D shapes | figury | noauto
+dat | diagrammy-chtenie | Читаем таблицы и диаграммы | Reading tables and charts | stolbchatye-diagrammy |
+log | logicheskie-zadachi | Логические задачи и рассуждения | Logic puzzles and reasoning | perebor-variantov |
+
+## 5
+num | naturalnye-chisla-luch | Натуральные числа и координатный луч | Natural numbers and the number line | mnogoznachnye-chisla |
+num | stepen-kvadrat-kub | Квадрат и куб числа | Squares and cubes | tablica-umnozheniya |
+num | deliteli-kratnye | Делители и кратные, признаки делимости | Factors, multiples and divisibility rules | delenie-s-ostatkom |
+num | prostye-chisla | Простые и составные числа, разложение на множители | Primes and prime factorisation | | key
+alg | bukvennye-vyrazheniya | Буквенные выражения и формулы | Algebraic expressions and formulae | poryadok-deystviy |
+alg | uravneniya-5 | Уравнения: решаем по правилам | Solving simple equations | uravneniya-komponenty |
+num | obyknovennye-drobi | Обыкновенные дроби: что это | Fractions: what they are | dolya-chisla | key
+num | osnovnoe-svoystvo-drobi | Основное свойство дроби, сокращение | Equivalent fractions and simplifying | deliteli-kratnye | key
+num | sravnenie-drobey | Сравнение дробей | Comparing fractions | |
+num | slozhenie-vychitanie-drobey | Сложение и вычитание дробей | Adding and subtracting fractions | | key
+num | smeshannye-chisla | Смешанные числа | Mixed numbers | |
+num | umnozhenie-drobey | Умножение дробей | Multiplying fractions | |
+num | delenie-drobey | Деление дробей | Dividing fractions | | key
+num | desyatichnye-drobi | Десятичные дроби: запись и сравнение | Decimals: place value and comparing | obyknovennye-drobi | key
+num | desyatichnye-slozhenie-vychitanie | Сложение и вычитание десятичных дробей | Adding and subtracting decimals | |
+num | desyatichnye-umnozhenie-delenie | Умножение и деление десятичных дробей | Multiplying and dividing decimals | umnozhenie-na-dvuznachnoe,delenie-ugolkom-dvuznachnoe |
+num | okruglenie-desyatichnyh | Округление десятичных дробей | Rounding decimals | okruglenie |
+wrd | zadachi-na-drobi | Задачи на дроби: часть от числа и число по части | Fraction word problems | umnozhenie-drobey,delenie-drobey | noauto
+wrd | zadachi-na-chasti | Задачи на части | Ratio-style "parts" problems | zadachi-dva-deystviya |
+geo | luch-pryamaya-ugol | Прямая, луч, отрезок, угол | Lines, rays, segments, angles | ugol-pryamoy-ugol |
+geo | izmerenie-uglov | Измерение углов: транспортир, виды углов | Measuring angles with a protractor | |
+geo | mnogougolniki-svoystva | Многоугольники и треугольники: свойства | Polygons and triangles: properties | vidy-treugolnikov |
+geo | parallelepiped-obem | Прямоугольный параллелепипед, куб, объём | Cuboids, cubes and volume | prostranstvennye-figury,ploshchad-pryamougolnika |
+geo | razvertki | Развёртки объёмных фигур | Nets of 3D shapes | |
+dat | dannye-5 | Таблицы и диаграммы: строим и читаем | Tables and charts: drawing and reading | diagrammy-chtenie |
+
+## 6
+num | nod-nok | НОД и НОК | HCF and LCM | prostye-chisla | key
+num | otnosheniya | Отношения | Ratios | obyknovennye-drobi |
+num | proporcii | Пропорции | Proportions | |
+num | pryamaya-obratnaya-proporcionalnost | Прямая и обратная пропорциональность | Direct and inverse proportion | |
+num | masshtab | Масштаб | Scale | |
+num | procenty | Проценты: процент от числа и число по проценту | Percentages | desyatichnye-umnozhenie-delenie,zadachi-na-drobi | key
+num | periodicheskie-drobi | Бесконечные периодические дроби | Recurring decimals | desyatichnye-drobi | only=ru,gcse_higher,cambridge,uz
+num | otricatelnye-chisla | Отрицательные числа и координатная прямая | Negative numbers and the number line | naturalnye-chisla-luch | key
+num | modul-chisla | Модуль числа | Absolute value | |
+num | sravnenie-racionalnyh | Сравнение рациональных чисел | Comparing rational numbers | |
+num | slozhenie-vychitanie-otricatelnyh | Сложение и вычитание отрицательных чисел | Adding and subtracting negative numbers | | key
+num | umnozhenie-delenie-otricatelnyh | Умножение и деление отрицательных чисел | Multiplying and dividing negative numbers | | key
+num | deystviya-racionalnye | Все действия с рациональными числами | Operations with rational numbers | delenie-drobey |
+alg | raskrytie-skobok | Раскрытие скобок | Expanding brackets | bukvennye-vyrazheniya,umnozhenie-delenie-otricatelnyh |
+alg | podobnye-slagaemye | Приведение подобных слагаемых | Collecting like terms | |
+alg | uravneniya-perenos | Уравнения: переносим слагаемые | Solving equations by balancing | uravneniya-5 | key
+wrd | zadachi-procenty | Задачи на проценты | Percentage word problems | procenty |
+wrd | zadachi-proporcii | Задачи на пропорции | Proportion word problems | proporcii |
+geo | koordinatnaya-ploskost | Координатная плоскость | The coordinate plane | otricatelnye-chisla |
+geo | perpendikulyarnye-parallelnye | Перпендикулярные и параллельные прямые | Perpendicular and parallel lines | luch-pryamaya-ugol |
+geo | dlina-okruzhnosti-ploshchad-kruga | Длина окружности и площадь круга, число π | Circumference and area of a circle | krug-okruzhnost |
+geo | simmetriya-centralnaya | Центральная и осевая симметрия на плоскости | Reflection and rotation symmetry | osevaya-simmetriya |
+geo | cilindr-konus-shar | Цилиндр, конус, шар | Cylinders, cones, spheres | prostranstvennye-figury |
+dat | krugovye-diagrammy | Круговые диаграммы | Pie charts | dannye-5,procenty |
+dat | srednee-arifmeticheskoe | Среднее арифметическое | The mean | |
+
+## 7
+alg | vyrazheniya-s-peremennymi | Выражения с переменными и их значения | Algebraic expressions and substitution | podobnye-slagaemye |
+alg | posledovatelnosti-n-chlen | Последовательности: правило и n-й член | Sequences and the nth term | |
+alg | lineynye-uravneniya | Линейные уравнения | Linear equations | uravneniya-perenos | key
+alg | uravneniya-dva-deystviya | Уравнения в два действия | Two-step equations | |
+alg | uravneniya-so-skobkami | Уравнения со скобками и дробями | Equations with brackets and fractions | raskrytie-skobok |
+alg | zadachi-uravneniem | Решаем задачи с помощью уравнений | Forming and solving equations from words | zadachi-procenty |
+alg | stepen-naturalnaya | Степень с натуральным показателем и её свойства | Indices and laws of indices | stepen-kvadrat-kub |
+alg | odnochleny | Одночлены | Monomials | |
+alg | mnogochleny | Многочлены: сложение и вычитание | Polynomials: adding and subtracting | |
+alg | umnozhenie-mnogochlenov | Умножение многочленов | Multiplying polynomials | |
+alg | fsu | Формулы сокращённого умножения | Special products: (a ± b)², a² − b² | | key
+alg | razlozhenie-na-mnozhiteli | Разложение на множители | Factorising | |
+fun | grafiki-processov | Графики реальных процессов, графики движения | Real-life graphs, distance–time graphs | koordinatnaya-ploskost,skorost-vremya-rasstoyanie | noauto
+fun | ponyatie-funkcii | Что такое функция, график функции | Functions and their graphs | |
+fun | lineynaya-funkciya | Линейная функция y = kx + b | Linear functions y = mx + c | | key
+fun | uglovoy-koefficient | Угловой коэффициент и прямая по двум точкам | Gradient and the line through two points | |
+alg | sistemy-lineynyh | Системы линейных уравнений | Simultaneous linear equations | lineynye-uravneniya,lineynaya-funkciya | key
+geo | nachalnye-ponyatiya | Начала геометрии: определения, теоремы, доказательства | Foundations of geometry: definitions and proofs | izmerenie-uglov |
+geo | smezhnye-vertikalnye | Смежные и вертикальные углы | Angles on a line and vertically opposite angles | |
+geo | ravenstvo-treugolnikov | Признаки равенства треугольников | Congruent triangles | | key
+geo | ravnobedrennyy-treugolnik | Равнобедренный треугольник | Isosceles triangles | |
+geo | parallelnye-pryamye | Параллельные прямые: углы при секущей | Parallel lines and transversals | perpendikulyarnye-parallelnye |
+geo | summa-uglov-treugolnika | Сумма углов треугольника | Angle sum of a triangle | | key
+geo | pryamougolnyy-treugolnik | Прямоугольный треугольник: свойства | Right-angled triangles: properties | |
+geo | okruzhnost-kasatelnaya | Окружность: хорда, касательная | Circles: chords and tangents | dlina-okruzhnosti-ploshchad-kruga |
+geo | postroeniya | Построения циркулем и линейкой, ГМТ | Constructions and loci | |
+dat | sbor-dannyh-vyborki | Сбор данных и выборки | Collecting data and sampling | srednee-arifmeticheskoe |
+dat | mediana-moda-razmah | Медиана, мода, размах | Median, mode and range | |
+dat | grafy | Графы: вершины, рёбра, пути | Graphs: vertices, edges, paths | perebor-variantov | only=ru,ib_ai
+dat | chastota-veroyatnost | Случайные события, частота и вероятность | Chance, relative frequency and probability | |
+
+## 8
+num | standartnyy-vid | Стандартный вид числа | Standard form (scientific notation) | stepen-naturalnaya |
+num | priblizhennye-znacheniya | Приближённые значения и значащие цифры | Approximation and significant figures | okruglenie-desyatichnyh |
+alg | algebraicheskie-drobi | Алгебраические дроби: сокращение | Algebraic fractions: simplifying | razlozhenie-na-mnozhiteli |
+alg | deystviya-algebraicheskie-drobi | Действия с алгебраическими дробями | Operations with algebraic fractions | |
+alg | stepen-celaya | Степень с целым показателем | Negative and zero indices | stepen-naturalnaya |
+num | kvadratnyy-koren | Квадратный корень | Square roots | stepen-kvadrat-kub | key
+num | irracionalnye-chisla | Иррациональные и действительные числа | Irrational and real numbers | periodicheskie-drobi |
+alg | preobrazovanie-korney | Преобразование выражений с корнями | Surds: simplifying and rationalising | kvadratnyy-koren |
+alg | nepolnye-kvadratnye | Неполные квадратные уравнения | Incomplete quadratic equations | razlozhenie-na-mnozhiteli,kvadratnyy-koren |
+alg | kvadratnye-uravneniya | Квадратные уравнения: дискриминант | Quadratic equations: the quadratic formula | | key
+alg | teorema-vieta | Теорема Виета | Vieta's formulas | |
+alg | kvadratnyy-trehchlen | Разложение квадратного трёхчлена на множители | Factorising quadratics | |
+alg | drobno-racionalnye-uravneniya | Дробно-рациональные уравнения | Equations with algebraic fractions | deystviya-algebraicheskie-drobi |
+alg | zadachi-kvadratnye | Задачи на квадратные уравнения | Word problems leading to quadratics | zadachi-uravneniem,zadachi-na-rabotu |
+alg | lineynye-neravenstva | Числовые и линейные неравенства | Linear inequalities | lineynye-uravneniya | key
+alg | sistemy-neravenstv | Системы линейных неравенств | Systems of linear inequalities | |
+fun | obratnaya-proporcionalnost | Функция y = k/x | Reciprocal function y = k/x | pryamaya-obratnaya-proporcionalnost |
+fun | parabola-x2 | Функция y = x² | The function y = x² | |
+fun | funkciya-koren | Функция y = √x | The function y = √x | kvadratnyy-koren |
+fun | modul-funkciya | Функция y = |x| и уравнения с модулем | Absolute value functions and equations | modul-chisla |
+geo | chetyrehugolniki | Четырёхугольники, параллелограмм | Quadrilaterals and parallelograms | parallelnye-pryamye,ravenstvo-treugolnikov |
+geo | romb-pryamougolnik-kvadrat | Прямоугольник, ромб, квадрат | Rectangles, rhombuses, squares | |
+geo | trapeciya | Трапеция | Trapezia | |
+geo | srednyaya-liniya | Теорема Фалеса, средняя линия | Midpoint theorem and intercept theorem | |
+geo | ploshchadi-mnogougolnikov | Площади параллелограмма, треугольника, трапеции | Areas of parallelograms, triangles, trapezia | ploshchad-pryamougolnika |
+geo | teorema-pifagora | Теорема Пифагора | Pythagoras' theorem | kvadratnyy-koren | key
+geo | podobie-treugolnikov | Подобные треугольники | Similar triangles | otnosheniya | key
+geo | trigonometriya-pryamougolnogo | Синус, косинус, тангенс острого угла | Right-angle trigonometry: sin, cos, tan | | key
+geo | vpisannye-ugly | Центральные и вписанные углы | Circle theorems: angles | okruzhnost-kasatelnaya |
+geo | vpisannaya-opisannaya | Вписанная и описанная окружности | Inscribed and circumscribed circles | |
+geo | azimut-masshtab | Азимут (пеленг) и масштабные чертежи | Bearings and scale drawings | masshtab,izmerenie-uglov | only=uk,cambridge
+dat | mnozhestva | Множества и диаграммы Эйлера–Венна | Sets and Venn diagrams | verno-neverno |
+dat | dispersiya | Дисперсия и стандартное отклонение | Variance and standard deviation | mediana-moda-razmah |
+dat | slozhenie-veroyatnostey | Противоположные и несовместные события, таблицы исходов | Mutually exclusive events and sample spaces | chastota-veroyatnost,mnozhestva |
+dat | derevo-veroyatnostey | Дерево вероятностей, умножение вероятностей | Tree diagrams and independent events | |
+
+## 9
+fun | kvadratichnaya-funkciya | Квадратичная функция и парабола | Quadratic functions and parabolas | parabola-x2,kvadratnye-uravneniya | key
+fun | preobrazovaniya-grafikov | Сдвиги и растяжения графиков | Transformations of graphs | |
+fun | raspoznavanie-grafikov | Узнаём графики: кубический, обратный, показательный | Recognising graphs: cubic, reciprocal, exponential | obratnaya-proporcionalnost |
+fun | skorost-izmeneniya | Скорость изменения: наклон кривой и площадь под графиком | Rates of change: gradients and areas under graphs | grafiki-processov | only=uk,cambridge,ib
+alg | kvadratnye-neravenstva | Квадратные неравенства | Quadratic inequalities | kvadratichnaya-funkciya,lineynye-neravenstva | key
+alg | metod-intervalov | Метод интервалов | Sign analysis for rational inequalities | |
+alg | uravneniya-vysshih-stepeney | Уравнения высших степеней, замена переменной | Higher-degree equations, substitution | kvadratnye-uravneniya |
+alg | sistemy-nelineynyh | Системы нелинейных уравнений | Non-linear simultaneous equations | sistemy-lineynyh |
+alg | arifmeticheskaya-progressiya | Арифметическая прогрессия | Arithmetic sequences and series | posledovatelnosti-n-chlen | key
+alg | geometricheskaya-progressiya | Геометрическая прогрессия | Geometric sequences and series | |
+alg | kvadratichnye-posledovatelnosti | Квадратичные последовательности | Quadratic sequences | | only=uk
+wrd | slozhnye-procenty | Сложные проценты, рост и убывание | Compound interest, growth and decay | zadachi-procenty,geometricheskaya-progressiya |
+num | granicy-pogreshnosti | Границы погрешности | Upper and lower bounds, error intervals | priblizhennye-znacheniya | only=uk,cambridge
+geo | vektory | Векторы: сложение, умножение на число | Vectors: addition and scalar multiplication | koordinatnaya-ploskost | key
+geo | koordinaty-vektora | Координаты вектора, скалярное произведение | Vector coordinates and the scalar product | |
+geo | metod-koordinat | Уравнения прямой и окружности | Equations of lines and circles | uglovoy-koefficient,teorema-pifagora |
+geo | trigonometriya-0-180 | Синус и косинус углов от 0° до 180° | Sine and cosine for angles 0° to 180° | trigonometriya-pryamougolnogo |
+geo | teorema-sinusov-kosinusov | Теоремы синусов и косинусов | Sine and cosine rules | | key
+geo | reshenie-treugolnikov | Решение треугольников, площадь ½ab·sin C | Solving triangles, area ½ab sin C | |
+geo | pravilnye-mnogougolniki | Правильные многоугольники | Regular polygons | vpisannaya-opisannaya |
+geo | dlina-dugi-sektor | Длина дуги и площадь сектора | Arc length and sector area | dlina-okruzhnosti-ploshchad-kruga |
+geo | dvizheniya-gomotetiya | Движения и гомотетия: перенос, поворот, отражение, увеличение | Transformations: translation, rotation, reflection, enlargement | simmetriya-centralnaya,podobie-treugolnikov |
+geo | podobie-ploshchadi-obemy | Площади и объёмы подобных фигур | Areas and volumes of similar shapes | podobie-treugolnikov |
+dat | kombinatorika | Перестановки, размещения, сочетания | Permutations and combinations | perebor-variantov |
+dat | geometricheskaya-veroyatnost | Геометрическая вероятность | Geometric probability | derevo-veroyatnostey |
+dat | ispytaniya-bernulli | Испытания Бернулли | Bernoulli trials | kombinatorika |
+dat | gistogrammy-kumulyativnaya | Гистограммы, кумулятивная частота, ящик с усами | Histograms, cumulative frequency, box plots | dispersiya |
+dat | rasseyanie-korrelyaciya | Диаграммы рассеяния и корреляция | Scatter graphs and correlation | |
+
+## 10
+num | deystvitelnye-chisla-10 | Действительные числа, множества и интервалы | Real numbers, sets and interval notation | irracionalnye-chisla,mnozhestva |
+alg | dokazatelstva-algebra | Доказательства в алгебре | Algebraic proof | fsu |
+alg | mnogochleny-delenie | Многочлены: деление, теорема Безу | Polynomial division and the factor theorem | uravneniya-vysshih-stepeney |
+alg | binom-nyutona | Бином Ньютона | The binomial theorem | kombinatorika |
+alg | koren-n-stepeni | Корень n-й степени | nth roots | preobrazovanie-korney |
+alg | stepen-racionalnaya | Степень с рациональным показателем | Fractional indices | stepen-celaya |
+alg | irracionalnye-uravneniya | Иррациональные уравнения | Equations with radicals | |
+fun | svoystva-funkciy | Свойства функций: монотонность, чётность, периодичность | Properties of functions | preobrazovaniya-grafikov |
+fun | slozhnaya-obratnaya-funkciya | Сложная и обратная функции | Composite and inverse functions | |
+fun | pokazatelnaya-funkciya | Показательная функция | Exponential functions | stepen-racionalnaya | key
+alg | pokazatelnye-uravneniya | Показательные уравнения и неравенства | Exponential equations and inequalities | pokazatelnaya-funkciya |
+alg | logarifmy | Логарифм и его свойства | Logarithms and their laws | | key
+fun | logarifmicheskaya-funkciya | Логарифмическая функция | Logarithmic functions | logarifmy |
+alg | logarifmicheskie-uravneniya | Логарифмические уравнения и неравенства | Logarithmic equations and inequalities | logarifmicheskaya-funkciya |
+alg | iteraciya | Итерации и приближённые корни | Iteration and approximate solutions | uravneniya-vysshih-stepeney | only=uk,cambridge
+geo | radiannaya-mera | Радианная мера угла | Radian measure | dlina-dugi-sektor |
+geo | trigonometricheskaya-okruzhnost | Тригонометрическая окружность | The unit circle | trigonometriya-0-180 | key
+alg | trigonometricheskie-tozhdestva | Основные тригонометрические тождества и формулы приведения | Trigonometric identities and reduction formulas | trigonometricheskaya-okruzhnost |
+alg | formuly-slozheniya | Формулы сложения и двойного угла | Compound and double angle formulas | |
+fun | trigonometricheskie-funkcii | Графики тригонометрических функций | Graphs of trigonometric functions | trigonometricheskaya-okruzhnost,svoystva-funkciy |
+alg | trigonometricheskie-uravneniya | Тригонометрические уравнения | Trigonometric equations | trigonometricheskie-tozhdestva | key
+geo | aksiomy-stereometrii | Аксиомы стереометрии, прямые и плоскости | Lines and planes in space | |
+geo | parallelnost-prostranstvo | Параллельность прямых и плоскостей | Parallel lines and planes in space | |
+geo | perpendikulyarnost-prostranstvo | Перпендикулярность, теорема о трёх перпендикулярах | Perpendicularity in space | |
+geo | ugly-v-prostranstve | Углы между прямыми и плоскостями, 3D-тригонометрия | Angles in 3D, 3D trigonometry | teorema-pifagora |
+geo | mnogogranniki | Призма и пирамида: площади поверхности | Prisms and pyramids: surface area | parallelepiped-obem |
+geo | secheniya | Сечения многогранников | Cross-sections of solids | |
+dat | uslovnaya-veroyatnost | Условная вероятность, формула полной вероятности | Conditional probability | derevo-veroyatnostey |
+dat | sluchaynye-velichiny | Случайные величины и распределения | Discrete random variables | ispytaniya-bernulli |
+dat | binomialnoe-raspredelenie | Биномиальное распределение | The binomial distribution | binom-nyutona |
+
+## 11
+alg | parametry | Задачи с параметром | Equations with parameters | kvadratnye-neravenstva | only=ru,uz
+wrd | finansovaya-matematika | Кредиты, вклады, аннуитеты | Loans, savings and annuities | slozhnye-procenty |
+num | teoriya-chisel | Числа и их свойства: делимость, остатки | Number theory: divisibility and remainders | nod-nok |
+alg | matematicheskaya-indukciya | Метод математической индукции | Proof by induction | dokazatelstva-algebra | only=ru,alevel_fm,ib_hl
+num | kompleksnye-chisla | Комплексные числа | Complex numbers | deystvitelnye-chisla-10,kvadratnye-uravneniya |
+cal | predel-nepreryvnost | Предел и непрерывность | Limits and continuity | svoystva-funkciy | noauto
+cal | proizvodnaya | Производная: скорость изменения и касательная | The derivative: rate of change and gradient | uglovoy-koefficient | key
+cal | pravila-differencirovaniya | Правила дифференцирования | Rules of differentiation | |
+cal | proizvodnye-elementarnyh | Производные показательной, логарифмической и тригонометрических функций | Derivatives of exponential, log and trig functions | logarifmicheskaya-funkciya,trigonometricheskie-funkcii |
+cal | slozhnaya-proizvodnaya | Производная сложной функции | The chain rule | slozhnaya-obratnaya-funkciya |
+cal | kasatelnaya | Уравнение касательной | Tangents and normals | metod-koordinat |
+cal | issledovanie-funkcii | Возрастание, убывание, экстремумы | Increasing, decreasing, stationary points | | key
+cal | vtoraya-proizvodnaya | Вторая производная, выпуклость | Second derivative and concavity | |
+cal | optimizaciya | Наибольшее и наименьшее значение, оптимизация | Optimisation | |
+cal | kinematika-proizvodnaya | Скорость и ускорение через производную | Kinematics with calculus | |
+cal | pervoobraznaya | Первообразная, неопределённый интеграл | Antiderivatives and indefinite integrals | | key
+cal | opredelennyy-integral | Определённый интеграл и площадь | Definite integrals and area | |
+geo | vektory-prostranstvo | Координаты и векторы в пространстве | Coordinates and vectors in 3D | koordinaty-vektora,aksiomy-stereometrii |
+geo | tela-vrashcheniya | Цилиндр, конус, шар: площади и объёмы | Cylinders, cones, spheres: surface area and volume | cilindr-konus-shar,mnogogranniki |
+geo | obemy-mnogogrannikov | Объёмы призмы и пирамиды | Volumes of prisms and pyramids | mnogogranniki |
+dat | matozhidanie-dispersiya | Математическое ожидание и дисперсия случайной величины | Expected value and variance of a random variable | sluchaynye-velichiny,dispersiya |
+dat | normalnoe-raspredelenie | Нормальное распределение | The normal distribution | matozhidanie-dispersiya |
+dat | regressiya | Линейная регрессия, коэффициент корреляции | Linear regression and correlation coefficient | rasseyanie-korrelyaciya |
+mec | kinematika-suvat | Движение с постоянным ускорением | Constant acceleration (suvat) | skorost-vremya-rasstoyanie | only=alevel,cambridge_al,ib noauto
+mec | sily-nyuton | Силы и законы Ньютона | Forces and Newton's laws | vektory | only=alevel,cambridge_al
+
+## 12
+cal | metody-integrirovaniya | Интегрирование подстановкой и по частям | Integration by substitution and by parts | opredelennyy-integral,slozhnaya-proizvodnaya | only=alevel,ib_hl,ap,cambridge_al
+cal | neyavnoe-differencirovanie | Неявное и параметрическое дифференцирование, связанные скорости | Implicit and parametric differentiation, related rates | slozhnaya-proizvodnaya | only=alevel,ib_hl,ap,cambridge_al noauto
+cal | chastichnye-drobi | Разложение на простейшие дроби | Partial fractions | deystviya-algebraicheskie-drobi | only=alevel,cambridge_al,ib_hl noauto
+cal | ploshchadi-obemy-integral | Площади между кривыми, объёмы тел вращения | Areas between curves, volumes of revolution | opredelennyy-integral | only=alevel_fm,ib_hl,ap noauto
+cal | differencialnye-uravneniya | Дифференциальные уравнения | Differential equations | metody-integrirovaniya | only=alevel,ib_hl,ap,cambridge_al noauto
+cal | chislennye-metody | Численные методы: Ньютон, трапеции | Numerical methods: Newton–Raphson, trapezium rule | iteraciya,proizvodnaya | only=alevel,cambridge_al noauto
+cal | ryady-makloren | Ряды Маклорена | Maclaurin series | differencialnye-uravneniya | only=alevel_fm,ib_hl
+num | kompleksnye-trigonometricheskaya | Комплексные числа: тригонометрическая форма, формула Муавра | Complex numbers: polar form and De Moivre | kompleksnye-chisla,formuly-slozheniya | only=ru,alevel_fm,ib_hl,cambridge_al
+alg | matricy | Матрицы | Matrices | sistemy-lineynyh | only=alevel_fm,ib_ai_hl,us
+geo | pryamye-ploskosti-vektory | Прямые и плоскости в векторной форме | Vector equations of lines and planes | vektory-prostranstvo | only=alevel,ib_hl,cambridge_al
+geo | konicheskie-secheniya | Конические сечения: эллипс, гипербола | Conic sections | metod-koordinat | only=us,alevel_fm
+geo | polyarnye-koordinaty | Полярные координаты | Polar coordinates | trigonometricheskaya-okruzhnost | only=us,alevel_fm
+geo | diagrammy-voronogo | Диаграммы Вороного | Voronoi diagrams | metod-koordinat | only=ib_ai
+dat | teoriya-grafov | Теория графов: деревья, кратчайшие пути | Graph theory: trees and shortest paths | grafy | only=ib_ai_hl,alevel_fm
+dat | formula-bayesa | Формула Байеса | Bayes' theorem | uslovnaya-veroyatnost | only=ru,ib_hl,cambridge_al
+dat | puassonovo-raspredelenie | Распределение Пуассона | The Poisson distribution | binomialnoe-raspredelenie | only=alevel_fm,ib_ai_hl,cambridge_al
+dat | nepreryvnye-velichiny | Непрерывные случайные величины | Continuous random variables | opredelennyy-integral,normalnoe-raspredelenie | only=ib_hl,alevel_fm,cambridge_al
+dat | proverka-gipotez | Проверка статистических гипотез | Hypothesis testing | binomialnoe-raspredelenie,normalnoe-raspredelenie | only=alevel,ib_ai,cambridge_al,ap_stats
+dat | hi-kvadrat | Критерий хи-квадрат | Chi-squared tests | proverka-gipotez | only=ib_ai,alevel_fm
+mec | snaryady | Движение тела, брошенного под углом | Projectiles | kinematika-suvat,trigonometricheskie-funkcii | only=alevel,cambridge_al
+mec | trenie-naklonnaya | Трение и наклонная плоскость | Friction and inclined planes | sily-nyuton | only=alevel,cambridge_al
+mec | momenty | Моменты сил | Moments | sily-nyuton | only=alevel,cambridge_al
