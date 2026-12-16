@@ -1,0 +1,30 @@
+---
+// «Поиграй»: игры RTS по теме, ученик выбирает по интересу. Ссылка сразу открывает тему в игре.
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang; games: { id: string; title: string; about: string; href: string; thumb: string }[] }
+const { lang, games } = Astro.props;
+---
+{games.length > 0 && (
+  <section class="games no-print">
+    <p class="kicker">{t(lang, 'games.title')}</p>
+    <p class="muted">{t(lang, 'games.sub')}</p>
+    <div class="game-grid">
+      {games.map((g) => (
+        <a class="game card" href={g.href} target="_blank" rel="noopener">
+          <img src={g.thumb} alt="" loading="lazy" width="640" height="360" />
+          <b>{g.title}</b>
+          <span class="muted">{g.about}</span>
+          <span class="btn lime">{t(lang, 'games.play')} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .games { margin-top: 40px; }
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .game { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; padding: 12px; }
+  .game img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: var(--soft); }
+  .game .btn { align-self: flex-start; margin-top: auto; }
+  .game:hover { outline: 3px solid var(--lime); }
+</style>

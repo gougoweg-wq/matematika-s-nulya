@@ -2,7 +2,7 @@
    Кадр = список элементов с одинаковыми ключами во всех кадрах: так CSS-переходы плавно двигают их от кадра к кадру.
    Всё чистое и тестируемое; DOM нужен только в mount(). Слова берутся из i18n, в коде их нет. */
 
-export type Kind = 'c' | 't' | 'p'; // круг, текст, контур
+export type Kind = 'c' | 't' | 'p' | 'g'; // круг, текст, контур, готовая картинка (html)
 
 export interface Item {
   k: string; // ключ (латиница, цифры, дефис)
@@ -13,6 +13,12 @@ export interface Item {
   o?: number; // прозрачность 0..1
   rot?: number; // градусы
   sy?: number; // масштаб по вертикали
+  sx?: number; // масштаб по горизонтали
+  s?: number; // общий масштаб
+  delay?: number; // задержка движения в мс (элементы двигаются по очереди)
+  fx?: string; // разовый эффект из anim-base.css: hop, pop, jump, shake, flash, spark, bob, wig
+  html?: string; // для kind 'g': SVG-разметка картинки (спрайты из anim-art)
+  sk?: string; // контур-набросок (элементы с pathLength="1"): при fx 'draw' сначала рисуется он, потом проявляется предмет
   r?: number; // радиус круга
   d?: string; // контур
   text?: string;
@@ -29,6 +35,12 @@ export interface Anim<P> {
   build(p: P, S: any): Frame[];
   labels(p: P, S: any): string[];
   vars(p: P, S: any): Record<string, number | string>;
+  /** Что ребёнок может нажать на шаге step, чтобы сам сделать переход к следующему кадру. */
+  taps?(p: P, S: any, step: number): { keys: string[]; hint: string; need?: number } | null;
+  /** Кадр, когда нажата только часть элементов (done). Без него: нажатые берутся из следующего кадра. */
+  tapFrame?(p: P, S: any, step: number, done: string[]): Item[];
+  /** Допустимые границы ползунков при текущих параметрах. */
+  ranges?(p: P): Record<string, [number, number]>;
 }
 
 export function fill(tpl: string, vars: Record<string, number | string>): string {
@@ -72,32 +84,39 @@ export function grid(m: number, cols: number, cx: number, cy: number, pitch: num
 }
 
 export function itemStyle(i: Item): string {
-  return `transform:translate(${round(i.x)}px,${round(i.y)}px) rotate(${round(i.rot ?? 0)}deg) scale(1,${i.sy ?? 1});opacity:${i.o ?? 1}`;
+  const s = i.s ?? 1;
+  return `transform:translate(${round(i.x)}px,${round(i.y)}px) rotate(${round(i.rot ?? 0)}deg) scale(${round(s * (i.sx ?? 1))},${round(s * (i.sy ?? 1))});opacity:${i.o ?? 1}${i.delay ? `;--d:${i.delay}ms` : ''}`;
 }
 const round = (v: number) => Math.round(v * 100) / 100;
 
+const shapeCls = (i: Item) => (i.kind === 't' ? `an-s an-t ${i.cls}` : `an-s ${i.cls}`);
+const fxCls = (i: Item) => (i.fx ? `an-fx fx-${i.fx}` : 'an-fx');
+
 function shape(i: Item): string {
-  if (i.kind === 'c') return `<circle class="an-s ${i.cls}" r="${i.r ?? 10}"/>`;
-  if (i.kind === 't') return `<text class="an-s an-t ${i.cls}" dir="ltr">${esc(i.text ?? '')}</text>`;
-  return `<path class="an-s ${i.cls}" d="${i.d ?? ''}"/>`;
+  if (i.kind === 'c') return `<circle class="${shapeCls(i)}" r="${i.r ?? 10}"/>`;
+  if (i.kind === 't') return `<text class="${shapeCls(i)}" dir="ltr">${esc(i.text ?? '')}</text>`;
+  if (i.kind === 'g') return `<g class="${shapeCls(i)}">${i.html ?? ''}</g>`;
+  return `<path class="${shapeCls(i)}" d="${i.d ?? ''}"/>`;
 }
 
 export function renderItems(items: Item[]): string {
-  return items.map((i) => `<g class="an-i" data-k="${i.k}" style="${itemStyle(i)}">${shape(i)}</g>`).join('');
+  return items.map((i) => `<g class="an-i" data-k="${i.k}" style="${itemStyle(i)}"><g class="${fxCls(i)}">${shape(i)}${i.sk ? `<g class="an-sk">${i.sk}</g>` : ''}</g></g>`).join('');
 }
 
-/** Обновляет уже отрисованный SVG до кадра (CSS-переходы дают плавность). */
+/** Обновляет уже отрисованный SVG до кадра (CSS-переходы дают плавность, смена класса fx запускает эффект). */
 export function applyItems(svg: Element, items: Item[]): void {
   for (const i of items) {
     const g = svg.querySelector<SVGElement>(`[data-k="${i.k}"]`);
     if (!g) continue;
     g.setAttribute('style', itemStyle(i));
-    const s = g.firstElementChild;
-    if (!s) continue;
-    const cls = i.kind === 't' ? `an-s an-t ${i.cls}` : `an-s ${i.cls}`;
-    if (s.getAttribute('class') !== cls) s.setAttribute('class', cls);
+    const wrap = g.firstElementChild;
+    const s = wrap?.firstElementChild as (Element & { _h?: string }) | null;
+    if (!wrap || !s) continue;
+    if (wrap.getAttribute('class') !== fxCls(i)) wrap.setAttribute('class', fxCls(i));
+    if (s.getAttribute('class') !== shapeCls(i)) s.setAttribute('class', shapeCls(i));
     if (i.kind === 't' && s.textContent !== (i.text ?? '')) s.textContent = i.text ?? '';
     if (i.kind === 'p' && s.getAttribute('d') !== i.d) s.setAttribute('d', i.d ?? '');
+    if (i.kind === 'g' && s._h !== i.html) { s.innerHTML = i.html ?? ''; s._h = i.html; }
   }
 }
 
@@ -115,6 +134,7 @@ export function printHtml(frames: Frame[], labels: string[], svgLabel: string, v
 export function mount<P extends Record<string, any>>(root: HTMLElement, anim: Anim<P>): void {
   if (root.dataset.ready) return;
   root.dataset.ready = '1';
+  root.classList.add('an-js');
   const S = JSON.parse(root.dataset.strings || '{}');
   let p = anim.clamp(JSON.parse(root.dataset.params || '{}'));
 
@@ -125,11 +145,47 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
   const next = root.querySelector<HTMLButtonElement>('[data-act="next"]')!;
   const reset = root.querySelector<HTMLButtonElement>('[data-act="reset"]')!;
   const print = root.querySelector<HTMLElement>('.anim-print');
+  const doEl = root.querySelector<HTMLElement>('.an-do');
   const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-in]'));
+  // картинки-образцы (градиенты, спрайты) одни на страницу; держим их в body, чтобы скрытый блок их не выключил
+  const defs = document.querySelector('.an-defs');
+  if (defs && defs.parentElement !== document.body) document.body.appendChild(defs);
 
   let frames: Frame[] = [];
   let labels: string[] = [];
   let step = 0;
+  let done: string[] = [];
+
+  const task = () => (step < frames.length - 1 ? anim.taps?.(p, S, step) ?? null : null);
+  const markTaps = () => {
+    const t = task();
+    const pend = t ? t.keys.filter((k) => !done.includes(k)) : [];
+    svg.querySelectorAll('.an-tap').forEach((el) => el.classList.remove('an-tap'));
+    for (const k of pend) svg.querySelector(`[data-k="${k}"]`)?.classList.add('an-tap');
+    if (doEl) doEl.textContent = pend.length ? t!.hint : '';
+  };
+  const tap = (e: MouseEvent) => {
+    const t = task();
+    const pend = t ? t.keys.filter((k) => !done.includes(k)) : [];
+    if (!pend.length) return;
+    let key = (e.target as Element).closest?.('[data-k]')?.getAttribute('data-k') ?? '';
+    if (!pend.includes(key)) {
+      // маленьким пальцам: берём ближайший из тех, что можно нажать
+      let best = 44;
+      key = '';
+      for (const k of pend) {
+        const r = svg.querySelector(`[data-k="${k}"]`)!.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+        if (d < best) { best = d; key = k; }
+      }
+    }
+    if (!key) return;
+    done.push(key);
+    if (done.length >= (t!.need ?? t!.keys.length)) { show(step + 1); return; }
+    const nextItems = frames[step + 1].items;
+    applyItems(svg, anim.tapFrame ? anim.tapFrame(p, S, step, done) : frames[step].items.map((i) => (done.includes(i.k) ? nextItems.find((n) => n.k === i.k) ?? i : i)));
+    markTaps();
+  };
 
   const rebuild = () => {
     frames = anim.build(p, S);
@@ -140,16 +196,24 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
   };
   const show = (n: number) => {
     step = Math.min(frames.length - 1, Math.max(0, n));
+    if (step > 0) root.classList.add('an-seen', 'an-go');
+    done = [];
     applyItems(svg, frames[step].items);
+    markTaps();
     caption.textContent = labels[step];
+    // хвостик облачка смотрит на маскота
+    const who = frames[step].items.find((i) => i.k === '_ms' || i.k === 'man');
+    if (who) caption.style.setProperty('--an-tail', `${Math.min(92, Math.max(8, (who.x / Number(anim.viewBox.split(' ')[2])) * 100))}%`);
     stepNo.textContent = fill(S.stepOf, { n: step + 1, total: frames.length });
     prev.disabled = step === 0;
     reset.disabled = step === 0;
     next.disabled = step === frames.length - 1;
   };
   const syncInputs = () => {
+    const rg = anim.ranges?.(p) ?? {};
     for (const el of inputs) {
       const name = el.dataset.in!;
+      if (rg[name]) { el.min = String(rg[name][0]); el.max = String(rg[name][1]); }
       el.value = String((p as any)[name]);
       const out = root.querySelector(`[data-out="${name}"]`);
       if (out) out.textContent = String((p as any)[name]);
@@ -167,9 +231,23 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
   syncInputs();
   show(0);
 
+  // блок появился на экране: маскот выглядывает с репликой и начинает рисовать первый кадр
+  const go = () => { root.classList.add('an-go'); if (step === 0) caption.textContent = labels[0]; };
+  new IntersectionObserver((es, io) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    if (root.classList.contains('an-go')) return;
+    root.classList.add('an-seen');
+    const intro = root.dataset.intro;
+    if (!intro || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+    caption.textContent = intro;
+    setTimeout(go, 1400);
+  }, { threshold: 0.35 }).observe(root);
+
   prev.addEventListener('click', () => show(step - 1));
   next.addEventListener('click', () => show(step + 1));
   reset.addEventListener('click', () => show(0));
+  svg.addEventListener('click', tap);
   for (const el of inputs) el.addEventListener('input', () => setParams({ ...p, [el.dataset.in!]: Number(el.value) }));
   root.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement) return;

@@ -2,6 +2,7 @@
 // Страница темы по шаблону ТЗ 5: шапка, до/после, программы, три слоя (MDX), педагог, метакогниция
 import Cover from './Cover.astro';
 import SelfCheck from './SelfCheck.astro';
+import Games from './Games.astro';
 import Tasks from './Tasks.astro';
 import Trainer from './Trainer.astro';
 import MakeTen from './anim/MakeTen.astro';
@@ -10,9 +11,10 @@ import Staircase from './anim/Staircase.astro';
 import TenBundle from './anim/TenBundle.astro';
 import FingerPairs from './anim/FingerPairs.astro';
 import EqualScales from './anim/EqualScales.astro';
+import MascotGuide from './mascot/MascotGuide.astro';
 import * as theoryComponents from './theory/index';
 import { t, url, loc, systems, topicById, topicUrl, type Lang, type Topic } from '../lib/site';
-import { theoryFor, teacherFor, isReady } from '../lib/content';
+import { theoryFor, teacherFor, isReady, gamesFor } from '../lib/content';
 
 interface Props { lang: Lang; x: Topic; print?: boolean }
 const { lang, x, print = false } = Astro.props;
@@ -76,7 +78,9 @@ const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
       {Teacher && (
         <div class="teacher-only teacher-plan"><div class="tlabel">{t(lang, 'teacher.only')}</div><Teacher components={components} /></div>
       )}
+      {!print && <Games lang={lang} games={gamesFor(x, lang)} />}
       {!print && <SelfCheck lang={lang} topic={x.id} />}
+      {!print && <MascotGuide lang={lang} topicId={x.id} />}
     </>
   ) : (
     <div class="callout" style="margin-top:28px"><p><b>{t(lang, 'topic.soon')}</b></p><p>{t(lang, 'topic.soon.text')}</p></div>

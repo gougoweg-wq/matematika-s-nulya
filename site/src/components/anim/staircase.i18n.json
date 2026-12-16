@@ -1,45 +1,47 @@
 {
   "ru": {
     "stepOf": "Шаг {n} из {total}",
-    "stopSvg": "остановка на десятке",
+    "stopSvg": "стоп, десяток!",
     "exactSvg": "ровно на 10",
-    "svgLabel": "Лестница от 0 до 20, человечек идёт от {a} на {b} {stairs} ({a} {sign} {b})",
-    "introUp": "{a} + {b}: стоим на ступеньке {a} и поднимаемся на {b} {stairs}, по одной за шаг",
-    "introDown": "{a} − {b}: стоим на ступеньке {a} и спускаемся на {b} {stairs}, по одной за шаг",
-    "walk": "Шаг {s}: теперь стоим на ступеньке {pos}",
-    "stop": "Шаг {s}: ступенька 10, остановка на десятке! До неё мы прошли {need}, а дальше нам осталось пройти ещё {rest}",
+    "svgLabel": "Лестница от 0 до 20, маскот RTS идёт от {a} на {b} {stairs} ({a} {sign} {b})",
+    "introUp": "{a} + {b}. Идём вверх на {b} {stairs}",
+    "introDown": "{a} − {b}. Идём вниз на {b} {stairs}",
+    "walk": "Шаг {s}. Мы на ступеньке {pos}",
+    "stop": "Шаг {s}. Стоп, десяток! Прошли {need}, осталось {rest}",
     "end": {
-      "cross": "{a} {sign} {b} = {res}. Мы прошли через десяток: сначала {need} до 10, потом ещё {rest}",
-      "land": "{a} {sign} {b} = {res}. Пришли ровно на 10 и остановились. Это ещё не переход через десяток: чтобы перейти, надо пройти десятку насквозь и пойти дальше",
-      "short": "{a} {sign} {b} = {res}. До 10 не дошли, значит перехода через десяток нет",
-      "past": "{a} {sign} {b} = {res}. Десяток остался позади, мы его не проходили, перехода нет",
-      "start": "{a} {sign} {b} = {res}. Мы стартовали ровно с 10 и пошли от неё, так что через десяток не переходили"
+      "cross": "{a} {sign} {b} = {res}. Прошли через десяток: {need} и ещё {rest}",
+      "land": "{a} {sign} {b} = {res}. Встали ровно на 10. Это ещё не переход",
+      "short": "{a} {sign} {b} = {res}. До 10 не дошли, перехода нет",
+      "past": "{a} {sign} {b} = {res}. Десяток позади, перехода нет",
+      "start": "{a} {sign} {b} = {res}. Стартовали прямо с 10, перехода нет"
     },
     "stairForms": [
       "ступеньку",
       "ступеньки",
       "ступенек"
-    ]
+    ],
+    "tap": "Нажми на кружок: шагни"
   },
   "en": {
     "stepOf": "Step {n} of {total}",
-    "stopSvg": "stop at the ten",
+    "stopSvg": "stop, a ten!",
     "exactSvg": "exactly 10",
-    "svgLabel": "A staircase from 0 to 20, a little figure walks {b} {stairs} from {a} ({a} {sign} {b})",
-    "introUp": "{a} + {b}: we stand on stair {a} and climb {b} {stairs}, one stair per step",
-    "introDown": "{a} − {b}: we stand on stair {a} and walk down {b} {stairs}, one stair per step",
-    "walk": "Step {s}: now we stand on stair {pos}",
-    "stop": "Step {s}: stair 10, a stop at the ten! We walked {need} to get here, and {rest} more are left to walk",
+    "svgLabel": "A staircase from 0 to 20, the RTS mascot walks {b} {stairs} from {a} ({a} {sign} {b})",
+    "introUp": "{a} + {b}. We climb {b} {stairs}",
+    "introDown": "{a} − {b}. We walk down {b} {stairs}",
+    "walk": "Step {s}. We are on stair {pos}",
+    "stop": "Step {s}. Stop, a ten! {need} done, {rest} to go",
     "end": {
-      "cross": "{a} {sign} {b} = {res}. We crossed the ten: first {need} to reach 10, then {rest} more",
-      "land": "{a} {sign} {b} = {res}. We arrived exactly on 10 and stopped. That is not crossing the ten yet: to cross, you must walk through 10 and keep going",
-      "short": "{a} {sign} {b} = {res}. We did not reach 10, so there is no crossing of the ten",
-      "past": "{a} {sign} {b} = {res}. The ten stayed behind us, we never walked through it, so there is no crossing",
-      "start": "{a} {sign} {b} = {res}. We started exactly on 10 and walked away from it, so we did not cross the ten"
+      "cross": "{a} {sign} {b} = {res}. We crossed the ten: {need} and {rest} more",
+      "land": "{a} {sign} {b} = {res}. We landed exactly on 10. Not a crossing yet",
+      "short": "{a} {sign} {b} = {res}. We did not reach 10, no crossing",
+      "past": "{a} {sign} {b} = {res}. The ten is behind us, no crossing",
+      "start": "{a} {sign} {b} = {res}. We started right on 10, no crossing"
     },
     "stairForms": [
       "stair",
       "stairs"
-    ]
+    ],
+    "tap": "Tap the circle: take a step"
   }
 }

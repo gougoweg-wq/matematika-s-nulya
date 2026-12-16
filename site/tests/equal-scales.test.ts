@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { build, clamp, ends, isValid, labels, stack, vars, STEPS, TILT, AMIN, AMAX, BMIN, BMAX } from '../src/components/anim/equal-scales';
+import { anim, build, clamp, ends, isValid, labels, stack, vars, STEPS, TILT, AMIN, AMAX, BMIN, BMAX } from '../src/components/anim/equal-scales';
 import { fill, renderItems } from '../src/components/anim/anim-core';
 import i18n from '../src/components/anim/equal-scales.i18n.json';
 import { LANGS, noBraces, noOverlap, sameKeys, text, visible } from './helpers';
@@ -13,8 +13,8 @@ describe('equal-scales: 8 + 5', () => {
   it('слева 13 фишек двух цветов (8 и 5), справа 13', () => {
     const l = f[1].items.filter((i) => /^l\d/.test(i.k));
     expect(l).toHaveLength(13);
-    expect(l.filter((i) => i.cls.includes('f-ink'))).toHaveLength(8);
-    expect(l.filter((i) => i.cls.includes('f-violet'))).toHaveLength(5);
+    expect(l.filter((i) => i.html!.includes('#an-ca'))).toHaveLength(8);
+    expect(l.filter((i) => i.html!.includes('#an-cv'))).toHaveLength(5);
     expect(visible(f[1], 'r')).toHaveLength(13);
   });
   it('наклон: пустая правая чаша, ровно, ровно, убрали фишку', () => {
@@ -30,7 +30,14 @@ describe('equal-scales: 8 + 5', () => {
   it('тексты', () => {
     expect(text(f[2], 'top')).toBe('8 + 5 = 13');
     expect(text(f[4], 'top')).toBe('8 + 4 ≠ 13');
-    expect(labels({ a: 8, b: 5 }, S('ru'))[2]).toBe('Слева 8 + 5, справа 13. Слева столько же, сколько справа, поэтому пишем знак =: 8 + 5 = 13');
+    expect(labels({ a: 8, b: 5 }, S('ru'))).toEqual(['Слева 8 + 5. Справа пусто, вот и перекосило', 'Кладём справа 13. Весы ровно!', 'Поровну, значит 8 + 5 = 13', 'Убрали одну фишку. Ой, перекосило!', 'Слева 12, справа 13. Не поровну, пишем ≠']);
+  });
+  it('маскот ведёт: рисует, радуется ровным весам, «упс» при перекосе; ребёнок сам кладёт и снимает фишки', () => {
+    const pose = (n: number) => f[n].items.find((i) => i.k === '_ms')!.cls;
+    expect([0, 1, 3].map(pose)).toEqual(['ms-draws', 'ms-cheer', 'ms-oops']);
+    expect(anim.taps!({ a: 8, b: 5 }, S('ru'), 0)).toEqual({ keys: ['panR'], hint: 'Нажми на правую чашу' });
+    expect(anim.taps!({ a: 8, b: 5 }, S('ru'), 2)!.keys).toEqual(['l12']);
+    expect(anim.taps!({ a: 8, b: 5 }, S('ru'), 1)).toBeNull();
   });
 });
 

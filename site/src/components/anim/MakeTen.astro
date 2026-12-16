@@ -1,7 +1,9 @@
 ---
-import { t, type Lang } from '../../lib/site';
+import type { Lang } from '../../lib/site';
 import i18n from './make-ten.i18n.json';
-import { aRange, bRange, buildFrames, fill, isValid, printHtml, renderInner, stepVars, STEPS, VIEWBOX, type Op } from './make-ten';
+import AnimShell from './AnimShell.astro';
+import { VIEWBOX, aRange, bRange, build, isValid, labels, vars, type Op } from './make-ten';
+import { fill } from './anim-core';
 
 interface Props {
   lang: Lang;
@@ -13,81 +15,29 @@ interface Props {
 const { lang, a = 8, b = 5, op = '+', interactive = false } = Astro.props;
 if (!isValid(op, a, b)) throw new Error(`MakeTen: пара ${a} ${op} ${b} не даёт перехода через десяток`);
 
-const L = (i18n as Record<string, any>)[lang] ?? i18n.ru;
-const part = op === '+' ? L.add : L.sub;
-const vars = stepVars(op, a, b);
-const labels: string[] = part.steps.map((x: string) => fill(x, vars));
-const frames = buildFrames(op, a, b);
-const svgLabel = fill(part.svgLabel, vars);
-const strings = { steps: part.steps, aLabel: part.aLabel, bLabel: part.bLabel, stepOf: L.stepOf, svgLabel: part.svgLabel };
+const key = lang === 'en' ? 'en' : 'ru';
+const part = op === '+' ? i18n[key].add : i18n[key].sub;
+const S = { ...i18n[key], lang: key, svgLabel: part.svgLabel };
+const p = { a, b, op };
 const [amin, amax] = aRange(op);
 const [bmin, bmax] = bRange(op, a);
 ---
 
-<div class="make-ten" data-make-ten data-op={op} data-a={a} data-b={b} data-strings={JSON.stringify(strings)} tabindex="0" role="group" aria-label={labels[0]}>
-  <div class="mt-live">
-    <svg class="mt-svg" viewBox={VIEWBOX} dir="ltr" role="img" aria-label={svgLabel} set:html={renderInner(frames[0])} />
-    <p class="mt-stepno" aria-hidden="true">{fill(L.stepOf, { n: 1, total: STEPS })}</p>
-    <p class="mt-caption" aria-live="polite">{labels[0]}</p>
-    <div class="mt-controls">
-      <button type="button" class="btn ghost" data-act="prev" disabled>{t(lang, 'anim.prev')}</button>
-      <button type="button" class="btn" data-act="next">{t(lang, 'anim.next')}</button>
-      <button type="button" class="btn ghost" data-act="reset" disabled>{t(lang, 'anim.reset')}</button>
+<AnimShell lang={lang} name="make-ten" params={p} strings={S} frames={build(p, S)} labels={labels(p, S)} viewBox={VIEWBOX} svgLabel={fill(part.svgLabel, vars(p))}>
+  {interactive && (
+    <div class="an-pick" dir="ltr">
+      <label>
+        <span>{part.aLabel}: <b data-out="a">{a}</b></span>
+        <input type="range" data-in="a" min={amin} max={amax} step="1" value={a} />
+      </label>
+      <label>
+        <span>{part.bLabel}: <b data-out="b">{b}</b></span>
+        <input type="range" data-in="b" min={bmin} max={bmax} step="1" value={b} />
+      </label>
+      <p class="an-hint">{S.hint}</p>
     </div>
-    {interactive && (
-      <div class="mt-pick" dir="ltr">
-        <label>
-          <span>{part.aLabel}: <b data-out="a">{a}</b></span>
-          <input type="range" data-in="a" min={amin} max={amax} step="1" value={a} />
-        </label>
-        <label>
-          <span>{part.bLabel}: <b data-out="b">{b}</b></span>
-          <input type="range" data-in="b" min={bmin} max={bmax} step="1" value={b} />
-        </label>
-        <p class="mt-hint">{L.hint}</p>
-      </div>
-    )}
-  </div>
-  <div class="anim-print" set:html={printHtml(frames, labels, svgLabel)} />
-</div>
-
-<style is:global>
-  .make-ten { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px; margin: 24px 0; font-family: var(--font-text); color: var(--text); }
-  .make-ten:focus-visible { outline: 3px solid var(--violet-line); outline-offset: 2px; }
-  .make-ten .mt-svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
-  .make-ten .mt-cell { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-  .make-ten .mt-f2bg { fill: var(--violet-soft); transition: opacity .4s; }
-  .make-ten .mt-hl { fill: var(--violet-soft); stroke: var(--violet); stroke-width: 2; stroke-dasharray: 5 4; transition: opacity .4s; }
-  .make-ten .mt-res { fill: none; stroke: var(--violet); stroke-width: 3.5; transition: opacity .4s; }
-  .make-ten .mt-chip { transition: transform .7s ease, opacity .5s ease; }
-  .make-ten .mt-a .mt-dot { fill: var(--anim-known); }
-  .make-ten .mt-b .mt-dot { fill: var(--anim-unknown); }
-  .make-ten .mt-ring { fill: none; stroke: var(--violet); stroke-width: 3; opacity: 0; transition: opacity .4s; }
-  .make-ten .mt-chip[data-hl="1"] .mt-ring { opacity: 1; }
-  .make-ten .mt-n { font: 600 20px var(--font-head); fill: var(--ink); }
-  .make-ten .mt-n2 { fill: var(--violet); }
-  .make-ten[data-op="-"] .mt-n2 { fill: var(--ink); }
-  .make-ten .mt-eq { font: 600 22px var(--font-head); fill: var(--ink); }
-  .make-ten .mt-eq-res { font-size: 26px; font-weight: 800; fill: var(--anim-result-light); }
-  .make-ten .mt-stepno { margin: 8px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
-  .make-ten .mt-caption { margin: 4px 0 12px; font: 500 16px/1.4 var(--font-text); min-height: 2.8em; text-align: center; color: var(--text); }
-  .make-ten .mt-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .make-ten .mt-pick { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .make-ten .mt-pick label { display: grid; gap: 4px; font-size: 15px; }
-  .make-ten .mt-pick input[type="range"] { width: 100%; accent-color: var(--violet); }
-  .make-ten .mt-hint { margin: 0; font-size: 13px; color: var(--muted); }
-  .make-ten .anim-print { display: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .make-ten .mt-chip, .make-ten .mt-f2bg, .make-ten .mt-hl, .make-ten .mt-res, .make-ten .mt-ring { transition: none; }
-  }
-  @media print {
-    .make-ten .mt-live { display: none; }
-    .make-ten .anim-print { display: flex; flex-wrap: wrap; gap: 12px; }
-    .make-ten .mt-print-frame { margin: 0; width: calc(50% - 6px); break-inside: avoid; }
-    .make-ten .mt-print-frame figcaption { font-size: 13px; text-align: center; }
-    .make-ten .mt-chip, .make-ten .mt-f2bg, .make-ten .mt-hl, .make-ten .mt-res { transition: none; }
-  }
-</style>
+  )}
+</AnimShell>
 
 <script>
   import { initAll } from './make-ten';

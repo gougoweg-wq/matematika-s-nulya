@@ -22,3 +22,21 @@ export function teacherFor(x: Topic, lang: Lang) {
   const r = key(x, 'teacher.ru.mdx');
   return teacher[k] ?? teacher[r];
 }
+
+// Игры RTS (math-quests) к теме: topic.json → "games": [{ "id", "topic" }], каталог content/games.json
+import catalog from '../../../content/games.json';
+const meta = import.meta.glob<any>('../../../content/topics/*/*/topic.json', { eager: true, import: 'default' });
+export function gamesFor(x: Topic, lang: Lang) {
+  const list: { id: string; topic: string }[] = meta[key(x, 'topic.json')]?.games ?? [];
+  return list.map(({ id, topic }) => {
+    const g = (catalog.games as Record<string, any>)[id];
+    if (!g) throw new Error(`Игра «${id}» не найдена в content/games.json`);
+    return {
+      id,
+      title: g.title[lang] ?? g.title.ru,
+      about: g.about[lang] ?? g.about.ru,
+      href: `${catalog.base}${id}/?topic=${encodeURIComponent(topic)}&lang=${lang}`,
+      thumb: `${catalog.base}${id}/${lang === 'ru' ? 'thumb.webp' : 'thumb-en.webp'}`,
+    };
+  });
+}

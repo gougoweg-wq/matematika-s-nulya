@@ -1,0 +1,17 @@
+---
+/* Маскот RTS, лаймовый инопланетянин в фиолетовом худи. Один на весь сайт. Описание и правила: animations/mascot.md */
+import './mascot.css';
+import i18n from './mascot.i18n.json';
+import { VIEWBOX, inner, type Pose } from './mascot';
+
+interface Props {
+  pose?: Pose;
+  /** Высота в px. */
+  size?: number;
+  lang?: string;
+}
+const { pose = 'idle', size = 96, lang = 'ru' } = Astro.props;
+const L = (i18n as Record<string, Record<string, string>>)[lang] ?? i18n.ru;
+---
+
+<svg class={`ms ms-${pose}`} viewBox={VIEWBOX} width={Math.round((size * 60) / 74)} height={size} role="img" aria-label={L[pose]} dir="ltr"><g class="ms-all" set:html={inner(pose)} /></svg>

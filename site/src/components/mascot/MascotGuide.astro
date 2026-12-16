@@ -1,0 +1,152 @@
+---
+/* Маскот-гид по теме: живёт в углу экрана, коротко реагирует на разделы, по нажатию отвечает на частые вопросы темы,
+   в конце благодарит и зовёт к играм. Вопросы: content/topics/gNN/<id>/faq.<lang>.json, формат [{ "q", "a" }]. */
+import './mascot.css';
+import i18n from './mascot.i18n.json';
+import Mascot from './Mascot.astro';
+
+interface Props { lang: string; topicId: string }
+const { lang, topicId } = Astro.props;
+const faqs = import.meta.glob<{ q: string; a: string }[]>('../../../../content/topics/*/*/faq.*.json', { eager: true, import: 'default' });
+const find = (l: string) => Object.entries(faqs).find(([k]) => k.endsWith(`/${topicId}/faq.${l}.json`))?.[1];
+const faq = find(lang) ?? find('ru') ?? [];
+const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<string, string>;
+---
+
+<aside class="mg no-print" data-pagefind-ignore="all" data-mg data-pose="idle" data-say={JSON.stringify(L)} hidden>
+  <div class="mg-panel" role="dialog" aria-label={L.faqTitle} hidden>
+    <div class="mg-head"><b>{L.faqTitle}</b><button type="button" class="mg-x" data-mg-close aria-label={L.close}>×</button></div>
+    {faq.length ? (
+      <>
+        <ul class="mg-list">{faq.map((f, i) => <li><button type="button" data-mg-q={i}>{f.q}</button></li>)}</ul>
+        {faq.map((f, i) => (
+          <div class="mg-ans" data-mg-a={i} hidden>
+            <p class="mg-q">{f.q}</p>
+            <p class="mg-a">{f.a}</p>
+            <button type="button" class="btn ghost" data-mg-back>{L.back}</button>
+          </div>
+        ))}
+      </>
+    ) : <p class="mg-a">{L.faqEmpty}</p>}
+  </div>
+  <div class="mg-say" role="status" aria-live="polite" hidden><span data-mg-text></span><button type="button" class="btn lime" data-mg-games hidden>{L.toGames}</button></div>
+  <button type="button" class="mg-me" data-mg-me aria-label={L.open} aria-expanded="false">
+    {(['idle', 'points', 'cheer', 'think'] as const).map((p) => <span class={`mg-pose mg-${p}`}><Mascot pose={p} size={96} lang={lang} /></span>)}
+  </button>
+  <button type="button" class="mg-min" data-mg-min aria-label={L.min}>×</button>
+</aside>
+
+<style is:global>
+  .mg { position: fixed; inset-inline-end: 8px; bottom: 6px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; font-family: var(--font-text); --mg-h: 62px; }
+  .mg > *, .mg button { pointer-events: auto !important; }
+  .mg[hidden], .mg [hidden] { display: none !important; }
+  .mg-me { all: unset; cursor: pointer; display: block; height: var(--mg-h); width: calc(var(--mg-h) * .81); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); filter: drop-shadow(0 3px 6px rgba(4, 7, 37, .25)); }
+  .mg-me:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 12px; }
+  .mg-me:hover { transform: scale(1.06); }
+  .mg-me svg { width: 100%; height: 100%; }
+  .mg-pose { display: none; height: 100%; }
+  .mg[data-pose="idle"] .mg-idle, .mg[data-pose="points"] .mg-points, .mg[data-pose="cheer"] .mg-cheer, .mg[data-pose="think"] .mg-think { display: block; }
+  .mg-min { all: unset; cursor: pointer; position: absolute; inset-inline-end: calc(var(--mg-h) * .74); bottom: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/20px var(--font-text); text-align: center; }
+  .mg-min:focus-visible { outline: 2px solid var(--violet); }
+  .mg.is-min .mg-me { transform: translateY(48%) scale(.72); transform-origin: bottom right; }
+  .mg.is-min .mg-min, .mg.is-min .mg-say { display: none; }
+  .mg-say { position: relative; max-width: min(230px, calc(100vw - 90px)); margin-inline-end: calc(var(--mg-h) * .55); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 16px 16px 4px 16px; padding: 8px 12px; font: 600 14px/1.3 var(--font-text); box-shadow: 0 4px 14px rgba(4, 7, 37, .16); animation: mg-in .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .mg-say .btn { display: flex; margin-top: 8px; padding: 8px 14px; font-size: 14px; }
+  .mg-say .btn[hidden] { display: none; }
+  .mg-panel { width: min(340px, calc(100vw - 16px)); max-height: min(60vh, 440px); overflow: auto; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 20px; padding: 12px 14px 14px; box-shadow: 0 10px 30px rgba(4, 7, 37, .25); animation: mg-in .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .mg-head { display: flex; align-items: center; justify-content: space-between; font: 600 16px var(--font-head); margin-bottom: 8px; }
+  .mg-x { all: unset; cursor: pointer; width: 30px; height: 30px; text-align: center; font: 600 22px/30px var(--font-text); border-radius: 50%; }
+  .mg-x:hover, .mg-x:focus-visible { background: var(--soft); }
+  .mg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .mg-list button { all: unset; cursor: pointer; display: block; box-sizing: border-box; width: 100%; background: var(--soft); border: 1px solid var(--violet-line); border-radius: 14px; padding: 9px 12px; font: 600 14px/1.3 var(--font-text); }
+  .mg-list button:hover, .mg-list button:focus-visible { background: var(--lime); border-color: var(--ink); }
+  .mg-q { margin: 0 0 6px; font: 600 14px/1.3 var(--font-text); color: var(--violet); }
+  .mg-a { margin: 0 0 12px; font: 500 15px/1.45 var(--font-text); }
+  .mg-ans .btn { padding: 8px 14px; font-size: 14px; }
+  @keyframes mg-in { from { transform: translateY(10px) scale(.9); opacity: 0; } }
+  @media (min-width: 900px) { .mg { --mg-h: 92px; inset-inline-end: 18px; bottom: 12px; } .mg-say { font-size: 15px; max-width: 260px; } }
+  @media (prefers-reduced-motion: reduce) { .mg-say, .mg-panel { animation: none; } .mg-me { transition: none; } }
+  @media print { .mg { display: none !important; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-mg]');
+  if (root) {
+    const L: Record<string, string> = JSON.parse(root.dataset.say || '{}');
+    const KEY = 'rts.mascot.min';
+    const say = root.querySelector<HTMLElement>('.mg-say')!;
+    const text = root.querySelector<HTMLElement>('[data-mg-text]')!;
+    const toGames = root.querySelector<HTMLButtonElement>('[data-mg-games]')!;
+    const panel = root.querySelector<HTMLElement>('.mg-panel')!;
+    const me = root.querySelector<HTMLButtonElement>('[data-mg-me]')!;
+    const list = root.querySelector<HTMLElement>('.mg-list');
+    const games = document.querySelector<HTMLElement>('.games');
+    const said = new Set<string>();
+    let timer = 0;
+    const pose = (p: string) => (root.dataset.pose = p);
+    const store = (v: string | null) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* приватный режим */ } };
+
+    const hush = () => { say.hidden = true; if (panel.hidden) pose('idle'); };
+    /** Короткая реплика: один раз за страницу, сама исчезает. */
+    const speak = (key: string, p = 'points', stay = 6500) => {
+      if (said.has(key) || !panel.hidden || !L[key]) return;
+      said.add(key);
+      if (root.classList.contains('is-min') && key !== 'done' && key !== 'doneNoGames') return;
+      root.classList.remove('is-min');
+      text.textContent = L[key];
+      toGames.hidden = key !== 'done';
+      say.hidden = false;
+      pose(p);
+      clearTimeout(timer);
+      if (stay) timer = window.setTimeout(hush, stay);
+    };
+    const openPanel = (open: boolean) => {
+      panel.hidden = !open;
+      me.setAttribute('aria-expanded', String(open));
+      if (open) { clearTimeout(timer); say.hidden = true; showList(); panel.querySelector<HTMLElement>('button')?.focus(); }
+      pose(open ? 'think' : 'idle');
+    };
+    const showList = () => {
+      if (list) list.hidden = false;
+      panel.querySelectorAll<HTMLElement>('[data-mg-a]').forEach((a) => (a.hidden = true));
+      pose('think');
+    };
+    const finish = () => speak(games ? 'done' : 'doneNoGames', 'cheer', 0);
+
+    root.addEventListener('click', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('button');
+      if (!el) { if ((e.target as Element).closest('.mg-say')) hush(); return; }
+      if (el === me) {
+        if (root.classList.contains('is-min')) { root.classList.remove('is-min'); store(null); return; }
+        openPanel(panel.hidden);
+      } else if (el.matches('[data-mg-min]')) { openPanel(false); root.classList.add('is-min'); store('1'); }
+      else if (el.matches('[data-mg-close]')) { openPanel(false); me.focus(); }
+      else if (el.matches('[data-mg-back]')) showList();
+      else if (el.dataset.mgQ !== undefined) {
+        if (list) list.hidden = true;
+        panel.querySelector<HTMLElement>(`[data-mg-a="${el.dataset.mgQ}"]`)!.hidden = false;
+        pose('points');
+      } else if (el === toGames) { hush(); games?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { openPanel(false); me.focus(); } });
+    // «Тема пройдена» в блоке самопроверки
+    document.addEventListener('click', (e) => { if ((e.target as Element).closest?.('[data-selfcheck] [data-done]')) { said.delete('done'); said.delete('doneNoGames'); finish(); } });
+
+    let minimized = false;
+    try { minimized = localStorage.getItem(KEY) === '1'; } catch { /* приватный режим */ }
+    if (minimized) root.classList.add('is-min');
+    root.hidden = false;
+    window.setTimeout(() => speak('hello'), 900);
+
+    // реакции на разделы при прокрутке
+    const watch = (el: Element | null | undefined, fn: () => void, threshold = 0.2) => {
+      if (!el) return;
+      new IntersectionObserver((es, io) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); fn(); } }, { threshold }).observe(el);
+    };
+    const h2 = document.querySelectorAll('.mdx h2');
+    watch(h2[Math.floor(h2.length / 2)], () => speak('half', 'cheer'), 1);
+    watch(document.querySelector('.rts-tasks'), () => speak('tasks'), 0.05);
+    watch(games, () => speak('games', 'cheer'));
+    watch(document.querySelector('[data-selfcheck]'), finish, 0.9);
+  }
+</script>

@@ -5,26 +5,28 @@
     "add": {
       "aLabel": "Сколько есть",
       "bLabel": "Сколько прибавить",
-      "svgLabel": "Две десятирамки с фишками: в первой {a}, во второй {b}",
+      "svgLabel": "Два лотка на 10 клеток с фишками: в первом {a}, во втором {b}. Маскот RTS показывает, как дополнить первый до 10",
       "steps": [
-        "{a} + {b}: сколько всего?",
+        "{a} + {b}. Сколько всего?",
         "До десяти не хватает {need}",
-        "Берём {need} из {b}, первая рамка полная: {ten}",
-        "Во второй осталось {rest}",
-        "{ten} + {rest} = {sum}, значит {a} + {b} = {sum}"
-      ]
+        "Ура, полный десяток!",
+        "А тут осталось {rest}",
+        "{ten} и {rest} это {sum}. Готово!"
+      ],
+      "tap": ["", "Нажми на фишки: переложи {need}", "", "", ""]
     },
     "sub": {
       "aLabel": "Было",
       "bLabel": "Сколько вычесть",
-      "svgLabel": "Две десятирамки с фишками: в первой {ten}, во второй {units}",
+      "svgLabel": "Два лотка на 10 клеток с фишками: в первом {ten}, во втором {units}. Маскот RTS показывает, как вычесть по частям",
       "steps": [
-        "{a} − {b}: сколько останется?",
-        "Разбиваем {b} на {units} и {rest}. Сначала убираем {units}",
-        "{a} − {units} = {ten}, вторая рамка пуста",
-        "Теперь убираем ещё {rest}",
-        "{ten} − {rest} = {res}, значит {a} − {b} = {res}"
-      ]
+        "{a} − {b}. Сколько останется?",
+        "{b} это {units} и {rest}. Сначала уберём {units}",
+        "Остался ровно десяток!",
+        "Теперь уберём ещё {rest}",
+        "Осталось {res}. Готово!"
+      ],
+      "tap": ["", "Нажми на фишки: убери {units}", "", "Нажми на фишки: убери {rest}", ""]
     }
   },
   "en": {
@@ -33,26 +35,28 @@
     "add": {
       "aLabel": "Start with",
       "bLabel": "Add",
-      "svgLabel": "Two ten frames: {a} counters in the first, {b} counters in the second",
+      "svgLabel": "Two ten trays with counters: {a} in the first, {b} in the second. The RTS mascot shows how to fill the first one to 10",
       "steps": [
-        "{a} + {b}: how many in all?",
-        "We need {need} more to reach ten",
-        "Take {need} from the {b}, the first frame is full: {ten}",
-        "{rest} are left in the second frame",
-        "{ten} + {rest} = {sum}, so {a} + {b} = {sum}"
-      ]
+        "{a} + {b}. How many in all?",
+        "We need {need} more to make ten",
+        "Hooray, a full ten!",
+        "And {rest} are left here",
+        "{ten} and {rest} make {sum}. Done!"
+      ],
+      "tap": ["", "Tap the counters: move {need}", "", "", ""]
     },
     "sub": {
       "aLabel": "Start with",
       "bLabel": "Take away",
-      "svgLabel": "Two ten frames: {ten} counters in the first, {units} counters in the second",
+      "svgLabel": "Two ten trays with counters: {ten} in the first, {units} in the second. The RTS mascot shows how to take away in parts",
       "steps": [
-        "{a} − {b}: how many are left?",
-        "Split {b} into {units} and {rest}. First take away {units}",
-        "{a} − {units} = {ten}, the second frame is empty",
+        "{a} − {b}. How many are left?",
+        "{b} is {units} and {rest}. First take away {units}",
+        "Exactly ten left!",
         "Now take away {rest} more",
-        "{ten} − {rest} = {res}, so {a} − {b} = {res}"
-      ]
+        "{res} left. Done!"
+      ],
+      "tap": ["", "Tap the counters: take away {units}", "", "Tap the counters: take away {rest}", ""]
     }
   }
 }

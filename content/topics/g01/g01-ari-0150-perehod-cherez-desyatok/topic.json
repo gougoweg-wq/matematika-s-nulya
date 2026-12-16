@@ -7,7 +7,9 @@
     "ru": "Сложение и вычитание с переходом через десяток",
     "en": "Adding and subtracting across ten"
   },
-  "prerequisites": ["g01-ari-0140-slozhenie-vychitanie-20-bez-perehoda"],
+  "prerequisites": [
+    "g01-ari-0140-slozhenie-vychitanie-20-bez-perehoda"
+  ],
   "leads_to": [
     "g01-wrd-0160-zadachi-bolshe-menshe-na",
     "g02-ari-0040-slozhenie-vychitanie-100-ustno"
@@ -64,36 +66,61 @@
     {
       "id": "make-ten",
       "title": "Дополни до десяти (через десяток)",
-      "default_in": ["ru", "uk", "cambridge", "us", "de"],
-      "also": ["ib"],
+      "default_in": [
+        "ru",
+        "uk",
+        "cambridge",
+        "us",
+        "de"
+      ],
+      "also": [
+        "ib"
+      ],
       "source": "CCSS 1.OA.C.6 прямо называет making ten и decomposing a number leading to a ten (высокая уверенность); для ru, uk, cambridge, de основным поставлен по учебной практике (средняя уверенность, прямой пункт программы не проверен)"
     },
     {
       "id": "counting-on",
       "title": "Досчитай (счёт вперёд и назад)",
       "default_in": [],
-      "also": ["us", "cambridge", "ib"],
+      "also": [
+        "us",
+        "cambridge",
+        "ib"
+      ],
       "source": "CCSS 1.OA.C.6 (counting on), Cambridge Stage 1 1Ni.02, IB PYP.P2.24"
     },
     {
       "id": "near-doubles",
       "title": "Почти двойняшки",
-      "default_in": ["us"],
-      "also": ["cambridge", "ib"],
+      "default_in": [
+        "us"
+      ],
+      "also": [
+        "cambridge",
+        "ib"
+      ],
       "source": "CCSS 1.OA.C.6 (equivalent easier sums, 6 + 7 = 6 + 6 + 1); Cambridge Stage 1 1Ni.06 doubles; IB PYP.P2.24 doubles"
     },
     {
       "id": "think-addition",
       "title": "Вычитание через сложение",
-      "default_in": ["us"],
-      "also": ["ru", "de"],
+      "default_in": [
+        "us"
+      ],
+      "also": [
+        "ru",
+        "de"
+      ],
       "source": "CCSS 1.OA.B.4 и 1.OA.C.6 (relating addition and subtraction); ФРП 1 кл. 1кл:2.2 вычитание как действие, обратное сложению; Bayern M1/2 1.2/1"
     },
     {
       "id": "number-line",
       "title": "Прыжки по числовой прямой",
       "default_in": [],
-      "also": ["uk", "cambridge"],
+      "also": [
+        "uk",
+        "cambridge"
+      ],
       "source": "research/metody.md: счёт вверх на числовой прямой, uk;cambridge (средняя уверенность)"
     }
   ],
@@ -102,6 +129,23 @@
     "theory": "draft",
     "tasks": "draft",
     "animations": "draft",
-    "translations": { "en": "draft", "he": "todo" }
-  }
+    "translations": {
+      "en": "draft",
+      "he": "todo"
+    }
+  },
+  "games": [
+    {
+      "id": "nitro",
+      "topic": "make10"
+    },
+    {
+      "id": "pond",
+      "topic": "make10"
+    },
+    {
+      "id": "truck",
+      "topic": "make10"
+    }
+  ]
 }

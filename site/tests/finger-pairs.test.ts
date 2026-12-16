@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { build, clamp, isValid, labels, vars, STEPS, KMIN, KMAX } from '../src/components/anim/finger-pairs';
+import { anim, build, clamp, isValid, labels, vars, STEPS, KMIN, KMAX } from '../src/components/anim/finger-pairs';
 import { fill, renderItems } from '../src/components/anim/anim-core';
 import i18n from '../src/components/anim/finger-pairs.i18n.json';
 import { LANGS, noBraces, sameKeys, text } from './helpers';
@@ -26,12 +26,22 @@ describe('finger-pairs: k=7', () => {
     expect(text(f[2], 'cap')).toBe('загнуто: 7');
     expect(text(f[3], 'cap')).toBe('загнуто: 7, осталось: 3');
     expect(text(f[4], 'cap')).toBe('7 + 3 = 10');
-    expect(labels({ k: 7 }, S('ru'))[4]).toContain('пара для 7 это 10 − 7 = 3');
+    expect(labels({ k: 7 }, S('ru'))).toEqual(['Ищем пару для 7. Сколько не хватает до 10?', 'Загибаем 7 пальцев', 'Считаем загнутые: их 7', 'А торчат 3. Это пара для 7!', '7 + 3 = 10. Дай пять! И ещё пять']);
   });
-  it('торчащие пальцы окрашены в цвет ответа с шага 4', () => {
-    expect(fingers(f[3])[9].cls).toContain('f-violet');
-    expect(fingers(f[3])[0].cls).toContain('f-ink');
-    expect(fingers(f[1])[9].cls).toContain('f-paper');
+  it('торчащие пальцы обведены с шага 4, загнутые темнее', () => {
+    expect(fingers(f[3])[9].cls).toBe('hl');
+    expect(fingers(f[3])[0].cls).toBe('');
+    expect(fingers(f[1])[9].cls).toBe('');
+    expect(fingers(f[1])[0].html).toContain('#an-gsk2');
+    expect(fingers(f[1])[9].html).toContain('#an-gsk)');
+  });
+  it('ребёнок сам загибает 7 пальцев, маскот рисует и радуется паре', () => {
+    const t = anim.taps!({ k: 7 }, S('ru'), 0)!;
+    expect(t.keys).toEqual(['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6']);
+    expect(t.hint).toBe('Нажимай на пальцы: загни 7');
+    expect(anim.taps!({ k: 7 }, S('ru'), 1)).toBeNull();
+    expect(f[0].items.find((i) => i.k === '_ms')!.cls).toBe('ms-draws');
+    expect(f[4].items.find((i) => i.k === '_ms')!.cls).toBe('ms-cheer');
   });
 });
 

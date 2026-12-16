@@ -1,54 +1,13 @@
-## First, let us sort out the words
-
-This topic has some words you may not know yet. That is normal, grown-ups once did not know them either. In the text below, such words are underlined: tap an underlined word and an explanation pops up.
-
-Here are the main words with examples. Skim them once now, and come back whenever you like.
-
-**Numbers, digits and tens**
-
-<Words ids="chislo,cifra,odnoznachnoe,dvuznachnoe,edinica,desyatok,cifry-v-chisle,chisla-do-20,nol" />
-
-**Parts of a number**
-
-<Words ids="chast,razlozhit,sostav-chisla,para-do-10,dopolnit-do-10,rovno,ostavshayasya-chast,peremestit" />
-
-**Signs and addition**
-
-<Words ids="znak,ravno,plyus,slozhenie,pribavit,slagaemoe,summa,neizvestnoe-slagaemoe,kvadratik" />
-
-**Subtraction**
-
-<Words ids="vychitanie,otnyat,minus,umenshaemoe,vychitaemoe,raznost,ostalos,bolshe-menshe" />
-
-**Calculations, problems and checking**
-
-<Words ids="primer,reshit,otvet,zadacha,deistvie,sleva-napravo,proverka" />
-
-**Our trick and its pictures**
-
-<Words ids="perekhod,desyatiramka,fishka,polnaya-ramka,chislovaya-pryamaya" />
-
-**Other ways and the star**
-
-<Words ids="dvoynyashki,schet-vpered,schet-nazad,krugloe-chislo,zvezdochka" />
-
 ## In 30 seconds
 
-You can already <Term id="pribavit">add</Term> within ten. But how do you work out $8 + 5$ when the answer is bigger than 10?
-
-Here is a trick. First make exactly 10, then add what is still left.
-
-This is how it looks. To get from 8 to 10 you need 2 more. Take those 2 from the 5. Now you have a <Term id="desyatok">ten</Term>. There are 3 left in the 5. Ten and 3 more make 13.
+You can already <Term id="pribavit">add</Term> within ten. But how do you work out $8 + 5$ when the answer is bigger than 10? First make exactly 10, then add what is left. Watch 2 counters hop from the 5 over to the 8: you get a <Term id="desyatok">ten</Term> and 3 more.
 
 <MakeTen lang="en" a={8} b={5} />
 
 <Callout title="The big idea">
 
-To add across ten, first <Term id="dopolnit-do-10">make the first number up to 10</Term>, then add <Term id="ostavshayasya-chast">the part that is left</Term>:
-$8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
-
-Subtraction works the same way in reverse. Go down to 10 first, then take away what is still left to take away:
-$13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
+First <Term id="dopolnit-do-10">make the first number up to 10</Term>, then add <Term id="ostavshayasya-chast">the part that is left</Term>: $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
+Subtraction is the same, going down: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
 
 </Callout>
 
@@ -56,375 +15,161 @@ $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
 
 ### Why do you need this?
 
-You have 8 sweets in your pocket. A friend gives you 5 more. Counting every sweet one by one takes ages, and it is easy to lose count, especially when the sweets are sticky and you want to eat them. With this trick you get the answer in a couple of seconds.
-
-People use it for change in a shop, steps on a staircase and points in a game. In Year 2 or Grade 2 you will use the same trick for bigger numbers, like $38 + 5$.
-
-The trick needs three things. First: knowing what a ten is. Second: knowing how to split a number into two parts. Third: knowing what it means to cross ten. We will go through them one by one. It is not hard, and there is no rush.
+You have 8 sweets and a friend gives you 5 more. Counting them one by one takes ages, and you want to eat them already. With this trick you get the answer in seconds. It needs three things: a ten, splitting a number, and "crossing ten". One at a time.
 
 ### What is a ten?
 
-Let us start with sticks. Put 10 counting sticks in front of you. Counting them one by one is annoying: you can lose count, and the sticks roll around the table.
-
-So people came up with tying sticks together. Take 10 sticks and put a rubber band round them. Now you have one bundle. A bundle of 10 sticks is called a <Term id="desyatok">ten</Term>. Remember: a ten is always exactly 10, not 9 and not 11.
-
-Why 10? Because 10 is handy. You have 10 fingers, so ten is easy to show and to check. And counting bundles of 10 is much quicker than counting single sticks. Think of a bundle as "all ten fingers at once".
-
-Now take 3 more sticks and put them to one side. They are loose, not in a bundle. Loose sticks are called <Term id="edinica">ones</Term>. Altogether you have 1 ten and 3 ones.
-
-That is how the number 13 is built. It is written with two <Term id="cifra">digits</Term>: 1 and 3. The left digit tells how many bundles of ten. The right digit tells how many loose sticks. One ten and three ones: digits 1 and 3, the number 13.
-
-Press "Next" and watch the scattered sticks turn into a bundle, and then into a number.
+10 sticks are hard to count one by one, they roll all over the table. So we put a rubber band round them. A bundle of 10 sticks is a <Term id="desyatok">ten</Term>. We use 10 because we have 10 fingers. Sticks left loose are <Term id="edinica">ones</Term>. Press "Next".
 
 <TenBundle lang="en" units={3} />
 
-Now the same thing as a picture. A frame of 10 squares is called a <Term id="desyatiramka">ten frame</Term>. You put one <Term id="fishka">counter</Term> in each square. When all 10 squares are filled, the frame is full. A full frame is one ten, just drawn. A ten likes to be full: then it is easy to work with.
-
-Here is 13: a full frame and 3 more counters next to it.
-
-```text
-● ● ● ● ●      ● ● ○ ○ ○
-● ● ● ● ●      ○ ○ ○ ○ ○
-```
-
-On the left the frame is full: 10 counters, one ten. On the right there are 3 loose counters: 3 ones. In numbers: $13 = 10 + 3$.
-
-Remember this: every number from 11 to 19 is a ten and a few ones. 14 is a ten and 4. 17 is a ten and 7. 19 is a ten and 9. The number 10 is one ten and no ones.
-
-Try it yourself.
+The number 13 is written with two <Term id="cifra">digits</Term>: the left one says how many bundles of ten, the right one how many loose sticks. So $13 = 10 + 3$, not 31. A frame of 10 squares is a <Term id="desyatiramka">ten frame</Term> and the dots in it are <Term id="fishka">counters</Term>. A full frame is one ten.
 
 <Hinge q="In the number 16 there is one ten and how many ones?" options={[
-  { text: '6', ok: true, why: 'Correct. The right digit, 6, tells about loose sticks: there are 6. One ten and 6 ones: 10 + 6 = 16.' },
-  { text: '1', why: 'The digit 1 is on the left, so it is about the ten. The ones are the right digit, 6.' },
-  { text: '10', why: '10 is the ten itself, and it is already counted. The ones are the loose sticks. There are 6 of them.' },
-  { text: '7', why: 'You may have added 1 to 6. But we are not adding, we are reading the number. The right digit is 6, so 6 ones.' }
+  { text: '6', ok: true, why: 'Yes. The right digit, 6, is the loose sticks: 10 + 6 = 16.' },
+  { text: '1', why: 'The digit 1 is on the left, so it is the ten. The ones are the right digit, 6.' },
+  { text: '10', why: '10 is the ten itself, already counted. There are 6 loose ones.' },
+  { text: '7', why: 'We are not adding, we are reading the number. The right digit is 6, so 6 ones.' }
 ]} />
-
-<Hinge q="How many sticks in all: 1 ten and 4 ones?" options={[
-  { text: '14', ok: true, why: 'Correct. A ten is 10 sticks, and 4 more: 10 + 4 = 14.' },
-  { text: '5', why: 'You added 1 and 4. But a ten is not one stick, it is a whole bundle of 10 sticks.' },
-  { text: '41', why: 'The digits are in the wrong order. Tens go on the left and ones on the right: 1 ten and 4 ones is 14.' },
-  { text: '104', why: 'There is an extra zero here. The ten already includes 10 sticks and 4 are added. In all that is 14.' }
-]} />
-
-<Teacher>
-
-Technique here: **CPA**. First a bundle of sticks in the hands, then the ten frame, then the numbers $13 = 10 + 3$. Let the learner tie the bundle and say "one ten and three ones" aloud. If they mix up 14 and 41, go back to the sticks and show that the left digit counts the bundles.
-
-</Teacher>
 
 ### How to split a number into two parts
 
-Now the second thing the trick needs: splitting a number into parts.
-
-Imagine you have 5 buttons. Put them into two piles. One pile has 2 buttons, the other has 3. Count them all together: 5 again. No button vanished and none appeared, we only sorted them into piles. If you do not believe it, count them. If one is missing, look under the sofa: the cat probably took it.
-
-This is called <Term id="razlozhit">splitting a number into parts</Term>. We write it $5 = 2 + 3$. It means: five buttons are the same amount as 2 buttons and 3 more buttons. The sign <Term id="ravno">equals</Term> here means "the same amount": both sides have the same number of buttons.
-
-Press "Next" and watch: the counters move into two piles and back, and there are still the same number of them.
+Put 5 buttons into two piles: 2 and 3. Still 5 in all, nothing vanished (if one did, check under the sofa, the cat may have taken it). This is <Term id="razlozhit">splitting a number into parts</Term>: $5 = 2 + 3$. The sign <Term id="ravno">equals</Term> means "the same amount".
 
 <SplitNumber lang="en" n={5} a={2} />
 
-You can split 5 in other ways too: $5 = 1 + 4$ or $5 = 3 + 2$. Any two parts that make 5 together. Such parts are called a <Term id="sostav-chisla">number bond</Term>.
-
-How do you check that a split is right? Add the parts. If you get the number you started with, it is right. $2 + 3 = 5$, so it is right. But $2 + 4 = 6$ is not five, so 5 cannot be split like that.
-
-Now <Term id="para-do-10">pairs that make 10</Term>. These are two numbers that make exactly 10 together. Take your ten fingers. Fold down 8 fingers. How many are still up? Two. So 8 and 2 are a pair: $8 + 2 = 10$. Here are all the pairs:
-
-- 9 and 1
-- 8 and 2
-- 7 and 3
-- 6 and 4
-- 5 and 5
-
-How do you find the pair for any number without remembering? Show 10 fingers and fold down as many as the number says. The fingers that are still up are the pair. For example for 7: fold down 7 and 3 are left. So the pair for 7 is 3.
-
-Press "Next" and watch it on the fingers. You can pick another number with the slider.
+Any two parts that make 5 together work. These are a <Term id="sostav-chisla">number bond</Term>. The most useful ones are <Term id="para-do-10">pairs that make 10</Term>: 9 and 1, 8 and 2, 7 and 3, 6 and 4, 5 and 5. To find a pair, hold up 10 fingers and fold down your number: the fingers still up are the pair.
 
 <FingerPairs lang="en" k={7} interactive />
 
-This is called <Term id="dopolnit-do-10">making a number up to 10</Term>: finding how many more it needs. Our whole trick is built on this question: "How many more to reach ten?"
-
-Let us practise.
+This is "<Term id="dopolnit-do-10">making up to 10</Term>". The whole trick rests on one question: "How many more to reach ten?"
 
 <Hinge q="How many more does 7 need to reach ten?" options={[
-  { text: '3', ok: true, why: 'Correct. Fold down 7 fingers and 3 are left. Check: 7 + 3 = 10.' },
-  { text: '2', why: 'Check: 7 + 2 = 9, which is not ten yet. One more is needed, so 3.' },
-  { text: '4', why: 'Check: 7 + 4 = 11, which is already more than ten. We need exactly 10, so 3.' },
-  { text: '17', why: 'That is a different number. We are looking for how much to add to 7 to get 10, not 17. The answer is 3.' }
+  { text: '3', ok: true, why: 'Yes. Fold down 7 fingers, 3 are left. Check: 7 + 3 = 10.' },
+  { text: '2', why: '7 + 2 = 9, that is not ten yet. You need 3.' },
+  { text: '4', why: '7 + 4 = 11, which is more than ten. You need exactly 10, so 3.' },
+  { text: '17', why: 'We want what to add to 7 to get 10. The answer is 3.' }
 ]} />
-
-<Hinge q="Split 6 into 1 and what? 6 = 1 + ?" options={[
-  { text: '5', ok: true, why: 'Correct. 1 + 5 = 6. If one part is taken, the other part is what is left.' },
-  { text: '6', why: 'We are splitting six, not copying it. One part, 1, is taken. What is left is 6 − 1 = 5.' },
-  { text: '4', why: 'Check by adding: 1 + 4 = 5, but we need 6. The answer is 5.' },
-  { text: '7', why: 'Check: 1 + 7 = 8, which is more than 6. The two parts together must make exactly 6.' }
-]} />
-
-Well done, the hardest part is behind you. It gets easier from here.
-
-<Teacher>
-
-Technique: **retrieval practice** and relying on number bonds. If the learner cannot name the pair to 10 in 2 or 3 seconds, practise with fingers and the game "Give me 10", and then move on to the trick. Without this step the main trick will not work.
-
-</Teacher>
 
 ### What does "crossing ten" mean?
 
-Imagine a staircase. The steps have numbers on them: 1, 2, 3 and on upwards. Step number 10 is special, a good place to stop. It is the border between the first ten and the second.
-
-You stand on step 8 and want to climb 5 steps. You go: 9, 10 (stop at ten), 11, 12, 13. You end up on 13. You went past step 10 and kept going. That is <Term id="perekhod">crossing ten</Term>: a path where you go past the number 10.
-
-Press "Next" and watch the little figure walk up the steps and stop at the ten.
+Think of a staircase. Step 10 is special: you can stop there. You stand on 8 and go up 5 steps: 9, 10 (stop), 11, 12, 13. You went past ten and kept going. That is <Term id="perekhod">crossing ten</Term>. If you stop exactly on 10 ($8 + 2$), you did not cross. Going down works the same way.
 
 <Staircase lang="en" a={8} b={5} />
 
-Compare with $8 + 1$. You go one step from 8: 9. You did not even reach ten. No crossing. And with $8 + 2$ there is no crossing either: you arrive exactly at 10 and stop. There is a crossing when you reach 10 and keep going: $8 + 3$, $8 + 4$, $8 + 5$ and so on.
-
-Here is $8 + 2$: the figure arrives exactly at 10 and stops. Press "Next" and compare with the previous picture.
-
-<Staircase lang="en" a={8} b={2} />
-
-It is the same going down. You stand on 13 and want to go down 5 steps. You go: 12, 11, 10 (stop), 9, 8. You went past ten downwards, which is crossing ten too.
-
-Before, you worked out sums with answers up to 10. There you can show it on your fingers. But when you have to cross ten, fingers are not enough, there are only 10. That is why we use a trick: we stop at ten on purpose and rest there, like on a landing of a staircase.
-
-In a picture, a <Term id="chislovaya-pryamaya">number line</Term> looks like a long staircase lying down: the numbers stand in order. One hop from 8 to 10 and another hop from 10 to 13.
-
-<MakeTen lang="en" a={8} b={5} />
-
-Check yourself.
-
-<Hinge q="Which sum crosses ten?" options={[
-  { text: '7 + 5', ok: true, why: 'Correct. From 7 go up: 8, 9, 10, 11, 12. You went past ten and kept going. The answer is 12.' },
-  { text: '6 + 3', why: 'From 6: 7, 8, 9. You stopped at 9 and did not reach 10. No crossing.' },
-  { text: '4 + 4', why: 'From 4 to 8, you did not reach ten. No crossing.' },
-  { text: '5 + 5', why: 'You arrived exactly at 10 and stopped. You did not cross ten: you would have to keep going.' }
-]} />
+Fingers run out here, there are only 10. So we stop at ten on purpose. On a <Term id="chislovaya-pryamaya">number line</Term> it is two hops: from 8 to 10 and from 10 to 13.
 
 ### Start with real objects
 
-Now you have everything you need. Let us do $8 + 5$ with our hands.
+You need a box with 10 spaces, 8 red buttons and 5 blue ones.
 
-**Step 1. Objects.** You need a box with 10 spaces (an egg box works, or draw two rows of five squares), 8 red buttons and 5 blue buttons. The box is our ten frame.
+1. Put the 8 red buttons in the box. 2 spaces are empty: 10 spaces, 8 used.
+2. <Term id="peremestit">Move</Term> 2 blue buttons into the empty spaces. No more fit.
+3. The box is full: that is 10. 3 blue buttons are left: there were 5, we moved 2.
+4. So you have a ten and 3 ones, that is 13.
 
-1. Put 8 red buttons in the frame, one in each space. Count aloud.
-2. Look at the frame. How many spaces are empty? Two.
-3. How do we know it is two? The frame has 10 spaces and 8 are filled. The empty ones are exactly what is missing to ten. Check on your fingers: fold down 8 and 2 are left.
-4. Now put the 5 blue buttons next to it.
-5. Take 2 blue buttons and <Term id="peremestit">move them over</Term> into the empty spaces. Why exactly 2? Because there are two empty spaces. No more fit.
-6. Look. The frame is full: exactly 10 buttons. That is one ten.
-7. How many blue buttons are left outside? There were 5 and we moved 2. Three are left. Check: 2 and 3 together make 5, so nothing got lost.
-8. Now you have a full frame and 3 more buttons. That is one ten and 3 ones, so 13.
-
-You solved $8 + 5$ without counting all 13 buttons one by one. Notice that there are the same number of buttons as before: we only moved them from a pile into the frame. That is why the answer is right.
-
-**Step 2. Picture.** The same thing is drawn here. Press "Next" and watch two counters move into the first frame.
+No buttons were added, we only moved them, so the answer is right.
 
 <MakeTen lang="en" a={8} b={5} />
 
-**Step 3. Numbers.** Now write down what you did with your hands. The sign <Term id="plyus">plus</Term> means "put more" and the sign <Term id="ravno">equals</Term> means "the same amount". The line reads like a story: "8 and 5 more is the same amount as 13".
-
-Why exactly "equals"? Press "Next" and watch the scale: while both pans hold the same amount, the scale stays level, and then we may write =.
+Now the numbers. The sign <Term id="plyus">plus</Term> means "put more" and "=" means "the same amount", like scales: the pans balance.
 
 <EqualScales lang="en" a={8} b={5} />
 
-$8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
+$8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$. The numbers 8 and 5 are the <Term id="slagaemoe">addends</Term>, the answer 13 is the <Term id="summa">sum</Term>.
 
-We read it: add 2 to 8 and get ten. Then add 3 and get 13. We split the five into 2 and 3, just like we split the buttons.
-
-What the numbers are called. The numbers 8 and 5, which we add, are the <Term id="slagaemoe">addends</Term>. The answer 13 is the <Term id="summa">sum</Term>.
-
-Now <Term id="vychitanie">subtraction</Term>. It works with buttons too.
-
-1. Put 10 buttons in the frame. It is full.
-2. Put 3 more next to it. That is 13 in all: a ten and 3 ones.
-3. You need to <Term id="otnyat">take away</Term> 5. That means removing 5 buttons. The sign <Term id="minus">minus</Term> in the numbers means "take away".
-4. Why take away the loose ones first? Because that is how we get down to ten, a place to rest. And it is easy to count: we took away the loose ones and exactly a ten is left.
-5. Take away the 3 buttons that lie outside. A full frame is left: 10.
-6. We took away 3, but we had to take away 5. How many more? Split 5 into 3 and 2. We took away 3, so 2 are still left to take away.
-7. Take 2 buttons out of the frame. There were 10, now there are 8.
+Now <Term id="vychitanie">subtraction</Term>. The box has 10 and 3 more beside it, 13 in all. We need to <Term id="otnyat">take away</Term> 5 (the sign <Term id="minus">minus</Term> means "remove"). First remove the 3 loose ones to reach ten. We took 3 of the 5, so 2 more to go: the ten becomes 8.
 
 <MakeTen lang="en" a={13} b={5} op="-" />
 
-In numbers: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
-
-What the numbers are called. In $13 - 5$ the 13 is the <Term id="umenshaemoe">number we start with</Term>: we take away from it. The 5 is <Term id="vychitaemoe">the number we take away</Term>. The answer, 8, is the <Term id="raznost">difference</Term>.
-
-And if you are not sure, check. The opposite operation brings you back: $8 + 5 = 13$. We are back at 13, so the answer is right. If you took away and then put back, you end up where you started. Like blocks: take them off, put them back, the same number again.
+$13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$. Here 13 is the <Term id="umenshaemoe">number we start with</Term>, 5 is <Term id="vychitaemoe">the number we take away</Term>, and 8 is the <Term id="raznost">difference</Term>. Check: $8 + 5 = 13$, back where we began.
 
 <Teacher>
 
-What to prepare: an egg box or a paper ten frame (2 by 5), 20 counters in two colours (buttons, bottle tops, counting sticks) and a sheet for writing. Technique: **CPA** (objects, then picture, then numbers). With one learner, go through all three steps on one example before opening the animation. Let them move the counters themselves and answer "why 2?" and "why do we take away the loose ones first?".
+Prepare an egg box and 20 counters in two colours. Technique: **CPA**. Let the learner move the counters and answer "why 2?".
 
 </Teacher>
 
 ### The rule
 
-Now that you have seen it with your hands, here are the rules. They are short.
-
 <Rule title="Adding across ten (make ten)">
 
-1. Find how many the first number needs to reach 10.
-2. Take that many from the second number. Now you have exactly 10.
-3. Add what is left of the second number.
+1. See how many the first number needs to reach 10.
+2. Take that many from the second number.
+3. Add what is left of it.
 
-Example: $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
-
-Why it works: we split the second number into two parts and then added the parts one after the other. The sum does not change because the parts together make the same number.
+Example: $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$. Why it works: the parts of the second number make the same number together, so the sum does not change.
 
 </Rule>
 
 <Rule title="Subtracting across ten">
 
-1. Find how many ones the number has above ten.
-2. Take away that many, so that exactly 10 is left.
-3. Take away from the ten what is still left to take away.
+1. Take away enough to be left with exactly 10.
+2. Take what is still left to take away from the ten.
 
-Example: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
-
-Why it works: we split the number we take away into two parts and remove the parts one after the other. We go down to ten first because it is easy to take away from a ten: it is a whole bundle.
+Example: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$. Why it works: we take the parts away one after another, and a whole ten is easy to subtract from.
 
 </Rule>
 
 ### Watch me solve it
 
-Now I solve and you watch and listen to what I say to myself. Press "Next step". Each step is one action.
-
 <Steps title="Example 1: 8 + 5">
-<Step why="We are crossing ten, so first we ask: how many does 8 need to reach ten? It needs 2. Check on fingers: fold down 8, 2 are left.">$8 + \square = 10$, need $2$</Step>
-<Step why="Where do we take these 2 from? From the five. Split 5 into two parts: one part 2, the other part 3. Check: 2 + 3 = 5.">$5 = 2 + 3$</Step>
-<Step why="First add 2 and get exactly ten.">$8 + 2 = 10$</Step>
-<Step why="To the ten we add what is left of the five, which is 3. Ten and three.">$10 + 3 = 13$</Step>
-<Step why="Write the answer. It is the same as if we had counted one by one.">$8 + 5 = 13$</Step>
+<Step why="How many does 8 need to reach ten? Two.">$8 + 2 = 10$</Step>
+<Step why="Those 2 came from the 5, so 3 are left (5 = 2 + 3).">$5 = 2 + 3$</Step>
+<Step why="Add what is left to the ten.">$10 + 3 = 13$</Step>
 </Steps>
 
-<Steps title="Example 2: 9 + 6">
-<Step why="How many does 9 need to reach ten? Only 1. It is the easiest pair.">$9 + \square = 10$, need $1$</Step>
-<Step why="Take 1 from the six. Split 6 into 1 and 5. Check: 1 + 5 = 6.">$6 = 1 + 5$</Step>
-<Step why="We added 1 and got ten.">$9 + 1 = 10$</Step>
-<Step why="Add the part that is left, 5, to the ten.">$10 + 5 = 15$</Step>
-<Step why="The answer.">$9 + 6 = 15$</Step>
+<Steps title="Example 2: 13 - 5">
+<Step why="Split 5 into 3 and 2: take the 3 first to reach ten.">$5 = 3 + 2$</Step>
+<Step why="We took the 3 loose ones and have a ten.">$13 - 3 = 10$</Step>
+<Step why="2 more to take away. Check: 8 + 5 = 13.">$10 - 2 = 8$</Step>
 </Steps>
 
-<Steps title="Example 3: 7 + 5">
-<Step why="How many does 7 need to reach ten? Three. Remember the pair: 7 and 3.">$7 + \square = 10$, need $3$</Step>
-<Step why="Take 3 from the five. Split 5 into 3 and 2. Check: 3 + 2 = 5.">$5 = 3 + 2$</Step>
-<Step why="We added 3 and got ten.">$7 + 3 = 10$</Step>
-<Step why="There are 2 left of the five. Add them to the ten.">$10 + 2 = 12$</Step>
-<Step why="The answer. You can check with the opposite operation: 12 − 5 = 7. It matches.">$7 + 5 = 12$</Step>
-</Steps>
-
-<Steps title="Example 4: 13 - 5">
-<Step why="First look at 13. It is a ten and 3 ones. This way we see how many to take away to get down to ten.">$13 = 10 + 3$</Step>
-<Step why="We take away 5. Split 5 into 3 and 2. Why 3? Because 3 are the loose ones, we remove them first and reach the ten.">$5 = 3 + 2$</Step>
-<Step why="We took away 3 and got exactly ten.">$13 - 3 = 10$</Step>
-<Step why="We took 3 of the five, so 2 are left to take away. Now remove 2 from the ten.">$10 - 2 = 8$</Step>
-<Step why="The answer. Check: 8 + 5 = 13. Back at the start.">$13 - 5 = 8$</Step>
-</Steps>
-
-<Steps title="Example 5: 15 - 8">
-<Step why="In fifteen there is a ten and 5 ones.">$15 = 10 + 5$</Step>
-<Step why="Split 8 so that the first part is 5: 8 = 5 + 3. Check: 5 + 3 = 8.">$8 = 5 + 3$</Step>
-<Step why="First take away 5 to get down to ten.">$15 - 5 = 10$</Step>
-<Step why="3 more are left to take away from the eight. Take 3 from the ten.">$10 - 3 = 7$</Step>
-<Step why="The answer. Check: 7 + 8 = 15.">$15 - 8 = 7$</Step>
-</Steps>
-
-<Steps title="Example 6: 12 - 7">
-<Step why="In twelve there is a ten and 2 ones.">$12 = 10 + 2$</Step>
-<Step why="Split 7 into 2 and 5, because 2 are our loose ones. Check: 2 + 5 = 7.">$7 = 2 + 5$</Step>
-<Step why="We took away 2 and got down to ten.">$12 - 2 = 10$</Step>
-<Step why="5 more are left to take away. Take them from the ten.">$10 - 5 = 5$</Step>
-<Step why="The answer. Check: 5 + 7 = 12.">$12 - 7 = 5$</Step>
-</Steps>
-
-<Steps title="Example 7: a sticker problem">
-<Step why="Mia had 7 stickers and was given 6 more. There are more now, so we add. Write the calculation.">$7 + 6$</Step>
-<Step why="How many does 7 need to reach ten? Three. Take 3 from the six: 6 = 3 + 3.">$6 = 3 + 3$</Step>
-<Step why="First make ten.">$7 + 3 = 10$</Step>
-<Step why="Then add what is left, 3.">$10 + 3 = 13$</Step>
-<Step why="We give the answer in words: Mia has 13 stickers.">$7 + 6 = 13$</Step>
-</Steps>
-
-<Steps title="Example 8: a sweets problem">
-<Step why="There were 16 sweets in a bowl. Dad ate 7. There are fewer now, so we take away.">$16 - 7$</Step>
-<Step why="In sixteen there is a ten and 6 ones. Split 7 into 6 and 1: first take away the six loose ones to reach ten.">$7 = 6 + 1$</Step>
-<Step why="We took away 6 and got a ten.">$16 - 6 = 10$</Step>
-<Step why="1 more is left to take away.">$10 - 1 = 9$</Step>
-<Step why="The answer in words: 9 sweets are left in the bowl. Dad is still hungry, of course.">$16 - 7 = 9$</Step>
+<Steps title="Example 3: 16 - 7, a sweets problem">
+<Step why="There were 16, Dad ate 7. Fewer now, so we subtract. Split 7 into 6 and 1.">$7 = 6 + 1$</Step>
+<Step why="Took away 6 and reached ten.">$16 - 6 = 10$</Step>
+<Step why="1 more to take away. Dad is still hungry, of course.">$10 - 1 = 9$</Step>
 </Steps>
 
 <Teacher>
 
-Technique: **I do** (the teacher shows and thinks aloud). Read the step captions aloud while the learner watches. If you can, repeat examples 1 and 4 with counters. What matters is that every number gets an explanation of where it came from.
+Technique: **I do**. Read the step notes aloud and repeat example 2 with counters.
 
 </Teacher>
+
 ### Ways to solve it
 
-The same sum can be solved in different ways. Schools in different countries like different methods. The site shows first the one used in the programme you picked. The others are under "Other ways". Try each one and keep the one that suits you.
+One sum, many ways. The top one is from your programme, the others are below. Keep the one that suits you.
 
 <Methods>
 
 <Method id="make-ten" title="Make ten (bridging through 10)" main="ru,uk,cambridge,us,de" also="ib">
 
-This is the method from the examples above. Make the first number up to 10 and add what is left of the second number to the ten.
-
-$8 + 6 = 8 + 2 + 4 = 10 + 4 = 14$.
-
-For subtraction, split the number you take away so that you reach ten first:
-
-$13 - 4 = 13 - 3 - 1 = 10 - 1 = 9$.
-
-It works almost every time, especially when both numbers are bigger than 5. You just need to know the number bonds to 10 well.
+The method from the examples: $8 + 6 = 8 + 2 + 4 = 10 + 4 = 14$ and $13 - 4 = 13 - 3 - 1 = 10 - 1 = 9$. You need your number bonds to 10.
 
 </Method>
 
 <Method id="counting-on" title="Count on (and count back)" also="us,cambridge,ib">
 
-Start from the bigger number and say the numbers in order, folding down a finger each time. This is <Term id="schet-vpered">counting on</Term>. You do not say the starting number, only what you add.
-
-$9 + 3$: "nine... ten, eleven, twelve". Three fingers, so the answer is 12.
-
-For subtraction, <Term id="schet-nazad">count back</Term>: $13 - 2$: "thirteen... twelve, eleven". The answer is 11.
-
-This is good when you add 1, 2 or 3. For $8 + 7$ it takes too long and it is easy to slip.
+Say the numbers in order and fold a finger each time, without saying the start number. <Term id="schet-vpered">Counting on</Term>: $9 + 3$, "ten, eleven, twelve". <Term id="schet-nazad">Counting back</Term>: $13 - 2$, "twelve, eleven". Good for 1, 2 or 3.
 
 </Method>
 
 <Method id="near-doubles" title="Near doubles" main="us" also="cambridge,ib">
 
-<Term id="dvoynyashki">Doubles</Term> are two equal numbers: $6 + 6 = 12$, $7 + 7 = 14$, $8 + 8 = 16$. They are easy to remember. If the numbers are almost the same, start from the double and adjust by 1.
-
-$6 + 7 = 6 + 6 + 1 = 12 + 1 = 13$. Why plus 1? Because 7 is 6 and 1 more.
-
-$8 + 7 = 7 + 7 + 1 = 14 + 1 = 15$. Here 8 is 7 and 1 more.
-
-It works well when the two numbers differ by 1 or 2.
+<Term id="dvoynyashki">Doubles</Term> are two equal numbers: $7 + 7 = 14$. If the numbers are almost equal: $6 + 7 = 6 + 6 + 1 = 13$, because 7 is 6 and 1 more.
 
 </Method>
 
 <Method id="think-addition" title="Think addition" main="us" also="ru,de">
 
-You can turn a subtraction into a question: "How many do I need to add?"
-
-$13 - 5 = ?$ Ask yourself: $5 + \square = 13$. From 5 to 10 is 5, from 10 to 13 is 3, so 8 in all. That means $13 - 5 = 8$.
-
-Checking is easy: $5 + 8 = 13$. If it matches, the answer is right.
-
-It is handy when the number you take away is big, like $15 - 9$. Think how many you add to 9 to reach 15.
+Ask: "How many do I add?" $13 - 5$: 5 to 10 is 5, 10 to 13 is 3, so 8. Check: $5 + 8 = 13$.
 
 </Method>
 
 <Method id="number-line" title="Jumps on a number line" also="uk,cambridge">
 
-Draw a <Term id="chislovaya-pryamaya">number line</Term> and jump along it, using ten as a stopping point.
-
-$8 + 5$: jump from 8 to 10, that is 2, then jump from 10 to 13, that is 3.
-
-You can find $13 - 5$ by counting up from the smaller number: from 5 to 10 is a jump of 5, from 10 to 13 is a jump of 3, so 8 in all.
-
-It is useful when you need to show your working in a picture. The line helps if you lose track of where you are.
+Draw a line and stop at ten: $8 + 5$ is a hop of 2 to ten and a hop of 3 to 13.
 
 </Method>
 
@@ -432,101 +177,62 @@ It is useful when you need to show your working in a picture. The line helps if 
 
 ### Let us solve together
 
-Now we solve together. I ask the questions and you answer step by step. If your answer is not right, the site gives you a hint. Made a mistake? That is fine. A mistake is a normal part of learning: it is how we find out what to fix.
+I ask, you answer step by step. Made a mistake? That is fine, mistakes teach us.
 
 <Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="we-do" />
 
-Want to see your own numbers in the picture? Choose them yourself.
+Here you can pick your own numbers.
 
 <MakeTen lang="en" interactive />
 
 ### Now on your own
 
-Now you solve on your own. You can still use buttons and the ten frame. Hints appear if your answer is wrong. You have understood a lot already, so you can do it.
+You can use buttons and the box. Hints appear after a wrong answer.
 
 <Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="you-do" />
 
 ### Where people often slip
 
-Lots of people make these mistakes, and that is normal. See why they happen and how to do it right.
+Lots of people slip here, and that is normal.
 
-<Mistake wrong="8 + 5 = 8 + 2 = 10" why="We worked so hard to get to ten that ten feels like the answer." right="Ten is only a stop on the staircase. A piece of the second number, 3, is still left: 10 + 3 = 13." />
+<Mistake wrong="8 + 5 = 8 + 2 = 10" why="We worked so hard to reach ten that it feels like the answer." right="Ten is only a stop. 3 are still left: 10 + 3 = 13." />
 
-<Mistake wrong="8 + 5 = 8 + 2 + 5 = 15" why="After taking 2 from the 5, we forgot about it and added the whole 5." right="2 of the 5 are already used, so only 3 are left. Adding the whole 5 would make buttons appear from nowhere. Add 3: 10 + 3 = 13." />
+<Mistake wrong="8 + 5 = 8 + 2 + 5 = 15" why="We took 2 from the 5, forgot, and added the whole 5." right="2 of the 5 are used, 3 are left. Otherwise buttons appear from thin air." />
 
-<Mistake wrong="8 + 5 = 8 + 2 + 4 = 14" why="We took 2 from the 5 and guessed the part that is left by eye." right="The two parts must make exactly 5. Check: 2 + 3 = 5, so the part that is left is 3, not 4." />
-
-<Mistake wrong="13 − 5 = 13 − 3 + 2 = 12" why="In addition we added the part that is left, and the habit stuck." right="We are subtracting 5, so the part that is left, 2, is taken away too: 10 − 2 = 8. We are removing buttons, not adding them." />
-
-<Mistake wrong="13 − 5: you cannot take 5 from 3, so 5 − 3 = 2 and the answer is 12" why="Taking a bigger number from a smaller one does not work, so it is tempting to swap the numbers." right="Do not swap. First 13 − 3 = 10, then 10 − 2 = 8. The 3 is already taken away, and the 2 that is left comes off the ten." />
-
-<Mistake wrong="9 + 4: nine, ten, eleven, twelve. The answer is 12" why="When counting on, we started counting from the 9 itself, but it is already there." right="Do not count the 9. Adding 4 means saying 4 numbers after 9: ten, eleven, twelve, thirteen. The answer is 13." />
+<Mistake wrong="13 − 5 = 13 − 3 + 2 = 12" why="In addition we added the leftover, and the habit stuck." right="We are taking away, so the leftover 2 is taken away too: 10 − 2 = 8." />
 
 ### Check yourself
 
-Pick an answer. The site will explain what each choice means.
-
 <Hinge q="9 + 6 = ?" options={[
-  { text: "14", why: "It looks like you are off by one. Go step by step: 9 + 1 = 10, 5 are left, 10 + 5 = 15." },
-  { text: "15", ok: true, why: "Correct: 9 + 1 = 10, 5 are left from the 6, and 10 + 5 = 15." },
-  { text: "16", why: "You added the whole 6 to ten. But 1 of it was already used to make ten, so 5 are left." },
-  { text: "10", why: "Ten is only a stop on the way. You still have to add the 5 that are left." }
-]} />
-
-<Hinge q="14 − 6 = ?" options={[
-  { text: "8", ok: true, why: "Correct: 14 − 4 = 10, 2 are still left to take away, and 10 − 2 = 8." },
-  { text: "10", why: "You got down to ten, but you still have to take away the 2 that are left." },
-  { text: "12", why: "You added 2 to ten. We are subtracting, so take it away: 10 − 2 = 8." },
-  { text: "6", why: "You took away 4 twice. 4 of the 6 are already gone, so only 2 are left to take away." }
+  { text: '14', why: 'Off by one. Step by step: 9 + 1 = 10, 5 are left, 10 + 5 = 15.' },
+  { text: '15', ok: true, why: 'Correct: 9 + 1 = 10, 5 are left of the 6, and 10 + 5 = 15.' },
+  { text: '16', why: 'You added the whole 6, but 1 of it already went into the ten. 5 are left.' },
+  { text: '10', why: 'Ten is a stop on the way. You still need to add 5.' }
 ]} />
 
 ## Going deeper
 
-### Why does it work?
-
-You can split a number into parts and add the parts one at a time. The answer does not change:
-
-$8 + 5 = 8 + (2 + 3) = (8 + 2) + 3 = 10 + 3$.
-
-Why does nothing change? Remember the buttons. Five buttons can be moved into two piles, 2 and 3. There are no more and no fewer buttons, we only arranged them differently. The brackets in the line show that 2 and 3 are the two parts of one five.
-
-Ten helps because we count in tens. The number 13 is "ten and three". That is why $10 + 3$ comes out at once, without counting one by one.
-
-On a number line it looks like two stops: $8 \to 10 \to 13$.
-
-One more thought. In addition you can swap the addends and the sum stays the same: $8 + 5 = 5 + 8$. It is like two bags of sweets: it does not matter which one you pour out first, there are still the same number of sweets. But in subtraction you cannot swap: $13 - 5$ and $5 - 13$ are different things.
-
-### Links to other topics
-
-- Before: the number bonds to 10 and adding within 20 without crossing ten. Without the bonds to 10 the trick does not work, so it is worth knowing them by heart.
-- After: in the topic on "how many more" and "how many fewer" problems you will choose the operation from the words of the problem and calculate by bridging ten.
-- In Year 2 or Grade 2 the same idea helps with bigger numbers: $38 + 5 = 38 + 2 + 3 = 40 + 3 = 43$. A <Term id="krugloe-chislo">round number</Term> takes the place of ten.
-- Addition and subtraction are linked: if $8 + 5 = 13$ then $13 - 5 = 8$ and $13 - 8 = 5$. One sum gives three facts. That is why you can check a subtraction with addition.
-
-### Notes on programmes
-
-- **USA (Common Core, 1.OA.C.6).** The standard names the strategies: counting on, making ten, that is $8 + 6 = 8 + 2 + 4 = 10 + 4 = 14$, decomposing a number that leads to a ten, $13 - 4 = 13 - 3 - 1 = 10 - 1 = 9$, using the relationship between addition and subtraction, and creating an easier equivalent sum, $6 + 7 = 6 + 6 + 1 = 12 + 1 = 13$. In Grade 1 fluency is expected within 10, and fluency within 20 is expected by the end of Grade 2 (2.OA.B.2).
-- **England (Year 1, Y1-AS-3).** Pupils add and subtract one-digit and two-digit numbers to 20, including zero. The programme also lists number bonds within 20 and related subtraction facts (Y1-AS-2).
-- **IB PYP, phase 2.** The strategies named include counting on, doubles and using tens.
-- **Latvia.** Adding single-digit numbers with carry over 10 is in the Grade 1 list (T1.5.2).
-- **Russia.** In the summary of the national primary programme for Grade 1, the item is addition and subtraction within 20 without crossing ten. The make-ten method is taught in Grade 1 textbooks. In Grade 2 the programme explicitly names mental addition and subtraction within 100 with regrouping.
+- **Why it works.** 5 buttons in two piles are still 5: $8 + 5 = 8 + (2 + 3) = (8 + 2) + 3 = 10 + 3$. And $10 + 3$ is easy because 13 is "a ten and three".
+- **Next.** In Year 2 or Grade 2 the same idea gives $38 + 5 = 38 + 2 + 3 = 40 + 3$, with a <Term id="krugloe-chislo">round number</Term> instead of ten.
+- **Three facts from one.** From $8 + 5 = 13$ we get $13 - 5 = 8$ and $13 - 8 = 5$. Addends can swap places, but in subtraction they cannot.
+- **Programmes.** In the US this is "make a ten" (Common Core 1.OA.C.6). In England it sits in Year 1 within 20.
 
 ### Challenge question ★
 
-This is a <Term id="zvezdochka">star challenge</Term>. It is harder, so try it when the rest feels easy.
+This is a <Term id="zvezdochka">star challenge</Term>, a bit harder.
 
-1. We add two numbers. Each one is from 2 to 9, and the <Term id="summa">sum</Term> must cross ten. What is the smallest sum we can get? And the biggest?
-2. There are cards 4, 5, 6, 7, 8, 9 on the table. Choose two cards that add up to 15. How many ways did you find?
+1. Add two numbers from 2 to 9 so that you cross ten. What is the smallest <Term id="summa">sum</Term>? And the biggest?
+2. There are cards 4, 5, 6, 7, 8, 9. Pick two that add up to 15. How many ways did you find?
 
 <Teacher>
 
-Answers. 1) The smallest sum is 11 (for example $2 + 9$, $3 + 8$, $4 + 7$, $5 + 6$). The biggest is 18 ($9 + 9$). 2) Two ways: $6 + 9$ and $7 + 8$. The pairs $4 + 11$ and $5 + 10$ do not work because there are no such cards. Ask the learner how they searched: at random or in order. It is a good moment to talk about searching systematically.
+Answers. 1) Smallest 11 (for example $2 + 9$), biggest 18 ($9 + 9$). 2) Two ways: $6 + 9$ and $7 + 8$.
 
 </Teacher>
 
 ## Task bank
 
-The tasks go by level: level 1 first, then 2 and 3. Start with level 1. If it feels easy, move on to the next one. If you get stuck, go back to the examples above and read the hints after a wrong answer. For endless practice there is a trainer at the bottom.
+Start with level 1. If it feels easy, go to the next one. Stuck? Go back to the examples above.
 
 <Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="bank" />
 

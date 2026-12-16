@@ -1,5 +1,9 @@
-/* Анимация «Через десяток» (две десятирамки). Чистая логика кадров + SVG-разметка + клиентский init.
-   Цель: ученик видит, что 8 + 5 удобно считать так: сначала добиваем до 10 (8 + 2), потом прибавляем остаток (10 + 3). */
+/* Анимация «Через десяток» (два лотка на 10 клеток, фишки-конфеты, маскот ведёт).
+   Цель: ученик видит, что 8 + 5 удобно считать так: сначала добиваем до 10 (8 + 2), потом прибавляем остаток (10 + 3).
+   buildFrames даёт смысл кадров (где какая фишка), items превращает его в картинку для anim-core. */
+import { fill, mountAll, roundRect, type Anim, type Frame as CoreFrame, type Item } from './anim-core';
+import { CHIP_SK, guide, scene, sparks, use } from './anim-art';
+export { fill };
 
 export type Op = '+' | '-';
 
@@ -12,8 +16,11 @@ export interface Chip {
   hl: boolean;
 }
 
+export interface P { a: number; b: number; op: Op }
+
 export interface Frame {
   chips: Chip[];
+  full: boolean; // первый лоток только что стал ровно десятком: он светится
   hlCells: number[]; // подсвеченные пустые клетки первой рамки
   hlFrame2: boolean; // подсветка второй рамки
   result: boolean; // выделить результат
@@ -25,8 +32,8 @@ export const STEPS = 5;
 const CELL = 36;
 const COLS = 5;
 const FX = [20, 220];
-const FY = 44;
-export const VIEWBOX = '0 0 420 180';
+const FY = 58;
+export const VIEWBOX = '0 0 420 232';
 
 export function isValid(op: Op, a: number, b: number): boolean {
   if (!Number.isInteger(a) || !Number.isInteger(b)) return false;
@@ -55,10 +62,6 @@ export function stepVars(op: Op, a: number, b: number): Record<string, number> {
   return { a, b, units: a - 10, rest: b - (a - 10), ten: 10, res: a - b };
 }
 
-export function fill(tpl: string, vars: Record<string, number | string>): string {
-  return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
-}
-
 const chip = (id: string, kind: 'a' | 'b', frame: 1 | 2, cell: number, gone = false, hl = false): Chip => ({ id, kind, frame, cell, gone, hl });
 
 /** Пять кадров анимации для пары (a, b). */
@@ -77,11 +80,11 @@ export function buildFrames(op: Op, a: number, b: number): Frame[] {
     ];
     const q = `${a} + ${b} = ?`;
     return [
-      { chips: base(), hlCells: [], hlFrame2: false, result: false, eq: q },
-      { chips: base(), hlCells: Array.from({ length: need }, (_, k) => a + k), hlFrame2: false, result: false, eq: q },
-      { chips: moved(), hlCells: [], hlFrame2: false, result: false, eq: `${a} + ${need} + ${rest}` },
-      { chips: moved(), hlCells: [], hlFrame2: true, result: false, eq: `10 + ${rest}` },
-      { chips: moved(), hlCells: [], hlFrame2: false, result: true, eq: `10 + ${rest} = ${a + b}` },
+      { chips: base(), full: false, hlCells: [], hlFrame2: false, result: false, eq: q },
+      { chips: base(), full: false, hlCells: Array.from({ length: need }, (_, k) => a + k), hlFrame2: false, result: false, eq: q },
+      { chips: moved(), full: true, hlCells: [], hlFrame2: false, result: false, eq: `${a} + ${need} + ${rest}` },
+      { chips: moved(), full: true, hlCells: [], hlFrame2: true, result: false, eq: `10 + ${rest}` },
+      { chips: moved(), full: true, hlCells: [], hlFrame2: false, result: true, eq: `10 + ${rest} = ${a + b}` },
     ];
   }
   const units = v.units, rest = v.rest;
@@ -94,11 +97,11 @@ export function buildFrames(op: Op, a: number, b: number): Frame[] {
   const isRest = (i: number) => i >= 10 - rest && i < 10;
   const q = `${a} − ${b} = ?`;
   return [
-    { chips: all(() => ({ gone: false, hl: false })), hlCells: [], hlFrame2: false, result: false, eq: q },
-    { chips: all((i) => ({ gone: false, hl: isUnit(i) })), hlCells: [], hlFrame2: false, result: false, eq: `${a} − ${units} − ${rest}` },
-    { chips: all((i) => ({ gone: isUnit(i), hl: false })), hlCells: [], hlFrame2: false, result: false, eq: `10 − ${rest}` },
-    { chips: all((i) => ({ gone: isUnit(i), hl: isRest(i) })), hlCells: [], hlFrame2: false, result: false, eq: `10 − ${rest}` },
-    { chips: all((i) => ({ gone: isUnit(i) || isRest(i), hl: false })), hlCells: [], hlFrame2: false, result: true, eq: `10 − ${rest} = ${a - b}` },
+    { chips: all(() => ({ gone: false, hl: false })), full: false, hlCells: [], hlFrame2: false, result: false, eq: q },
+    { chips: all((i) => ({ gone: false, hl: isUnit(i) })), full: false, hlCells: [], hlFrame2: false, result: false, eq: `${a} − ${units} − ${rest}` },
+    { chips: all((i) => ({ gone: isUnit(i), hl: false })), full: true, hlCells: [], hlFrame2: false, result: false, eq: `10 − ${rest}` },
+    { chips: all((i) => ({ gone: isUnit(i), hl: isRest(i) })), full: true, hlCells: [], hlFrame2: false, result: false, eq: `10 − ${rest}` },
+    { chips: all((i) => ({ gone: isUnit(i) || isRest(i), hl: false })), full: false, hlCells: [], hlFrame2: false, result: true, eq: `10 − ${rest} = ${a - b}` },
   ];
 }
 
@@ -107,155 +110,93 @@ export function counts(f: Frame): [number, number] {
   return [live.filter((c) => c.frame === 1).length, live.filter((c) => c.frame === 2).length];
 }
 
-function cellXY(frame: 1 | 2, cell: number): [number, number] {
+export function cellXY(frame: 1 | 2, cell: number): [number, number] {
   return [FX[frame - 1] + (cell % COLS) * CELL + CELL / 2, FY + Math.floor(cell / COLS) * CELL + CELL / 2];
 }
 
-function chipStyle(c: Chip): string {
-  const [x, y] = cellXY(c.frame, c.cell);
-  return `transform:translate(${x}px,${c.gone ? y - 18 : y}px);opacity:${c.gone ? 0 : 1}`;
-}
+const TRAY_SK = '<rect x="-6" y="-6" width="192" height="84" rx="16" pathLength="1"/>';
+const MX = 44, MY = 224;
 
-/** Внутренняя разметка SVG (viewBox VIEWBOX) для кадра. Ключи data-k нужны applyFrame. */
-export function renderInner(f: Frame): string {
+/** Картинка кадра. prev: предыдущий кадр (что изменилось, то подпрыгивает), first: кадр рисуется маскотом. */
+export function items(f: Frame, op: Op, step: number, prev?: Frame): Item[] {
   const [n1, n2] = counts(f);
-  const out: string[] = [];
-  out.push(`<rect class="mt-f2bg" data-k="f2bg" x="${FX[1]}" y="${FY}" width="${CELL * COLS}" height="${CELL * 2}" rx="6" style="opacity:${f.hlFrame2 ? 1 : 0}"/>`);
-  for (const fr of [1, 2] as const) {
-    for (let c = 0; c < 10; c++) {
-      out.push(`<rect class="mt-cell" x="${FX[fr - 1] + (c % COLS) * CELL}" y="${FY + Math.floor(c / COLS) * CELL}" width="${CELL}" height="${CELL}"/>`);
-    }
-  }
+  const first = step === 0;
+  const was = prev ? counts(prev) : [n1, n2];
+  const before = new Map((prev?.chips ?? []).map((c) => [c.id, c]));
+  const celebrate = f.full && !!prev && !prev.full;
+  const draw = (d: number) => (first ? { fx: 'draw', delay: d } : {});
+  const out: Item[] = [scene(420, 232)];
+  out.push({ k: 'gl1', kind: 'p', x: FX[0] + 90, y: FY + 36, d: roundRect(192, 84, 16), cls: 'f-none s-lime sw10', o: f.full ? 1 : 0, fx: celebrate ? 'flash' : '' });
+  [0, 1].forEach((i) => out.push({ k: `tr${i + 1}`, kind: 'g', x: FX[i], y: FY, cls: '', html: use('an-tray'), sk: TRAY_SK, ...draw(i * 200) }));
+  out.push({ k: 'f2', kind: 'p', x: FX[1] + 90, y: FY + 36, d: roundRect(196, 88, 18), cls: 'f-none s-violet sw3 dash', o: f.hlFrame2 ? 1 : 0 });
+  for (const i of [0, 1]) out.push({ k: `res${i + 1}`, kind: 'p', x: FX[i] + 90, y: FY + 36, d: roundRect(196, 88, 18), cls: 'f-none s-violet sw4', o: f.result && [n1, n2][i] > 0 ? 1 : 0 });
   for (let c = 0; c < 10; c++) {
-    out.push(`<rect class="mt-hl" data-k="hl${c}" x="${FX[0] + (c % COLS) * CELL + 3}" y="${FY + Math.floor(c / COLS) * CELL + 3}" width="${CELL - 6}" height="${CELL - 6}" rx="6" style="opacity:${f.hlCells.includes(c) ? 1 : 0}"/>`);
+    const [x, y] = cellXY(1, c), on = f.hlCells.includes(c);
+    out.push({ k: `hl${c}`, kind: 'p', x, y, d: roundRect(28, 28, 9), cls: 'f-soft s-violet sw2 dash', o: on ? 1 : 0, fx: on ? 'wig' : '' });
   }
-  for (const i of [0, 1]) {
-    out.push(`<rect class="mt-res" data-k="res${i + 1}" x="${FX[i] - 3}" y="${FY - 3}" width="${CELL * COLS + 6}" height="${CELL * 2 + 6}" rx="8" style="opacity:${f.result ? 1 : 0}"/>`);
-  }
-  out.push(`<text class="mt-n mt-n1" data-k="n1" x="${FX[0] + 90}" y="30" text-anchor="middle" dir="ltr">${n1}</text>`);
-  out.push(`<text class="mt-n mt-n2" data-k="n2" x="${FX[1] + 90}" y="30" text-anchor="middle" dir="ltr">${n2}</text>`);
-  for (const c of f.chips) {
-    out.push(`<g class="mt-chip mt-${c.kind}" data-k="chip-${c.id}" data-hl="${c.hl ? 1 : 0}" style="${chipStyle(c)}"><circle class="mt-ring" r="17"/><circle class="mt-dot" r="13"/></g>`);
-  }
-  out.push(`<text class="mt-eq${f.result ? ' mt-eq-res' : ''}" data-k="eq" x="210" y="166" text-anchor="middle" dir="ltr">${f.eq}</text>`);
-  return out.join('');
-}
-
-/** Обновляет уже отрисованный SVG до кадра f (CSS-переходы дают плавность). */
-export function applyFrame(svg: Element, f: Frame): void {
-  const q = (k: string) => svg.querySelector<SVGElement>(`[data-k="${k}"]`);
-  for (const c of f.chips) {
-    const el = q(`chip-${c.id}`);
-    if (!el) continue;
-    el.setAttribute('style', chipStyle(c));
-    el.setAttribute('data-hl', c.hl ? '1' : '0');
-  }
-  for (let c = 0; c < 10; c++) q(`hl${c}`)?.setAttribute('style', `opacity:${f.hlCells.includes(c) ? 1 : 0}`);
-  q('f2bg')?.setAttribute('style', `opacity:${f.hlFrame2 ? 1 : 0}`);
-  q('res1')?.setAttribute('style', `opacity:${f.result ? 1 : 0}`);
-  q('res2')?.setAttribute('style', `opacity:${f.result ? 1 : 0}`);
-  const [n1, n2] = counts(f);
-  const t1 = q('n1'), t2 = q('n2'), eq = q('eq');
-  if (t1) t1.textContent = String(n1);
-  if (t2) t2.textContent = String(n2);
-  if (eq) {
-    eq.textContent = f.eq;
-    eq.classList.toggle('mt-eq-res', f.result);
-  }
-}
-
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** Статичные кадры для печати/PDF: все шаги подряд. */
-export function printHtml(frames: Frame[], labels: string[], svgLabel: string): string {
-  return frames
-    .map(
-      (f, i) =>
-        `<figure class="mt-print-frame"><svg viewBox="${VIEWBOX}" class="mt-svg" dir="ltr" role="img" aria-label="${esc(svgLabel)}">${renderInner(f)}</svg><figcaption>${i + 1}. ${esc(labels[i] ?? '')}</figcaption></figure>`,
-    )
-    .join('');
-}
-
-interface Strings {
-  steps: string[];
-  aLabel: string;
-  bLabel: string;
-  stepOf: string;
-  svgLabel: string;
-}
-
-export function initMakeTen(root: HTMLElement): void {
-  if (root.dataset.ready) return;
-  root.dataset.ready = '1';
-  const op = (root.dataset.op === '-' ? '-' : '+') as Op;
-  const s: Strings = JSON.parse(root.dataset.strings || '{}');
-  let a = Number(root.dataset.a), b = Number(root.dataset.b);
-  [a, b] = clampPair(op, a, b);
-
-  const svg = root.querySelector<SVGSVGElement>('.mt-live .mt-svg')!;
-  const caption = root.querySelector<HTMLElement>('.mt-caption')!;
-  const stepNo = root.querySelector<HTMLElement>('.mt-stepno')!;
-  const prev = root.querySelector<HTMLButtonElement>('[data-act="prev"]')!;
-  const next = root.querySelector<HTMLButtonElement>('[data-act="next"]')!;
-  const reset = root.querySelector<HTMLButtonElement>('[data-act="reset"]')!;
-  const print = root.querySelector<HTMLElement>('.anim-print');
-  const inA = root.querySelector<HTMLInputElement>('[data-in="a"]');
-  const inB = root.querySelector<HTMLInputElement>('[data-in="b"]');
-
-  let frames = buildFrames(op, a, b);
-  let labels: string[] = [];
-  let step = 0;
-
-  const rebuild = () => {
-    frames = buildFrames(op, a, b);
-    const v = stepVars(op, a, b);
-    labels = s.steps.map((x) => fill(x, v));
-    svg.setAttribute('aria-label', fill(s.svgLabel, v));
-    if (print) print.innerHTML = printHtml(frames, labels, fill(s.svgLabel, v));
-  };
-  const show = (n: number) => {
-    step = Math.min(STEPS - 1, Math.max(0, n));
-    applyFrame(svg, frames[step]);
-    caption.textContent = labels[step];
-    stepNo.textContent = fill(s.stepOf, { n: step + 1, total: STEPS });
-    prev.disabled = step === 0;
-    reset.disabled = step === 0;
-    next.disabled = step === STEPS - 1;
-  };
-  const syncInputs = () => {
-    if (!inA || !inB) return;
-    const [bmin, bmax] = bRange(op, a);
-    inB.min = String(bmin);
-    inB.max = String(bmax);
-    inA.value = String(a);
-    inB.value = String(b);
-    root.querySelector('[data-out="a"]')!.textContent = String(a);
-    root.querySelector('[data-out="b"]')!.textContent = String(b);
-  };
-  const setPair = (na: number, nb: number) => {
-    [a, b] = clampPair(op, na, nb);
-    rebuild();
-    svg.innerHTML = renderInner(frames[0]);
-    syncInputs();
-    show(0);
-  };
-
-  rebuild();
-  syncInputs();
-  show(0);
-
-  prev.addEventListener('click', () => show(step - 1));
-  next.addEventListener('click', () => show(step + 1));
-  reset.addEventListener('click', () => show(0));
-  inA?.addEventListener('input', () => setPair(Number(inA.value), b));
-  inB?.addEventListener('input', () => setPair(a, Number(inB.value)));
-  root.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLInputElement) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(step + 1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(step - 1); }
+  out.push({ k: 'n1', kind: 't', x: FX[0] + 90, y: 38, text: String(n1), cls: 't-num t-ink', fx: first ? 'draw' : n1 !== was[0] ? 'pop' : '', delay: first ? 300 : 0 });
+  out.push({ k: 'n2', kind: 't', x: FX[1] + 90, y: 38, text: String(n2), cls: `t-num ${op === '+' ? 't-violet' : 't-ink'}`, fx: first ? 'draw' : n2 !== was[1] ? 'pop' : '', delay: first ? 500 : 0 });
+  f.chips.forEach((c, i) => {
+    const [x, y] = cellXY(c.frame, c.cell), b = before.get(c.id);
+    const moved = !!b && !c.gone && (b.frame !== c.frame || b.cell !== c.cell);
+    out.push({
+      k: c.id, kind: 'g', x, y: c.gone ? y - 46 : y, o: c.gone ? 0 : 1, s: c.gone ? 0.5 : 1, cls: c.hl ? 'hl' : '',
+      html: `<circle class="an-ring" r="16.5"/>${use(c.kind === 'a' ? 'an-ca' : 'an-cv')}`, sk: CHIP_SK,
+      fx: first ? 'draw' : moved ? 'hop' : c.hl ? 'wig' : '', delay: first ? 400 + i * 70 : 0,
+    });
   });
+  out.push(...sparks('_sp', FX[0] + 90, FY + 36, 112, 58, celebrate));
+  out.push({ k: 'eqb', kind: 'p', x: 252, y: 196, d: roundRect(250, 46, 16), cls: f.result ? 'card card-res' : 'card', ...draw(900) });
+  out.push({ k: 'eq', kind: 't', x: 252, y: 204, text: f.eq, cls: f.result ? 't-res' : 't-num t-ink', fx: first ? 'draw' : prev && prev.eq !== f.eq ? 'pop' : '', delay: first ? 1000 : 0 });
+  // маскот: рисует, показывает на важное, радуется десятку
+  const hlChip = f.chips.find((c) => c.hl);
+  const to: [number, number] | undefined = f.hlCells.length ? cellXY(1, f.hlCells[0]) : hlChip ? cellXY(hlChip.frame, hlChip.cell) : f.hlFrame2 ? [FX[1] + 30, FY + 70] : undefined;
+  out.push(first ? guide(MX, MY, 'draws', [FX[0] + 60, FY + 60]) : celebrate || f.result ? guide(MX, MY, 'cheer') : to ? guide(MX, MY, 'points', to) : guide(MX, MY, 'idle'));
+  return out;
 }
 
-export function initAll(): void {
-  document.querySelectorAll<HTMLElement>('[data-make-ten]').forEach(initMakeTen);
+export const isValidP = (p: P) => (p.op === '+' || p.op === '-') && isValid(p.op, p.a, p.b);
+export function clamp(p: P): P {
+  const op: Op = p.op === '-' ? '-' : '+';
+  const [a, b] = clampPair(op, Number(p.a), Number(p.b));
+  return { a, b, op };
 }
+
+export function build(p: P, _S?: any): CoreFrame[] {
+  const f = buildFrames(p.op, p.a, p.b);
+  return f.map((fr, s) => ({ items: items(fr, p.op, s, f[s - 1]) }));
+}
+
+export const vars = (p: P, _S?: any) => stepVars(p.op, p.a, p.b);
+const part = (p: P, S: any) => (p.op === '+' ? S.add : S.sub);
+export const labels = (p: P, S: any): string[] => part(p, S).steps.map((x: string) => fill(x, vars(p)));
+
+/** Какие фишки ребёнок перекладывает сам: те, что в следующем кадре переезжают или уходят. */
+export function tapKeys(p: P, step: number): string[] {
+  const f = buildFrames(p.op, p.a, p.b);
+  if (step >= STEPS - 1 || !(f[step].hlCells.length || f[step].chips.some((c) => c.hl))) return [];
+  const next = new Map(f[step + 1].chips.map((c) => [c.id, c]));
+  return f[step].chips.filter((c) => { const n = next.get(c.id)!; return n.gone !== c.gone || n.frame !== c.frame || n.cell !== c.cell; }).map((c) => c.id);
+}
+
+export const anim: Anim<P> = {
+  viewBox: VIEWBOX,
+  isValid: isValidP,
+  clamp,
+  build,
+  labels,
+  vars,
+  ranges: (p) => ({ a: aRange(p.op), b: bRange(p.op, p.a) }),
+  taps(p, S, step) {
+    const keys = tapKeys(p, step);
+    return keys.length ? { keys, hint: fill(part(p, S).tap[step] ?? '', vars(p)) } : null;
+  },
+  tapFrame(p, _S, step, done) {
+    const f = buildFrames(p.op, p.a, p.b);
+    const next = new Map(f[step + 1].chips.map((c) => [c.id, c]));
+    const mid: Frame = { ...f[step], chips: f[step].chips.map((c) => (done.includes(c.id) ? next.get(c.id)! : c)) };
+    mid.hlCells = mid.hlCells.filter((cell) => !mid.chips.some((c) => c.frame === 1 && c.cell === cell && !c.gone));
+    return items(mid, p.op, step || 1, f[step]);
+  },
+};
+export const initAll = () => mountAll('make-ten', anim);

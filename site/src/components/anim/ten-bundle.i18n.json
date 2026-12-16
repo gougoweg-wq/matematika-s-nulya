@@ -2,25 +2,27 @@
   "ru": {
     "stepOf": "Шаг {n} из {total}",
     "forms": { "ten": ["десяток", "десятка", "десятков"], "one": ["единица", "единицы", "единиц"] },
-    "svgLabel": "10 палочек стянуты резинкой в 1 десяток, рядом {u} отдельных палочек, вместе число {number}",
+    "svgLabel": "Маскот RTS показывает: 10 палочек стянуты резинкой в 1 десяток, рядом {u} отдельных палочек, вместе число {number}",
     "steps": [
-      "Вот 10 палочек, они разбросаны. Считать их по одной неудобно, можно сбиться, и они ещё разъезжаются",
-      "Соберём палочки в аккуратный пучок, все рядом и ровно",
-      "Стянули резинкой. Это одна связка, и в ней ровно 10 палочек. Такая связка называется 1 {tens}",
-      "Рядом лежат отдельные палочки, не в связке: {u} {onesWord}. Они отдельные, поэтому каждая считается за 1",
-      "Записываем число: сначала сколько связок, потом сколько отдельных. 1 {tens} и {u} {onesWord}, получилось {number}. Смотри на цвета: цифра 1 того же цвета, что связка, а цифра {u} того же цвета, что отдельные палочки"
-    ]
+      "10 палочек разбежались. Считать неудобно!",
+      "Соберём их в ровный пучок",
+      "Щёлк резинкой! Это 1 {tens}",
+      "А рядом отдельные: {u} {onesWord}",
+      "1 {tens} и {u} {onesWord}: это {number}"
+    ],
+    "tap": ["Нажимай на палочки: собери 10", "Нажми на пучок: надень резинку"]
   },
   "en": {
     "stepOf": "Step {n} of {total}",
     "forms": { "ten": ["ten", "tens"], "one": ["one", "ones"] },
-    "svgLabel": "10 sticks tied with a rubber band into 1 ten, next to them {u} loose sticks, together the number {number}",
+    "svgLabel": "The RTS mascot shows: 10 sticks tied with a rubber band into 1 ten, next to them {u} loose sticks, together the number {number}",
     "steps": [
-      "Here are 10 sticks, scattered around. Counting them one by one is awkward: you can lose count, and they keep rolling away",
-      "Let us gather the sticks into a neat bunch, side by side",
-      "We tied them with a rubber band. This is one bundle, and it holds exactly 10 sticks. A bundle like this is called 1 {tens}",
-      "Next to it lie loose sticks, not in a bundle: {u} {onesWord}. They are loose, so each one counts as 1",
-      "Now we write the number: first how many bundles, then how many loose ones. 1 {tens} and {u} {onesWord} make {number}. Look at the colors: the digit 1 matches the bundle, and the digit {u} matches the loose sticks"
-    ]
+      "10 sticks ran off. Hard to count!",
+      "Let us gather them into a neat bunch",
+      "Snap goes the band! This is 1 {tens}",
+      "And the loose ones: {u} {onesWord}",
+      "1 {tens} and {u} {onesWord} make {number}"
+    ],
+    "tap": ["Tap the sticks: gather 10", "Tap the bunch: put the band on"]
   }
 }

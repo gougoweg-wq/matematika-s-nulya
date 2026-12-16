@@ -1,0 +1,58 @@
+[
+  {
+    "q": "Why do we even need to make 10?",
+    "a": "Ten is easy to count from: 10 and 3 more is just 13. So we fill up a full ten first, then add what is left. That turns 8 + 5 into 10 + 3."
+  },
+  {
+    "q": "How do I know how many more to reach 10?",
+    "a": "Hold up all 10 fingers and fold down your number. The fingers still standing are what is missing. For 8 you get 2 fingers, and yes, 8 + 2 = 10."
+  },
+  {
+    "q": "Why 10 and not 5?",
+    "a": "Ten is our big checkpoint: we have 10 fingers, and numbers after 10 are written as a ten plus some ones. Five does not have that job, so the step at 10 is easier."
+  },
+  {
+    "q": "Where did the 2 and the 3 come from in 8 + 5 = 8 + 2 + 3?",
+    "a": "We split the 5 into two parts, 2 and 3. The 2 fills up the 8 to make a ten, and the 3 waits on the side. Together they are 5 again, so nothing got lost."
+  },
+  {
+    "q": "Why can't I just do 8 + 2 and say 10?",
+    "a": "10 is a stop on the way, not the finish line. You only used part of the 5, and 3 is still left. Finish the trip: 10 + 3 = 13."
+  },
+  {
+    "q": "Why did I get 15 when I did 8 + 2 + 5?",
+    "a": "You already cut the 5 up: 2 of it went to the 8. Adding the whole 5 again would make buttons appear out of thin air. What is left is 3, so 10 + 3 = 13."
+  },
+  {
+    "q": "What if the first number is small, like 3 + 9?",
+    "a": "Fill up the number that is closer to 10. The 9 needs just 1: 9 + 1 = 10, the 3 has 2 left, and 10 + 2 = 12. You can swap the numbers, the sum stays the same."
+  },
+  {
+    "q": "Can I swap the numbers around?",
+    "a": "In adding you can: 3 + 9 and 9 + 3 are both 12. Pick the easier order and start from the bigger number. In subtracting you cannot, 13 - 5 is not the same as 5 - 13."
+  },
+  {
+    "q": "Why do we subtract down to 10 first?",
+    "a": "Taking away from a full ten is easy, just like adding to it. So we first take away just enough to land on 10, then the rest. Look: 13 - 3 = 10, then 10 - 2 = 8."
+  },
+  {
+    "q": "Why do we take away the leftover part too, not add it?",
+    "a": "Minus means take away, and that does not change halfway. When 13 - 5 becomes 13 - 3 - 2, both parts get taken away. Adding the 2 would be a different problem."
+  },
+  {
+    "q": "I count on my fingers. Is that bad?",
+    "a": "Not at all, fingers are your first helpers. But past 10 you run out of fingers. That is where the ten comes in: make 10, then keep going without them."
+  },
+  {
+    "q": "What do I do if I get mixed up in the middle?",
+    "a": "Stop at the ten and ask yourself: how much did I already add or take, and how much is left? If you need to, put buttons in a 10-box (a ten frame). Getting mixed up is normal, and the box will show you."
+  },
+  {
+    "q": "How do I check my answer?",
+    "a": "Do the opposite move. Got 8 + 5 = 13? Check it: 13 - 5 should bring you back to 8. If it does, you are right, and if not, hunt for the slip."
+  },
+  {
+    "q": "Do I have to memorize all the pairs that make 10?",
+    "a": "Yes, it is the most useful thing to learn here: 9 and 1, 8 and 2, 7 and 3, 6 and 4, 5 and 5. Peek at your fingers at first, soon the pairs will pop out by themselves."
+  }
+]

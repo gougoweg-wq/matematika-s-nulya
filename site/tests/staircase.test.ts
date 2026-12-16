@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { build, clamp, endOf, isValid, kindOf, labels, posAt, stepsCount, aRange, bRange, vars, type Op, type P , withStairs } from '../src/components/anim/staircase';
+import { anim, build, clamp, endOf, isValid, kindOf, labels, posAt, stepsCount, aRange, bRange, vars, type Op, type P , withStairs } from '../src/components/anim/staircase';
 import { fill, renderItems } from '../src/components/anim/anim-core';
 import i18n from '../src/components/anim/staircase.i18n.json';
 import { LANGS, noBraces, sameKeys, text } from './helpers';
@@ -18,8 +18,19 @@ describe('staircase: 8 + 5', () => {
   });
   it('на 10 остановка: подсветка и подпись', () => {
     expect(f[2].items.find((i) => i.k === 'hl10')!.o).toBe(1);
-    expect(text(f[2], 'tag')).toBe('остановка на десятке');
-    expect(labels(p, S('ru'))[2]).toBe('Шаг 2: ступенька 10, остановка на десятке! До неё мы прошли 2, а дальше нам осталось пройти ещё 3');
+    expect(text(f[2], 'tag')).toBe('стоп, десяток!');
+    expect(labels(p, S('ru'))).toEqual(['8 + 5. Идём вверх на 5 ступенек', 'Шаг 1. Мы на ступеньке 9', 'Шаг 2. Стоп, десяток! Прошли 2, осталось 3', 'Шаг 3. Мы на ступеньке 11', 'Шаг 4. Мы на ступеньке 12', 'Шаг 5. Мы на ступеньке 13', '8 + 5 = 13. Прошли через десяток: 2 и ещё 3']);
+  });
+  it('по лестнице идёт маскот, ребёнок шагает сам, на десятке и в конце радость', () => {
+    expect(man(f[0]).html).toContain('#an-ms');
+    expect(man(f[2]).cls).toBe('ms-cheer');
+    expect(man(f[6]).cls).toBe('ms-cheer');
+    expect(man(f[1]).fx).not.toBe(man(f[2]).fx); // прыжок запускается на каждом шаге
+    for (let s = 0; s < 5; s++) expect(anim.taps!(p, S('ru'), s)).toEqual({ keys: ['nx'], hint: 'Нажми на кружок: шагни' });
+    expect(anim.taps!(p, S('ru'), 5)).toBeNull();
+    const nx = (n: number) => f[n].items.find((i) => i.k === 'nx')!;
+    expect((nx(0).x - 10) / 20).toBe(9);
+    expect(nx(5).o).toBe(0);
   });
   it('итог', () => {
     expect(text(f[6], 'eq')).toBe('8 + 5 = 13');
@@ -32,8 +43,8 @@ describe('staircase: переход не нужен', () => {
   it('8 + 2: ровно на 10, это ещё не переход', () => {
     const p: P = { a: 8, b: 2, op: '+' };
     expect(kindOf(p)).toBe('land');
-    expect(labels(p, S('ru')).at(-1)).toContain('Пришли ровно на 10 и остановились. Это ещё не переход');
-    expect(labels(p, S('ru'))[2]).toBe('Шаг 2: теперь стоим на ступеньке 10');
+    expect(labels(p, S('ru')).at(-1)).toContain('Встали ровно на 10. Это ещё не переход');
+    expect(labels(p, S('ru'))[2]).toBe('Шаг 2. Мы на ступеньке 10');
     expect(text(build(p, S('ru'))[2], 'tag')).toBe('ровно на 10');
   });
   it('8 + 1: до 10 не дошли', () => {
@@ -52,7 +63,7 @@ describe('staircase: переход не нужен', () => {
   it('13 − 5: идёт вниз 13, 12, 11, 10, 9, 8', () => {
     const f = build({ a: 13, b: 5, op: '-' }, S('ru'));
     expect(f.map((fr) => (man(fr).x - 10) / 20)).toEqual([13, 12, 11, 10, 9, 8, 8]);
-    expect(text(f[3], 'tag')).toBe('остановка на десятке');
+    expect(text(f[3], 'tag')).toBe('стоп, десяток!');
     expect(text(f[6], 'eq')).toBe('13 − 5 = 8');
   });
 });

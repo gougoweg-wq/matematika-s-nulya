@@ -64,5 +64,8 @@
   "topic.after.none": "Next come topics of later grades",
   "glossary.title": "Glossary",
   "glossary.sub": "Every word used in the topics, with a simple explanation and an example.",
-  "nav.glossary": "Glossary"
+  "nav.glossary": "Glossary",
+  "games.title": "Play",
+  "games.sub": "Pick a game you like: it opens right on this topic.",
+  "games.play": "Play"
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { build, clamp, isValid, labels, vars, STEPS, NMIN, NMAX } from '../src/components/anim/split-number';
+import { anim, build, clamp, isValid, labels, vars, STEPS, NMIN, NMAX } from '../src/components/anim/split-number';
 import { fill, renderItems } from '../src/components/anim/anim-core';
 import i18n from '../src/components/anim/split-number.i18n.json';
 import { LANGS, noBraces, noOverlap, sameKeys, text, visible } from './helpers';
@@ -24,8 +24,22 @@ describe('split-number: n=5, a=2', () => {
   });
   it('подписи ru', () => {
     const l = labels({ n: 5, a: 2 }, S('ru'));
-    expect(l[0]).toBe('Вот 5 фишек в одной кучке. Запомни: было 5');
-    expect(l[4]).toContain('Было 5, стало 5: столько же');
+    expect(l).toEqual(['Тут 5 фишек. Запомни: 5', 'Разложили: 2 и 3. Никто не убежал!', 'Запишем: 2 + 3', 'Сдвинули обратно. Фишки те же', 'Было 5, стало 5. Значит 5 = 2 + 3']);
+  });
+  it('ребёнок сам раскладывает фишки, маскот рисует и радуется', () => {
+    const p = { n: 5, a: 2 };
+    expect(anim.taps!(p, S('ru'), 0)!.keys).toEqual(['c0', 'c1', 'c2', 'c3', 'c4']);
+    expect(anim.taps!(p, S('ru'), 2)!.need).toBe(1);
+    expect(anim.taps!(p, S('ru'), 1)).toBeNull();
+    const mid = anim.tapFrame!(p, S('ru'), 0, ['c0']);
+    expect(mid.find((i) => i.k === 'c0')!.x).toBeLessThan(150);
+    expect(mid.find((i) => i.k === 'c1')!.x).toBeGreaterThan(150);
+    expect(mid.map((i) => i.k)).toEqual(f[0].items.map((i) => i.k));
+    expect(f[0].items.find((i) => i.k === 'c0')!.html).toContain('#an-cn');
+    expect(f[1].items.find((i) => i.k === 'c0')!.html).toContain('#an-ca');
+    expect(f[1].items.find((i) => i.k === 'c4')!.html).toContain('#an-cv');
+    expect(f[0].items.find((i) => i.k === '_ms')!.cls).toBe('ms-draws');
+    expect(f[4].items.find((i) => i.k === '_ms')!.cls).toBe('ms-cheer');
   });
   it('en: счётчик', () => expect(text(build({ n: 5, a: 2 }, S('en'))[4], 'cnt')).toBe('Was 5, now 5: the same amount'));
 });

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { buildFrames, clampPair, counts, fill, isValid, stepVars, STEPS, renderInner, aRange, bRange } from '../src/components/anim/make-ten';
+import { anim, build, buildFrames, clampPair, counts, fill, isValid, labels, stepVars, STEPS, tapKeys, aRange, bRange } from '../src/components/anim/make-ten';
+import { renderItems } from '../src/components/anim/anim-core';
+import { sameKeys } from './helpers';
 import i18n from '../src/components/anim/make-ten.i18n.json';
 
 const pairs = (op: '+' | '-') => {
@@ -28,11 +30,8 @@ describe('make-ten: 8 + 5', () => {
   it('подписи ru', () => {
     const v = stepVars('+', 8, 5);
     const l = i18n.ru.add.steps.map((s) => fill(s, v));
-    expect(l[0]).toBe('8 + 5: сколько всего?');
-    expect(l[1]).toBe('До десяти не хватает 2');
-    expect(l[2]).toBe('Берём 2 из 5, первая рамка полная: 10');
-    expect(l[3]).toBe('Во второй осталось 3');
-    expect(l[4]).toBe('10 + 3 = 13, значит 8 + 5 = 13');
+    expect(l).toEqual(['8 + 5. Сколько всего?', 'До десяти не хватает 2', 'Ура, полный десяток!', 'А тут осталось 3', '10 и 3 это 13. Готово!']);
+    expect(labels({ a: 8, b: 5, op: '+' }, i18n.ru)).toEqual(l);
   });
 });
 
@@ -71,7 +70,13 @@ describe('make-ten: все допустимые пары', () => {
           const part = op === '+' ? i18n[lang].add : i18n[lang].sub;
           for (const s of part.steps) expect(fill(s, stepVars(op, a, b))).not.toMatch(/[{}]/);
         }
-        expect(renderInner(f[0])).toContain('data-k="eq"');
+        const fr = build({ a, b, op }, i18n.ru);
+        expect(sameKeys(fr)).toBe(true);
+        expect(renderItems(fr[0].items)).toContain('data-k="eq"');
+        for (const lang of ['ru', 'en'] as const) for (let st = 0; st < STEPS; st++) {
+          const t = anim.taps!({ a, b, op }, i18n[lang], st);
+          if (t) { expect(t.hint).not.toMatch(/[{}]/); expect(t.hint.length).toBeGreaterThan(0); }
+        }
       }
     });
   }
@@ -88,6 +93,36 @@ describe('make-ten: все допустимые пары', () => {
         expect(isValid(op, x, y)).toBe(true);
       }
     }
+  });
+  it('картинка: фишки-спрайты, маскот рисует первый кадр и радуется десятку', () => {
+    const fr = build({ a: 8, b: 5, op: '+' }, i18n.ru);
+    const get = (n: number, k: string) => fr[n].items.find((i) => i.k === k)!;
+    expect(get(0, 'a0').html).toContain('#an-ca');
+    expect(get(0, 'b0').html).toContain('#an-cv');
+    expect(get(0, 'a0').fx).toBe('draw');
+    expect(get(0, '_ms').cls).toBe('ms-draws');
+    expect(get(1, '_ms').cls).toBe('ms-points');
+    expect(get(2, '_ms').cls).toBe('ms-cheer');
+    expect(get(2, 'gl1').o).toBe(1);
+    expect(get(1, 'gl1').o).toBe(0);
+    expect(get(2, 'b4').fx).toBe('hop'); // переехавшая фишка подпрыгивает
+    expect(get(2, 'n1').text).toBe('10');
+  });
+  it('ребёнок сам перекладывает фишки: по одной, счётчики идут за ним', () => {
+    const p = { a: 8, b: 5, op: '+' as const };
+    expect(tapKeys(p, 0)).toEqual([]);
+    expect(tapKeys(p, 1)).toEqual(['b3', 'b4']);
+    expect(tapKeys(p, 2)).toEqual([]);
+    const mid = anim.tapFrame!(p, i18n.ru, 1, ['b4']);
+    expect(mid.find((i) => i.k === 'n1')!.text).toBe('9');
+    expect(mid.find((i) => i.k === 'n2')!.text).toBe('4');
+    expect(mid.filter((i) => /^hl\d/.test(i.k) && i.o === 1)).toHaveLength(1);
+    expect(mid.map((i) => i.k)).toEqual(build(p, i18n.ru)[1].items.map((i) => i.k));
+    const sub = { a: 13, b: 5, op: '-' as const };
+    expect(tapKeys(sub, 1)).toEqual(['c10', 'c11', 'c12']);
+    expect(tapKeys(sub, 3)).toEqual(['c8', 'c9']);
+    expect(anim.tapFrame!(sub, i18n.ru, 1, ['c12']).find((i) => i.k === 'n2')!.text).toBe('2');
+    expect(anim.ranges!(p)).toEqual({ a: [2, 9], b: [3, 9] });
   });
   it('в ru-подписях нет длинного тире', () => {
     expect(JSON.stringify(i18n)).not.toContain('—');

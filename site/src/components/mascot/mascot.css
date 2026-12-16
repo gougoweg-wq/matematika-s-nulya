@@ -1,0 +1,17 @@
+/* Движения маскота RTS. Класс позы ms-<pose> стоит на обёртке. */
+.ms-eyes { transform-origin: 0 -45px; animation: ms-blink 4.4s infinite; }
+.ms-draws .ms-pen { animation: ms-scribble .45s ease-in-out 6 alternate; }
+.ms-cheer .ms-arm0 { animation: ms-wave .3s ease-in-out 6 alternate; }
+.ms-cheer .ms-arm1 { animation: ms-wave .3s ease-in-out 6 alternate-reverse; }
+svg.ms { display: inline-block; vertical-align: middle; overflow: visible; }
+svg.ms .ms-all { animation: ms-bob 3s ease-in-out infinite; }
+svg.ms.ms-cheer .ms-all { animation: ms-hop .8s ease-out infinite; }
+svg.ms.ms-oops .ms-all { animation: ms-shake .7s ease-in-out 2; transform-origin: 0 0; }
+@keyframes ms-blink { 0%, 93%, 100% { transform: none; } 96.5% { transform: scaleY(.1); } }
+@keyframes ms-scribble { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes ms-wave { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes ms-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-1.6px); } }
+@keyframes ms-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-5px); } }
+@keyframes ms-shake { 0%, 100% { transform: none; } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .ms-eyes, .ms-arm, svg.ms .ms-all { animation: none !important; } }
+@media print { .ms-eyes, .ms-arm, svg.ms .ms-all { animation: none !important; } }

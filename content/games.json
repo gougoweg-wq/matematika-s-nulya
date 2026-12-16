@@ -1,0 +1,8 @@
+{
+  "base": "https://gougoweg-wq.github.io/math-quests/",
+  "games": {
+    "nitro": { "title": { "ru": "Нитро-десятка", "en": "Nitro Ten" }, "about": { "ru": "Гонки. Дополни до 10: 8 + 5 = 8 + 2 + 3", "en": "Racing. Make 10: 8 + 5 = 8 + 2 + 3" } },
+    "pond": { "title": { "ru": "Лягушачья переправа", "en": "Frog River" }, "about": { "ru": "Прыжки по реке. Дополни до 10", "en": "Hop across the river. Make 10" } },
+    "truck": { "title": { "ru": "Грузовик-десятка", "en": "Ten Truck" }, "about": { "ru": "Грузим до 10: 7 + ? = 10", "en": "Load up to 10: 7 + ? = 10" } }
+  }
+}

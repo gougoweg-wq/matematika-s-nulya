@@ -1,7 +1,10 @@
 ---
-/* Общая оболочка новых анимаций: SVG первого кадра, подпись шага, кнопки, печатные кадры. */
+/* Общая оболочка анимаций: SVG первого кадра, подпись шага, подсказка «нажми», кнопки, печатные кадры. */
 import { t, type Lang } from '../../lib/site';
+import '../mascot/mascot.css';
 import './anim-base.css';
+import { DEFS } from './anim-art';
+import mascotI18n from '../mascot/mascot.i18n.json';
 import { fill, printHtml, renderItems, type Frame } from './anim-core';
 
 interface Props {
@@ -15,18 +18,26 @@ interface Props {
   svgLabel: string;
 }
 const { lang, name, params, strings, frames, labels, viewBox, svgLabel } = Astro.props;
+// градиенты и спрайты кладём на страницу один раз
+const locals = Astro.locals as { anDefs?: boolean; anCount?: number };
+const intros: string[] = ((mascotI18n as Record<string, any>)[lang] ?? mascotI18n.ru).intro;
+const intro = intros[(locals.anCount = (locals.anCount ?? 0) + 1) % intros.length];
+const withDefs = !locals.anDefs;
+locals.anDefs = true;
 ---
 
-<div class="an" data-an={name} data-params={JSON.stringify(params)} data-strings={JSON.stringify(strings)} tabindex="0" role="group" aria-label={labels[0]}>
+{withDefs && <svg class="an-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs set:html={DEFS} /></svg>}
+<div class="an" data-an={name} data-params={JSON.stringify(params)} data-strings={JSON.stringify(strings)} data-intro={intro} tabindex="0" role="group" aria-label={labels[0]}>
   <div class="an-live">
     <svg class="an-svg" viewBox={viewBox} dir="ltr" role="img" aria-label={svgLabel} set:html={renderItems(frames[0].items)} />
-    <p class="an-stepno" aria-hidden="true">{fill(strings.stepOf, { n: 1, total: frames.length })}</p>
     <p class="an-caption" aria-live="polite">{labels[0]}</p>
+    <p class="an-do" aria-hidden="true"></p>
     <div class="an-controls">
       <button type="button" class="btn ghost" data-act="prev" disabled>{t(lang, 'anim.prev')}</button>
-      <button type="button" class="btn" data-act="next">{t(lang, 'anim.next')}</button>
+      <button type="button" class="btn lime" data-act="next">{t(lang, 'anim.next')}</button>
       <button type="button" class="btn ghost" data-act="reset" disabled>{t(lang, 'anim.reset')}</button>
     </div>
+    <p class="an-stepno" aria-hidden="true">{fill(strings.stepOf, { n: 1, total: frames.length })}</p>
     <slot />
   </div>
   <div class="anim-print" set:html={printHtml(frames, labels, svgLabel, viewBox)} />
