@@ -1,0 +1,21 @@
+---
+// Версия для печати и PDF (Playwright печатает её в pdf/<lang>/<slug>.pdf)
+import Base from '../../../../layouts/Base.astro';
+import TopicBody from '../../../../components/TopicBody.astro';
+import { LANGS, topics, loc, type Lang } from '../../../../lib/site';
+import { isReady } from '../../../../lib/content';
+export const getStaticPaths = () => LANGS.flatMap((lang) => topics.filter(isReady).map((x) => ({ params: { lang, slug: x.slug }, props: { x } })));
+const lang = Astro.params.lang as Lang;
+const { x } = Astro.props;
+---
+<Base lang={lang} title={loc(x.title, lang)} print>
+  <div data-pagefind-ignore="all"><TopicBody lang={lang} x={x} print /></div>
+</Base>
+<style is:global>
+  body.print { background: #fff; }
+  body.print .no-print, body.print .pill { display: none !important; }
+  body.print .anim-print { display: block !important; }
+  body.print .anim-live { display: none !important; }
+  body.print .steps-list > li { display: list-item !important; }
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+</style>

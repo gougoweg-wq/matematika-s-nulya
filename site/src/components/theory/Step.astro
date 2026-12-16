@@ -1,0 +1,10 @@
+---
+// Один шаг решения: запись + подпись «что сделали и почему»
+interface Props { why?: string }
+const { why } = Astro.props;
+---
+<li><span class="step-do"><slot /></span>{why && <span class="step-why"> · {why}</span>}</li>
+<style>
+  .step-do { font-weight: 600; color: var(--ink); }
+  .step-why { color: var(--muted); }
+</style>

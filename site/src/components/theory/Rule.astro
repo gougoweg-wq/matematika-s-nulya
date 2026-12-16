@@ -1,0 +1,6 @@
+---
+// Правило в рамке: словами + формулой + маленьким примером. <Rule title="Правило">...</Rule>
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<div class="callout rule">{title && <p class="kicker">{title}</p>}<slot /></div>

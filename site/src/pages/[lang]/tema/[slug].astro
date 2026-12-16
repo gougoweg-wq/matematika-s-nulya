@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TopicBody from '../../../components/TopicBody.astro';
+import { LANGS, topics, loc, type Lang } from '../../../lib/site';
+export const getStaticPaths = () => LANGS.flatMap((lang) => topics.map((x) => ({ params: { lang, slug: x.slug }, props: { x } })));
+const lang = Astro.params.lang as Lang;
+const { x } = Astro.props;
+---
+<Base lang={lang} title={loc(x.title, lang)} altPath={`tema/${x.slug}/`}>
+  <TopicBody lang={lang} x={x} />
+</Base>

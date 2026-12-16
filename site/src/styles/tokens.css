@@ -1,0 +1,37 @@
+/* Токены стиля «Математика с нуля RTS».
+   Цвета, шрифты и скругления: UI kit школы из «Мозга» RTS Hub (hub.rts.school/u/boris/brain-school, раздел «Бренд и голос»).
+   Структура блоков (разделы, выноски, содержание): как в PDF-методичках reference_style/.
+   Страницы контента в светлой теме «тетрадь в клетку», как посадочная математики RTS. */
+:root {
+  --ink: #040725;        /* тёмно-синий navy: фон обложек, заголовки и текст на светлом */
+  --text: #1c1f3a;       /* основной текст (navy, чуть светлее) */
+  --muted: #6b6d85;      /* подписи, футер */
+  --line: #e4e1ee;       /* рамки, разделители */
+  --soft: #f9f6ff;       /* лаванда: подложки, вторичные кнопки */
+  --violet: #8239ff;     /* фиолетовый: подзаголовки и ссылки на светлом, акцент */
+  --violet-soft: #f3ebff;/* фон выноски */
+  --violet-line: #d6b6ff;/* лиловый: бейджи, рамка выноски */
+  --lime: #bbff2c;       /* лайм: CTA, выбранное, выделение; текстом только на тёмном */
+  --cover-bg: #040725;
+  --brand-gradient: linear-gradient(120deg, #040725 0%, #792aff 38%, #447fcf 62%, #5dad86 82%, #c2ff74 100%);
+  --cover-glow-1: #792aff;
+  --cover-glow-2: #447fcf;
+  --paper: #ffffff;
+  --grid: #e9ecf6;       /* клетка тетради */
+  --dir-math: #979797; --dir-game: #ffee57; --dir-prog: #72ff4b; /* цвета направлений RTS */
+  --ok: #1f8a4c;
+  --bad: #d23a32;
+
+  --font-head: "Unbounded", "Rubik", system-ui, sans-serif;
+  --font-text: "Onest", "Rubik", system-ui, sans-serif;
+  --radius-card: 29px;   /* карточки */
+  --radius: 20px;        /* кнопки, поля, выноски */
+  --radius-badge: 10px;  /* бейджи */
+  --max: 880px;
+
+  /* Анимации: смысловые цвета (animations/STYLE.md) */
+  --anim-unknown: var(--violet);
+  --anim-known: var(--ink);
+  --anim-result-dark: var(--lime);
+  --anim-result-light: var(--violet);
+}

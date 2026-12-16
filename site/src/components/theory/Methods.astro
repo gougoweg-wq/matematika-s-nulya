@@ -1,0 +1,45 @@
+---
+// Способы решения по программам (ТЗ 6.4). Основным показывается способ выбранной программы,
+// остальные уходят в «Другие способы».
+// <Methods><Method id="make-ten" title="Дополни до десяти" main="ru,uk,de" also="us">...</Method>...</Methods>
+import { t, type Lang } from '../../lib/site';
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<div class="methods" data-methods data-l-other={t(lang, 'methods.other')} data-l-main={t(lang, 'methods.main')}>
+  <slot />
+</div>
+<style is:global>
+  .methods { margin: 18px 0; }
+  .method { margin: 12px 0; }
+  .method-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .method-head h4 { margin: 0; font: 600 17px var(--font-head); color: var(--ink); }
+  .method-where { font-size: 13px; color: var(--muted); }
+  .methods details.other { border: 1px dashed var(--violet-line); border-radius: var(--radius); padding: 10px 16px; margin-top: 14px; background: #fff; }
+  .methods details.other > summary { cursor: pointer; font-weight: 600; color: var(--violet); }
+  .method-main-label { display: inline-block; margin-bottom: 6px; }
+  @media print { .methods details.other { display: block; } }
+</style>
+<script>
+  import { systemTitle } from '../../lib/progress';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-methods]')) {
+    const methods = [...box.querySelectorAll<HTMLElement>(':scope > .method')];
+    if (methods.length < 2) continue;
+    let sys = '';
+    try { sys = JSON.parse(localStorage.getItem('rts-step') || '{}').system || ''; } catch {}
+    const main = methods.find((m) => (m.dataset.main || '').split(',').includes(sys)) ?? methods[0];
+    const details = document.createElement('details');
+    details.className = 'other';
+    const sum = document.createElement('summary');
+    sum.textContent = box.dataset.lOther || '';
+    details.append(sum);
+    for (const m of methods) if (m !== main) details.append(m);
+    box.prepend(main);
+    if (sys && (main.dataset.main || '').split(',').includes(sys)) {
+      const lab = document.createElement('span');
+      lab.className = 'tag key method-main-label';
+      lab.textContent = `${box.dataset.lMain}: ${systemTitle(sys)}`;
+      main.prepend(lab);
+    }
+    box.append(details);
+  }
+</script>

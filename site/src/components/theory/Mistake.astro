@@ -1,0 +1,18 @@
+---
+// Типичная ошибка: <Mistake wrong="8 + 5 = 12" why="Почему так кажется" right="Как правильно" />
+import type { Lang } from '../../lib/site';
+interface Props { wrong: string; why: string; right: string }
+const { wrong, why, right } = Astro.props;
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+const L = { ru: ['Неправильно', 'Почему так кажется', 'Как правильно'], en: ['Wrong', 'Why it seems right', 'How to do it'] }[lang] ?? ['Неправильно', 'Почему так кажется', 'Как правильно'];
+---
+<div class="card mistake">
+  <p><span class="tag bad">{L[0]}</span> <span class="ltr-num">{wrong}</span></p>
+  <p><b>{L[1]}:</b> {why}</p>
+  <p><b>{L[2]}:</b> {right}</p>
+</div>
+<style>
+  .mistake { margin: 14px 0; }
+  .mistake p { margin: 6px 0; }
+  .tag.bad { background: #fde8e7; color: var(--bad); }
+</style>

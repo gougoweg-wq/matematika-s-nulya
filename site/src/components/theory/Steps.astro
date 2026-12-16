@@ -1,0 +1,42 @@
+---
+// Пошаговый пример (I do): шаги открываются кнопкой «Следующий шаг».
+// <Steps title="Пример 1: 8 + 5"><Step why="Почему так">8 + 2 = 10</Step>...</Steps>
+import type { Lang } from '../../lib/site';
+interface Props { title?: string }
+const { title } = Astro.props;
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+const L = { ru: ['Следующий шаг', 'Показать все'], en: ['Next step', 'Show all'] }[lang] ?? ['Следующий шаг', 'Показать все'];
+---
+<div class="card steps" data-steps>
+  {title && <p class="steps-title"><b>{title}</b></p>}
+  <ol class="steps-list"><slot /></ol>
+  <div class="no-print steps-ctrl">
+    <button type="button" class="btn ghost" data-next>{L[0]}</button>
+    <button type="button" class="btn ghost" data-all>{L[1]}</button>
+  </div>
+</div>
+<style is:global>
+  .steps { margin: 18px 0; }
+  .steps-title { margin: 0 0 8px; }
+  .steps-list { margin: 0 0 12px; padding-inline-start: 1.4em; }
+  .steps-list > li { margin: 8px 0; }
+  .steps-list > li::marker { color: var(--violet); font-weight: 700; }
+  .steps-ctrl { display: flex; gap: 10px; flex-wrap: wrap; }
+  html.js .steps:not(.all) .steps-list > li.hidden { display: none; }
+  @media print { .steps-list > li { display: list-item !important; } }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  for (const box of document.querySelectorAll<HTMLElement>('[data-steps]')) {
+    const items = [...box.querySelectorAll<HTMLElement>('.steps-list > li')];
+    let shown = 1;
+    const sync = () => {
+      items.forEach((li, i) => li.classList.toggle('hidden', i >= shown));
+      const done = shown >= items.length;
+      box.querySelectorAll<HTMLButtonElement>('[data-next],[data-all]').forEach((b) => (b.disabled = done));
+    };
+    box.querySelector('[data-next]')?.addEventListener('click', () => { shown++; sync(); });
+    box.querySelector('[data-all]')?.addEventListener('click', () => { shown = items.length; sync(); });
+    sync();
+  }
+</script>

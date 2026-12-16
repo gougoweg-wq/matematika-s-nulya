@@ -1,0 +1,72 @@
+---
+import { t, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  gen: 'add-sub-bridge-10';
+}
+const { lang, gen } = Astro.props;
+
+const keys = ['check', 'ok', 'bad', 'bad.nohint', 'solution', 'pause', 'resume', 'score'];
+const strings = Object.fromEntries(keys.map((k) => [k.replace('.', '_'), t(lang, `task.${k}`)]));
+---
+
+<section class="card rts-trainer" data-gen={gen} data-lang={lang} data-i18n={JSON.stringify(strings)}>
+  <div class="tr-bar">
+    <div class="tr-levels" role="group" aria-label={t(lang, 'task.level')}>
+      {[1, 2, 3].map((l) => (
+        <button type="button" class="btn ghost tr-level" data-level={l} aria-pressed={l === 1 ? 'true' : 'false'}>
+          {t(lang, 'task.level')} {l}
+        </button>
+      ))}
+    </div>
+    <label class="tr-timer-label">
+      <input type="checkbox" class="tr-timer-on" /> {t(lang, 'task.timer')}
+    </label>
+    <span class="tr-time" dir="ltr" hidden>1:00</span>
+    <button type="button" class="btn ghost tr-pause" hidden>{t(lang, 'task.pause')}</button>
+    <span class="tr-score" aria-live="polite" set:html={t(lang, 'task.score', { n: 0 })} />
+  </div>
+  <p class="tr-q" dir="auto"></p>
+  <div class="tr-line">
+    <input
+      class="tr-input"
+      type="text"
+      dir="ltr"
+      inputmode="numeric"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label={t(lang, 'task.answer')}
+    />
+    <button type="button" class="btn lime tr-check">{t(lang, 'task.check')}</button>
+    <button type="button" class="btn ghost tr-new">{t(lang, 'task.new')}</button>
+  </div>
+  <div class="tr-fb" role="status" aria-live="polite"></div>
+  <button type="button" class="btn ghost tr-solbtn" hidden>{t(lang, 'task.solution')}</button>
+  <ol class="callout tr-solution" hidden></ol>
+</section>
+
+<style>
+  .rts-trainer [hidden] { display: none !important; }
+  .tr-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .tr-levels { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-level[aria-pressed='true'] { background: var(--violet); color: #fff; }
+  .tr-time { font: 700 1.1rem var(--font-text); font-variant-numeric: tabular-nums; }
+  .tr-time.over { color: var(--bad); }
+  .tr-score { margin-inline-start: auto; font-weight: 600; }
+  .tr-q { font-size: 1.5rem; margin: 10px 0 14px; }
+  .tr-line { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tr-input { font: 600 1.2rem var(--font-text); padding: 10px 12px; border: 2px solid var(--line); border-radius: var(--radius); width: 9rem; max-width: 100%; }
+  .tr-input:focus { outline: 3px solid var(--violet); outline-offset: 1px; border-color: var(--violet); }
+  .tr-input[readonly] { background: var(--soft); }
+  .tr-fb { margin-top: 10px; min-height: 1.4em; }
+  .tr-fb.good { color: var(--ok); font-weight: 600; }
+  .tr-fb.bad { color: var(--bad); }
+  .tr-solbtn { margin-top: 10px; }
+  .tr-solution { margin-top: 10px; padding-inline-start: 36px; }
+</style>
+
+<script>
+  import '../lib/tasks/trainer-client';
+</script>

@@ -1,0 +1,11 @@
+---
+// Заголовок ## в MDX = раздел методички: линия, тёмный номер, «↑ содержание»
+import { t, type Lang } from '../../lib/site';
+const { id } = Astro.props as { id?: string };
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<div class="section-head mdx-section" id={id}>
+  <div class="n ltr" aria-hidden="true"></div>
+  <h2><slot /></h2>
+  <a class="pill no-print" href="#contents">↑ {t(lang, 'to.contents')}</a>
+</div>

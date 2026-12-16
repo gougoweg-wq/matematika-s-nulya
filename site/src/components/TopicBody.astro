@@ -1,0 +1,102 @@
+---
+// Страница темы по шаблону ТЗ 5: шапка, до/после, программы, три слоя (MDX), педагог, метакогниция
+import Cover from './Cover.astro';
+import SelfCheck from './SelfCheck.astro';
+import Tasks from './Tasks.astro';
+import Trainer from './Trainer.astro';
+import MakeTen from './anim/MakeTen.astro';
+import * as theoryComponents from './theory/index';
+import { t, url, loc, systems, topicById, topicUrl, type Lang, type Topic } from '../lib/site';
+import { theoryFor, teacherFor, isReady } from '../lib/content';
+
+interface Props { lang: Lang; x: Topic; print?: boolean }
+const { lang, x, print = false } = Astro.props;
+const components = { ...theoryComponents, Tasks, Trainer, MakeTen };
+
+const th = theoryFor(x, lang);
+const mod = th ? await th.load() : null;
+const Content = mod?.default;
+const headings: { depth: number; slug: string; text: string }[] = mod?.getHeadings?.() ?? [];
+const tload = teacherFor(x, lang);
+const Teacher = tload ? (await tload()).default : null;
+
+// аналоги в программах: по системе первая ступень, где тема встречается
+const bySystem = systems.map((s) => ({ s, refs: x.programs.filter((r) => r.system === s.id) })).filter((v) => v.refs.length);
+const analogs = bySystem.map((v) => v.refs[0].label).filter((l, i, a) => a.indexOf(l) === i).slice(0, 6);
+const pre = x.prerequisites.map((id) => topicById.get(id)!).filter(Boolean);
+const next = x.leads_to.map((id) => topicById.get(id)!).filter(Boolean);
+const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
+---
+<Cover lang={lang} kicker={`${t(lang, 'brand')} · ${t(lang, 'grade.n', { n: x.grade })}`} num={x.grade} title={loc(x.title, lang)} byline={print}>
+  {analogs.length > 0 && <p class="sub">{analogs.map((l, i) => <>{i > 0 ? ' = ' : '= '}<bdi>{l}</bdi></>)}</p>}
+  {!print && (
+    <p class="topic-actions no-print">
+      {isReady(x) && <a class="btn lime" href={pdfHref} download>{t(lang, 'topic.pdf')}</a>}
+      {isReady(x) && <a class="btn ghost" href={url(`${lang}/print/tema/${x.slug}/`)}>{t(lang, 'topic.print')}</a>}
+    </p>
+  )}
+</Cover>
+
+<main class="wrap prose" data-pagefind-body>
+  <div class="prepost">
+    <div class="card">
+      <p class="kicker">{t(lang, 'topic.before')}</p>
+      {pre.length ? <ul>{pre.map((p) => <li><a href={topicUrl(lang, p)}>{loc(p.title, lang)}</a> <span data-done-for={p.id}></span></li>)}</ul> : <p class="muted">{t(lang, 'topic.before.none')}</p>}
+    </div>
+    <div class="card">
+      <p class="kicker">{t(lang, 'topic.after')}</p>
+      {next.length ? <ul>{next.map((p) => <li><a href={topicUrl(lang, p)}>{loc(p.title, lang)}</a></li>)}</ul> : <p class="muted">{t(lang, 'topic.after.none')}</p>}
+    </div>
+  </div>
+
+  <details class="card programs" open={print}>
+    <summary class="kicker">{t(lang, 'topic.programs')}</summary>
+    <table class="rts">
+      <tbody>
+        {bySystem.map((v) => (
+          <tr data-system={v.s.id}><td><b>{loc(v.s.title, lang)}</b></td><td>{[...new Set(v.refs.map((r) => r.label))].map((l, i) => <>{i > 0 && ' · '}<a href={url(`${lang}/programma/${v.refs.find((r) => r.label === l)!.step}/`)}><bdi>{l}</bdi></a></>)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+
+  {Content ? (
+    <>
+      {th?.fallback && <div class="callout no-print"><p>Перевод этой темы готовится, ниже русская версия.</p></div>}
+      <p class="kicker" id="contents" style="margin-top:36px">{t(lang, 'contents')}</p>
+      <ul class="toc">
+        {headings.filter((h) => h.depth === 2).map((h, i) => <li><a href={`#${h.slug}`}><span>{i + 1}. {h.text}</span><span class="lead"></span><span class="arr">→</span></a></li>)}
+      </ul>
+      <div class="mdx"><Content components={components} /></div>
+      {Teacher && (
+        <div class="teacher-only teacher-plan"><div class="tlabel">{t(lang, 'teacher.only')}</div><Teacher components={components} /></div>
+      )}
+      {!print && <SelfCheck lang={lang} topic={x.id} />}
+    </>
+  ) : (
+    <div class="callout" style="margin-top:28px"><p><b>{t(lang, 'topic.soon')}</b></p><p>{t(lang, 'topic.soon.text')}</p></div>
+  )}
+</main>
+
+<style is:global>
+  .topic-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .prepost { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .prepost ul { margin: 6px 0 0; padding-inline-start: 1.1em; }
+  .programs { margin-top: 14px; }
+  .programs summary { cursor: pointer; }
+  .programs table { font-size: 14px; }
+  .mdx { counter-reset: sec; }
+  .mdx .mdx-section { counter-increment: sec; }
+  .mdx .mdx-section .n::before { content: counter(sec); }
+  .mdx h3 { border-inline-start: 4px solid var(--lime); padding-inline-start: 14px; font-size: 18px; }
+  .teacher-plan { margin-top: 40px; }
+  @media (max-width: 640px) { .prepost { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { paintDone, getStep } from '../lib/progress';
+  paintDone();
+  // выбранная программа первой строкой в таблице программ
+  const s = getStep();
+  const row = s && document.querySelector<HTMLElement>(`.programs tr[data-system="${s.system}"]`);
+  if (row) { row.parentElement!.prepend(row); row.classList.add('mine'); }
+</script>

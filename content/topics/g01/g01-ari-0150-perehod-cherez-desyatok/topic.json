@@ -1,0 +1,107 @@
+{
+  "id": "g01-ari-0150-perehod-cherez-desyatok",
+  "grade_ru": 1,
+  "strand": "arithmetic",
+  "order": 150,
+  "title": {
+    "ru": "Сложение и вычитание с переходом через десяток",
+    "en": "Adding and subtracting across ten"
+  },
+  "prerequisites": ["g01-ari-0140-slozhenie-vychitanie-20-bez-perehoda"],
+  "leads_to": [
+    "g01-wrd-0160-zadachi-bolshe-menshe-na",
+    "g02-ari-0040-slozhenie-vychitanie-100-ustno"
+  ],
+  "programs": {
+    "ru_frp": {
+      "grade": 1,
+      "match": "part",
+      "ref": "ФРП НОО, математика 1 кл., 2.1 (в конспекте исследования сформулировано «в пределах 20 без перехода»); приём через десяток дают учебники 1 кл., в ФРП 2 кл. 2кл:2.1 прямо: устное сложение и вычитание в пределах 100 с переходом через разряд",
+      "source": "https://edsoo.ru/wp-content/uploads/2025/07/2025_noo_frp_matematika_1-4.pdf"
+    },
+    "uk_nc": {
+      "year": 1,
+      "ks": 1,
+      "match": "exact",
+      "ref": "Year 1 (KS1) Y1-AS-3: add and subtract one-digit and two-digit numbers to 20, including zero",
+      "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study"
+    },
+    "cambridge": {
+      "stage": "Primary Stage 1",
+      "match": "part",
+      "ref": "1Ni.05 estimate, add and subtract within 20 (рядом 1Ni.02 counting on, 1Ni.04 complements of 10, 1Ni.06 doubles)"
+    },
+    "ib": {
+      "level": "PYP phase 2",
+      "match": "part",
+      "ref": "PYP.P2.19 fast recall of addition and subtraction facts; PYP.P2.24 strategies: counting on, doubles, using tens"
+    },
+    "us_cc": {
+      "grade": 1,
+      "match": "part",
+      "ref": "1.OA.C.6 (также 2.OA.B.2 в Grade 2)",
+      "source": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=13"
+    },
+    "il": {
+      "grade": 1,
+      "match": "part",
+      "ref": "כיתה א: сложение и вычитание в пределах 20 (кодов в источнике нет)"
+    },
+    "lv": {
+      "grade": 1,
+      "match": "exact",
+      "ref": "T1.5.2 сложение однозначных чисел с переходом через 10; T1.5.3 вычитание в пределах 20; T2.3.1 во 2 кл.",
+      "source": "https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas"
+    },
+    "de_land": {
+      "grade": "1-2",
+      "match": "part",
+      "ref": "LehrplanPLUS Bayern GS, Mathematik 1/2: M1/2 1.2/2 (Addition und Subtraktion im Zahlenraum 20)",
+      "source": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1/mathematik"
+    }
+  },
+  "methods": [
+    {
+      "id": "make-ten",
+      "title": "Дополни до десяти (через десяток)",
+      "default_in": ["ru", "uk", "cambridge", "us", "de"],
+      "also": ["ib"],
+      "source": "CCSS 1.OA.C.6 прямо называет making ten и decomposing a number leading to a ten (высокая уверенность); для ru, uk, cambridge, de основным поставлен по учебной практике (средняя уверенность, прямой пункт программы не проверен)"
+    },
+    {
+      "id": "counting-on",
+      "title": "Досчитай (счёт вперёд и назад)",
+      "default_in": [],
+      "also": ["us", "cambridge", "ib"],
+      "source": "CCSS 1.OA.C.6 (counting on), Cambridge Stage 1 1Ni.02, IB PYP.P2.24"
+    },
+    {
+      "id": "near-doubles",
+      "title": "Почти двойняшки",
+      "default_in": ["us"],
+      "also": ["cambridge", "ib"],
+      "source": "CCSS 1.OA.C.6 (equivalent easier sums, 6 + 7 = 6 + 6 + 1); Cambridge Stage 1 1Ni.06 doubles; IB PYP.P2.24 doubles"
+    },
+    {
+      "id": "think-addition",
+      "title": "Вычитание через сложение",
+      "default_in": ["us"],
+      "also": ["ru", "de"],
+      "source": "CCSS 1.OA.B.4 и 1.OA.C.6 (relating addition and subtraction); ФРП 1 кл. 1кл:2.2 вычитание как действие, обратное сложению; Bayern M1/2 1.2/1"
+    },
+    {
+      "id": "number-line",
+      "title": "Прыжки по числовой прямой",
+      "default_in": [],
+      "also": ["uk", "cambridge"],
+      "source": "research/metody.md: счёт вверх на числовой прямой, uk;cambridge (средняя уверенность)"
+    }
+  ],
+  "key_topic_video": true,
+  "status": {
+    "theory": "draft",
+    "tasks": "draft",
+    "animations": "draft",
+    "translations": { "en": "draft", "he": "todo" }
+  }
+}

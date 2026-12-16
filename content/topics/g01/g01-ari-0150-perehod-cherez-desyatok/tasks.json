@@ -1,0 +1,1145 @@
+[
+ {
+  "id": "t01",
+  "level": 1,
+  "sets": [
+   "we-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 16
+  },
+  "verify": "9+7",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "17",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "15",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": [],
+  "we_do": [
+   {
+    "answer": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 16
+    }
+   }
+  ]
+ },
+ {
+  "id": "t02",
+  "level": 2,
+  "sets": [
+   "we-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "14-6",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "12",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "6",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   },
+   {
+    "answer": "9",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": [],
+  "we_do": [
+   {
+    "answer": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "t03",
+  "level": 2,
+  "sets": [
+   "we-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 14
+  },
+  "verify": "8+6",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "2",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "16",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "13",
+    "tag": "count-off"
+   },
+   {
+    "answer": "15",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": [],
+  "we_do": [
+   {
+    "answer": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   {
+    "answer": {
+     "type": "int",
+     "value": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "t04",
+  "level": 1,
+  "sets": [
+   "you-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 14
+  },
+  "verify": "9+5",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "15",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "13",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t05",
+  "level": 1,
+  "sets": [
+   "you-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 15
+  },
+  "verify": "8+7",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "17",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "14",
+    "tag": "count-off"
+   },
+   {
+    "answer": "16",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t06",
+  "level": 2,
+  "sets": [
+   "you-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 9
+  },
+  "verify": "16-7",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "11",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "4",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t07",
+  "level": 1,
+  "sets": [
+   "you-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 7
+  },
+  "verify": "12-5",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "13",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "8",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t08",
+  "level": 2,
+  "sets": [
+   "you-do"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "17-9",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "26",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "12",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "3",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   },
+   {
+    "answer": "9",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t09",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 12
+  },
+  "verify": "9+3",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "13",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "11",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t10",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 11
+  },
+  "verify": "7+4",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "14",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "12",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t11",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 16
+  },
+  "verify": "8+8",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "18",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "15",
+    "tag": "count-off"
+   },
+   {
+    "answer": "17",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t12",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 17
+  },
+  "verify": "9+8",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "18",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "16",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t13",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "11-3",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "12",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "9",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t14",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 9
+  },
+  "verify": "14-5",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "11",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "6",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t15",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "16-8",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "12",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "4",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   },
+   {
+    "answer": "9",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t16",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 13
+  },
+  "verify": "9+4",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "5",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "14",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "12",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t17",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "12-4",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "16",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "12",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   },
+   {
+    "answer": "9",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t18",
+  "level": 1,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 13
+  },
+  "verify": "8+5",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "3",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "15",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "12",
+    "tag": "count-off"
+   },
+   {
+    "answer": "14",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t19",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 5
+  },
+  "verify": "13-8",
+  "mistakes": [
+   {
+    "answer": "2",
+    "tag": "need-only"
+   },
+   {
+    "answer": "3",
+    "tag": "rest-only"
+   },
+   {
+    "answer": "21",
+    "tag": "added-instead"
+   },
+   {
+    "answer": "4",
+    "tag": "count-off"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t20",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 9
+  },
+  "verify": "15-6",
+  "mistakes": [
+   {
+    "answer": "21",
+    "tag": "added-instead"
+   },
+   {
+    "answer": "10",
+    "tag": "count-off"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t21",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 5
+  },
+  "verify": "6-1",
+  "mistakes": [
+   {
+    "answer": "6",
+    "tag": "copy-whole"
+   },
+   {
+    "answer": "4",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t22",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 2
+  },
+  "verify": "6-4",
+  "mistakes": [
+   {
+    "answer": "6",
+    "tag": "copy-whole"
+   },
+   {
+    "answer": "4",
+    "tag": "copy-part"
+   },
+   {
+    "answer": "1",
+    "tag": "count-off"
+   },
+   {
+    "answer": "3",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t23",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 13
+  },
+  "verify": "9+4",
+  "mistakes": [
+   {
+    "answer": "12",
+    "tag": "count-off"
+   },
+   {
+    "answer": "14",
+    "tag": "count-off"
+   },
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t24",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 15
+  },
+  "verify": "7+8",
+  "mistakes": [
+   {
+    "answer": "14",
+    "tag": "forgot-plus-one"
+   },
+   {
+    "answer": "16",
+    "tag": "count-off"
+   },
+   {
+    "answer": "13",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t25",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 8
+  },
+  "verify": "15-7",
+  "mistakes": [
+   {
+    "answer": "22",
+    "tag": "added-instead"
+   },
+   {
+    "answer": "7",
+    "tag": "wrong-part"
+   },
+   {
+    "answer": "9",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t26",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 15
+  },
+  "verify": "7+8",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "1",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "18",
+    "tag": "add-whole"
+   },
+   {
+    "answer": "14",
+    "tag": "count-off"
+   },
+   {
+    "answer": "16",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t27",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 6
+  },
+  "verify": "14-8",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "22",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "14",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "5",
+    "tag": "count-off"
+   },
+   {
+    "answer": "7",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t28",
+  "level": 2,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 7
+  },
+  "verify": "16-9",
+  "mistakes": [
+   {
+    "answer": "10",
+    "tag": "stop-at-ten"
+   },
+   {
+    "answer": "25",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "13",
+    "tag": "sub-plus-rest"
+   },
+   {
+    "answer": "4",
+    "tag": "minus-units-again"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t29",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 16
+  },
+  "verify": "9+4+3",
+  "mistakes": [
+   {
+    "answer": "13",
+    "tag": "forgot-last"
+   },
+   {
+    "answer": "15",
+    "tag": "count-off"
+   },
+   {
+    "answer": "17",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t30",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 7
+  },
+  "verify": "15-8",
+  "mistakes": [
+   {
+    "answer": "8",
+    "tag": "kept-vitya"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t31",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 7
+  },
+  "verify": "9+4-6",
+  "mistakes": [
+   {
+    "answer": "13",
+    "tag": "stopped-halfway"
+   },
+   {
+    "answer": "19",
+    "tag": "wrong-op"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t32",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "choice",
+   "value": "a"
+  },
+  "mistakes": [
+   {
+    "answer": "b",
+    "tag": "wrong-sum"
+   },
+   {
+    "answer": "c",
+    "tag": "equal-guess"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t33",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 7
+  },
+  "verify": "16-9",
+  "mistakes": [
+   {
+    "answer": "25",
+    "tag": "added-instead"
+   },
+   {
+    "answer": "6",
+    "tag": "count-off"
+   },
+   {
+    "answer": "8",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t34",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 15
+  },
+  "verify": "7+8",
+  "mistakes": [
+   {
+    "answer": "1",
+    "tag": "swap-op"
+   },
+   {
+    "answer": "14",
+    "tag": "count-off"
+   },
+   {
+    "answer": "16",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t35",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 13
+  },
+  "verify": "14-6+5",
+  "mistakes": [
+   {
+    "answer": "3",
+    "tag": "brackets-trap"
+   },
+   {
+    "answer": "8",
+    "tag": "stopped-halfway"
+   },
+   {
+    "answer": "12",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ },
+ {
+  "id": "t36",
+  "level": 3,
+  "sets": [
+   "bank"
+  ],
+  "answer": {
+   "type": "int",
+   "value": 18
+  },
+  "verify": "7+6+5",
+  "mistakes": [
+   {
+    "answer": "13",
+    "tag": "stopped-halfway"
+   },
+   {
+    "answer": "17",
+    "tag": "count-off"
+   },
+   {
+    "answer": "19",
+    "tag": "count-off"
+   }
+  ],
+  "exam_style": []
+ }
+]

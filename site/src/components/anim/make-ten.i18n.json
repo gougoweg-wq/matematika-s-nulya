@@ -1,0 +1,58 @@
+{
+  "ru": {
+    "stepOf": "Шаг {n} из {total}",
+    "hint": "Только примеры с переходом через десяток.",
+    "add": {
+      "aLabel": "Сколько есть",
+      "bLabel": "Сколько прибавить",
+      "svgLabel": "Две десятирамки: в первой {a} фишек, во второй {b} фишек",
+      "steps": [
+        "{a} + {b}: сколько всего?",
+        "До десяти не хватает {need}",
+        "Берём {need} из {b}, первая рамка полная: {ten}",
+        "Во второй осталось {rest}",
+        "{ten} + {rest} = {sum}, значит {a} + {b} = {sum}"
+      ]
+    },
+    "sub": {
+      "aLabel": "Было",
+      "bLabel": "Сколько вычесть",
+      "svgLabel": "Две десятирамки: в первой {ten} фишек, во второй {units} фишек",
+      "steps": [
+        "{a} − {b}: сколько останется?",
+        "Разбиваем {b} на {units} и {rest}. Сначала убираем {units}",
+        "{a} − {units} = {ten}, вторая рамка пуста",
+        "Теперь убираем ещё {rest}",
+        "{ten} − {rest} = {res}, значит {a} − {b} = {res}"
+      ]
+    }
+  },
+  "en": {
+    "stepOf": "Step {n} of {total}",
+    "hint": "Only sums that cross ten.",
+    "add": {
+      "aLabel": "Start with",
+      "bLabel": "Add",
+      "svgLabel": "Two ten frames: {a} counters in the first, {b} counters in the second",
+      "steps": [
+        "{a} + {b}: how many in all?",
+        "We need {need} more to reach ten",
+        "Take {need} from the {b}, the first frame is full: {ten}",
+        "{rest} are left in the second frame",
+        "{ten} + {rest} = {sum}, so {a} + {b} = {sum}"
+      ]
+    },
+    "sub": {
+      "aLabel": "Start with",
+      "bLabel": "Take away",
+      "svgLabel": "Two ten frames: {ten} counters in the first, {units} counters in the second",
+      "steps": [
+        "{a} − {b}: how many are left?",
+        "Split {b} into {units} and {rest}. First take away {units}",
+        "{a} − {units} = {ten}, the second frame is empty",
+        "Now take away {rest} more",
+        "{ten} − {rest} = {res}, so {a} − {b} = {res}"
+      ]
+    }
+  }
+}

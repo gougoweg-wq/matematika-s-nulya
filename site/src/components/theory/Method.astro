@@ -1,0 +1,12 @@
+---
+// Один способ. main/also: коды систем через запятую (ru, uk, cambridge, ib, us, il, lv, de, es)
+import { t, systems, loc, type Lang } from '../../lib/site';
+interface Props { id: string; title: string; main?: string; also?: string }
+const { id, title, main = '', also = '' } = Astro.props;
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+const names = (s: string) => s.split(',').filter(Boolean).map((c) => { const x = systems.find((y) => y.id === c.trim()); return x ? loc(x.title, lang) : c; }).join(', ');
+---
+<section class="method" data-method={id} data-main={main.replace(/\s/g, '')}>
+  <div class="method-head"><h4>{title}</h4>{main && <span class="method-where">{t(lang, 'methods.where')}: {names(main)}{also && ` · ${names(also)}`}</span>}</div>
+  <slot />
+</section>

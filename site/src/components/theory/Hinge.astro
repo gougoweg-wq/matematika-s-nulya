@@ -1,0 +1,30 @@
+---
+// Проверь себя (hinge): каждый неверный вариант = конкретная ошибка, сайт объясняет именно её.
+// <Hinge q="8 + 5 = ?" options={[{ text: '12', why: '...' }, { text: '13', ok: true, why: '...' }]} />
+import { t, type Lang } from '../../lib/site';
+interface Props { q: string; options: { text: string; ok?: boolean; why: string }[] }
+const { q, options } = Astro.props;
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<div class="card hinge" data-hinge>
+  <p class="hinge-q"><b>{q}</b></p>
+  <div class="hinge-opts">
+    {options.map((o, i) => <button type="button" class="btn ghost ltr" data-ok={o.ok ? '1' : '0'} data-i={i}>{o.text}</button>)}
+  </div>
+  {options.map((o, i) => <p class="hinge-why" data-why={i} hidden>{o.ok ? `${t(lang, 'task.ok')} ` : ''}{o.why}</p>)}
+  <div class="teacher-only"><div class="tlabel">{t(lang, 'teacher.only')}</div>{options.map((o) => <p>{o.ok ? '✓' : '✗'} {o.text}: {o.why}</p>)}</div>
+</div>
+<style>
+  .hinge { margin: 18px 0; }
+  .hinge-opts { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+  .hinge button.ok { background: var(--ok); color: #fff; }
+  .hinge button.bad { background: #fde8e7; color: var(--bad); border-color: var(--bad); }
+</style>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-hinge]')) {
+    box.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => {
+      box.querySelectorAll<HTMLElement>('[data-why]').forEach((p) => (p.hidden = p.dataset.why !== b.dataset.i));
+      b.classList.add(b.dataset.ok === '1' ? 'ok' : 'bad');
+    }));
+  }
+</script>

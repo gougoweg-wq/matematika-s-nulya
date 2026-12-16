@@ -1,0 +1,680 @@
+{
+ "t01": {
+  "q": "$9 + 7 = ?$",
+  "hints": [
+   "How many does $9$ need to reach 10?",
+   "Split $7$ into $1$ and $6$.",
+   "First $9 + 1 = 10$. Now add $6$ to ten."
+  ],
+  "solution": [
+   "Make ten: $9 + 1 = 10$.",
+   "Add what is left: $10 + 6 = 16$.",
+   "Answer: $9 + 7 = 16$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $6$ left to add.",
+   "add-whole": "Add only what is left, $6$, not the whole $7$. Part of $7$ was already used to make $9$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $9$ need to reach 10? Then add what is left."
+  },
+  "we_do": [
+   "How many does $9$ need to reach 10?",
+   "How much is left to add?",
+   "What is the total?"
+  ]
+ },
+ "t02": {
+  "q": "$14 - 6 = ?$",
+  "hints": [
+   "How many ones are there in $14$ above the ten?",
+   "Split $6$ into $4$ and $2$.",
+   "First $14 - 4 = 10$. Now take $2$ away from ten."
+  ],
+  "solution": [
+   "Take away $4$ to leave ten: $14 - 4 = 10$.",
+   "Take away what is left: $10 - 2 = 8$.",
+   "Answer: $14 - 6 = 8$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
+   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $4$ twice. $4$ of the $6$ is already gone, so only $2$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left."
+  },
+  "we_do": [
+   "How many do you take away from $14$ to leave ten?",
+   "How many are left to take away?",
+   "What is the answer?"
+  ]
+ },
+ "t03": {
+  "q": "Leo had 8 toy cars. He was given 6 more. How many toy cars does he have now?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the sum: $8 + 6$.",
+   "Make $8$ into ten: $8 + 2 = 10$. How much is left to add?"
+  ],
+  "solution": [
+   "There are more now, so we add: $8 + 6$.",
+   "Make ten: $8 + 2 = 10$.",
+   "Add what is left: $10 + 4 = 14$.",
+   "Answer: 14 toy cars."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $4$ left to add.",
+   "add-whole": "Add only what is left, $4$, not the whole $6$. Part of $6$ was already used to make $8$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $8$ need to reach 10? Then add what is left.",
+   "wrong-op": "Think: are there more or fewer now? If more, you need to add, not subtract."
+  },
+  "we_do": [
+   "How many does $8$ need to reach 10?",
+   "How much is left to add?",
+   "What is the total?"
+  ]
+ },
+ "t04": {
+  "q": "$9 + 5 = ?$",
+  "hints": [
+   "How many does $9$ need to reach 10?",
+   "Split $5$ into $1$ and $4$.",
+   "First $9 + 1 = 10$. Now add $4$ to ten."
+  ],
+  "solution": [
+   "Make ten: $9 + 1 = 10$.",
+   "Add what is left: $10 + 4 = 14$.",
+   "Answer: $9 + 5 = 14$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $4$ left to add.",
+   "add-whole": "Add only what is left, $4$, not the whole $5$. Part of $5$ was already used to make $9$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $9$ need to reach 10? Then add what is left."
+  }
+ },
+ "t05": {
+  "q": "$8 + 7 = ?$",
+  "hints": [
+   "How many does $8$ need to reach 10?",
+   "Split $7$ into $2$ and $5$.",
+   "First $8 + 2 = 10$. Now add $5$ to ten."
+  ],
+  "solution": [
+   "Make ten: $8 + 2 = 10$.",
+   "Add what is left: $10 + 5 = 15$.",
+   "Answer: $8 + 7 = 15$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $5$ left to add.",
+   "add-whole": "Add only what is left, $5$, not the whole $7$. Part of $7$ was already used to make $8$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $8$ need to reach 10? Then add what is left."
+  }
+ },
+ "t06": {
+  "q": "$16 - 7 = ?$",
+  "hints": [
+   "How many ones are there in $16$ above the ten?",
+   "Split $7$ into $6$ and $1$.",
+   "First $16 - 6 = 10$. Now take $1$ away from ten."
+  ],
+  "solution": [
+   "Take away $6$ to leave ten: $16 - 6 = 10$.",
+   "Take away what is left: $10 - 1 = 9$.",
+   "Answer: $16 - 7 = 9$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $1$ from ten.",
+   "sub-plus-rest": "The leftover $1$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $6$ twice. $6$ of the $7$ is already gone, so only $1$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left."
+  }
+ },
+ "t07": {
+  "q": "$12 - 5 = ?$",
+  "hints": [
+   "How many ones are there in $12$ above the ten?",
+   "Split $5$ into $2$ and $3$.",
+   "First $12 - 2 = 10$. Now take $3$ away from ten."
+  ],
+  "solution": [
+   "Take away $2$ to leave ten: $12 - 2 = 10$.",
+   "Take away what is left: $10 - 3 = 7$.",
+   "Answer: $12 - 5 = 7$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $3$ from ten.",
+   "sub-plus-rest": "The leftover $3$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $2$ twice. $2$ of the $5$ is already gone, so only $3$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $12$ to leave 10? Then take away what is left."
+  }
+ },
+ "t08": {
+  "q": "There were 17 books on the shelf. Anna took 9 books. How many books are left on the shelf?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the subtraction: $17 - 9$.",
+   "First take away $7$: $17 - 7 = 10$. How many are left to take away?"
+  ],
+  "solution": [
+   "There are fewer now, so we subtract: $17 - 9$.",
+   "Take away $7$ to leave ten: $17 - 7 = 10$.",
+   "Take away what is left: $10 - 2 = 8$.",
+   "Answer: 8 books."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
+   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $7$ twice. $7$ of the $9$ is already gone, so only $2$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $17$ to leave 10? Then take away what is left.",
+   "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
+  }
+ },
+ "t09": {
+  "q": "$9 + 3 = ?$",
+  "hints": [
+   "How many does $9$ need to reach 10?",
+   "Split $3$ into $1$ and $2$.",
+   "First $9 + 1 = 10$. Now add $2$ to ten."
+  ],
+  "solution": [
+   "Make ten: $9 + 1 = 10$.",
+   "Add what is left: $10 + 2 = 12$.",
+   "Answer: $9 + 3 = 12$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $2$ left to add.",
+   "add-whole": "Add only what is left, $2$, not the whole $3$. Part of $3$ was already used to make $9$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $9$ need to reach 10? Then add what is left."
+  }
+ },
+ "t10": {
+  "q": "$7 + 4 = ?$",
+  "hints": [
+   "How many does $7$ need to reach 10?",
+   "Split $4$ into $3$ and $1$.",
+   "First $7 + 3 = 10$. Now add $1$ to ten."
+  ],
+  "solution": [
+   "Make ten: $7 + 3 = 10$.",
+   "Add what is left: $10 + 1 = 11$.",
+   "Answer: $7 + 4 = 11$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $1$ left to add.",
+   "add-whole": "Add only what is left, $1$, not the whole $4$. Part of $4$ was already used to make $7$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $7$ need to reach 10? Then add what is left."
+  }
+ },
+ "t11": {
+  "q": "$8 + 8 = ?$",
+  "hints": [
+   "How many does $8$ need to reach 10?",
+   "Split $8$ into $2$ and $6$.",
+   "First $8 + 2 = 10$. Now add $6$ to ten."
+  ],
+  "solution": [
+   "Make ten: $8 + 2 = 10$.",
+   "Add what is left: $10 + 6 = 16$.",
+   "Answer: $8 + 8 = 16$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $6$ left to add.",
+   "add-whole": "Add only what is left, $6$, not the whole $8$. Part of $8$ was already used to make $8$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $8$ need to reach 10? Then add what is left."
+  }
+ },
+ "t12": {
+  "q": "$9 + 8 = ?$",
+  "hints": [
+   "How many does $9$ need to reach 10?",
+   "Split $8$ into $1$ and $7$.",
+   "First $9 + 1 = 10$. Now add $7$ to ten."
+  ],
+  "solution": [
+   "Make ten: $9 + 1 = 10$.",
+   "Add what is left: $10 + 7 = 17$.",
+   "Answer: $9 + 8 = 17$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $7$ left to add.",
+   "add-whole": "Add only what is left, $7$, not the whole $8$. Part of $8$ was already used to make $9$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $9$ need to reach 10? Then add what is left."
+  }
+ },
+ "t13": {
+  "q": "$11 - 3 = ?$",
+  "hints": [
+   "How many ones are there in $11$ above the ten?",
+   "Split $3$ into $1$ and $2$.",
+   "First $11 - 1 = 10$. Now take $2$ away from ten."
+  ],
+  "solution": [
+   "Take away $1$ to leave ten: $11 - 1 = 10$.",
+   "Take away what is left: $10 - 2 = 8$.",
+   "Answer: $11 - 3 = 8$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
+   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $1$ twice. $1$ of the $3$ is already gone, so only $2$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $11$ to leave 10? Then take away what is left."
+  }
+ },
+ "t14": {
+  "q": "$14 - 5 = ?$",
+  "hints": [
+   "How many ones are there in $14$ above the ten?",
+   "Split $5$ into $4$ and $1$.",
+   "First $14 - 4 = 10$. Now take $1$ away from ten."
+  ],
+  "solution": [
+   "Take away $4$ to leave ten: $14 - 4 = 10$.",
+   "Take away what is left: $10 - 1 = 9$.",
+   "Answer: $14 - 5 = 9$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $1$ from ten.",
+   "sub-plus-rest": "The leftover $1$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $4$ twice. $4$ of the $5$ is already gone, so only $1$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left."
+  }
+ },
+ "t15": {
+  "q": "$16 - 8 = ?$",
+  "hints": [
+   "How many ones are there in $16$ above the ten?",
+   "Split $8$ into $6$ and $2$.",
+   "First $16 - 6 = 10$. Now take $2$ away from ten."
+  ],
+  "solution": [
+   "Take away $6$ to leave ten: $16 - 6 = 10$.",
+   "Take away what is left: $10 - 2 = 8$.",
+   "Answer: $16 - 8 = 8$."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
+   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $6$ twice. $6$ of the $8$ is already gone, so only $2$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left."
+  }
+ },
+ "t16": {
+  "q": "There were 9 pencils in a box. Dad put 4 more in. How many pencils are in the box now?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the sum: $9 + 4$.",
+   "Make $9$ into ten: $9 + 1 = 10$. How much is left to add?"
+  ],
+  "solution": [
+   "There are more now, so we add: $9 + 4$.",
+   "Make ten: $9 + 1 = 10$.",
+   "Add what is left: $10 + 3 = 13$.",
+   "Answer: 13 pencils."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $3$ left to add.",
+   "add-whole": "Add only what is left, $3$, not the whole $4$. Part of $4$ was already used to make $9$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $9$ need to reach 10? Then add what is left.",
+   "wrong-op": "Think: are there more or fewer now? If more, you need to add, not subtract."
+  }
+ },
+ "t17": {
+  "q": "Zoe had 12 stickers. She gave 4 stickers to a friend. How many stickers does Zoe have left?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the subtraction: $12 - 4$.",
+   "First take away $2$: $12 - 2 = 10$. How many are left to take away?"
+  ],
+  "solution": [
+   "There are fewer now, so we subtract: $12 - 4$.",
+   "Take away $2$ to leave ten: $12 - 2 = 10$.",
+   "Take away what is left: $10 - 2 = 8$.",
+   "Answer: 8 stickers."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $2$ from ten.",
+   "sub-plus-rest": "The leftover $2$ must be taken away from ten, not added to it. We are subtracting.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $12$ to leave 10? Then take away what is left.",
+   "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
+  }
+ },
+ "t18": {
+  "q": "Sam has climbed 8 steps. He still has 5 more steps to climb. How many steps are on the staircase?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the sum: $8 + 5$.",
+   "Make $8$ into ten: $8 + 2 = 10$. How much is left to add?"
+  ],
+  "solution": [
+   "There are more now, so we add: $8 + 5$.",
+   "Make ten: $8 + 2 = 10$.",
+   "Add what is left: $10 + 3 = 13$.",
+   "Answer: 13 steps."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $3$ left to add.",
+   "add-whole": "Add only what is left, $3$, not the whole $5$. Part of $5$ was already used to make $8$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $8$ need to reach 10? Then add what is left.",
+   "wrong-op": "Think: are there more or fewer now? If more, you need to add, not subtract."
+  }
+ },
+ "t19": {
+  "q": "$8 + \\square = 13$. What number goes in the box?",
+  "hints": [
+   "How many does $8$ need to reach 10?",
+   "Then how much do you add to 10 to get $13$?",
+   "$8 + 2 = 10$ and $10 + 3 = 13$. How much did you add to $8$ in all?"
+  ],
+  "solution": [
+   "We go from $8$ to $13$ through ten: $8 + 2 = 10$.",
+   "From $10$ to $13$ is another $3$: $10 + 3 = 13$.",
+   "In all we added $2 + 3 = 5$. Answer: $8 + 5 = 13$."
+  ],
+  "mistakes": {
+   "need-only": "You found only the first part, up to ten. You still need to add $3$ to reach $13$.",
+   "rest-only": "You found only the second part. First you had to reach ten: $8 + 2$. Add both parts.",
+   "added-instead": "You added the two numbers. We need to find how much to add to $8$ to get $13$.",
+   "count-off": "It looks like you are off by one. Walk the path $8 \\to 10 \\to 13$ again."
+  }
+ },
+ "t20": {
+  "q": "$\\square + 6 = 15$. What number goes in the box?",
+  "hints": [
+   "Which operation helps you find the missing addend?",
+   "Subtract the known addend from the total: $15 - 6$. First take away $5$.",
+   "$15 - 5 = 10$. How many are left to take away from ten?"
+  ],
+  "solution": [
+   "The missing addend is the difference: $15 - 6$.",
+   "Take away $5$ to leave ten: $15 - 5 = 10$.",
+   "Take away what is left: $10 - 1 = 9$. Check: $9 + 6 = 15$."
+  ],
+  "mistakes": {
+   "added-instead": "You added $15$ and $6$. To find a missing addend, subtract the known addend from the total.",
+   "count-off": "It looks like you are off by one. Check: add your answer to $6$, you should get $15$."
+  }
+ },
+ "t21": {
+  "q": "Finish the working: $9 + 6 = 9 + 1 + \\square$. What number goes in the box?",
+  "hints": [
+   "Which two numbers was $6$ split into?",
+   "One part is already there: $1$. It is the part that makes $9$ into ten.",
+   "$6 = 1 + \\square$. How many more to make $6$?"
+  ],
+  "solution": [
+   "The number $6$ was split into two parts: $6 = 1 + 5$.",
+   "The part $1$ is already written, so the box needs the other part: $5$.",
+   "Check: $9 + 1 + 5 = 10 + 5 = 15$ and $9 + 6 = 15$."
+  ],
+  "mistakes": {
+   "copy-whole": "You copied the whole $6$. But $1$ of it is already used, so $6 - 1 = 5$ is left.",
+   "count-off": "It looks like you are off by one. Check: $1 + \\square$ should equal $6$."
+  }
+ },
+ "t22": {
+  "q": "Finish the working: $14 - 6 = 14 - 4 - \\square$. What number goes in the box?",
+  "hints": [
+   "Which two numbers was $6$ split into?",
+   "One part was already taken away: $4$. It leaves ten from $14$.",
+   "$6 = 4 + \\square$. How many more to make $6$?"
+  ],
+  "solution": [
+   "The number $6$ was split into two parts: $6 = 4 + 2$.",
+   "The part $4$ was already taken away, so the box needs the other part: $2$.",
+   "Check: $14 - 4 - 2 = 10 - 2 = 8$ and $14 - 6 = 8$."
+  ],
+  "mistakes": {
+   "copy-whole": "You wrote the whole $6$. But $4$ of it is already taken away, so $6 - 4 = 2$ is left.",
+   "copy-part": "You copied the $4$ that is already in the working. You need the other part of $6$.",
+   "count-off": "It looks like you are off by one. Check: $4 + \\square$ should equal $6$."
+  }
+ },
+ "t23": {
+  "q": "Solve three sums: $5 + 8$, $6 + 7$, $9 + 4$. All three have the same answer. What is it?",
+  "hints": [
+   "Pick any sum. The easiest is $9 + 4$: how many does $9$ need to reach 10?",
+   "$9 + 1 = 10$. How much of the $4$ is left to add?",
+   "$10 + 3 = ?$ Check with another sum: you should get the same number."
+  ],
+  "solution": [
+   "Work out $9 + 4$: $9 + 1 = 10$, $10 + 3 = 13$.",
+   "Check $6 + 7$: $6 + 4 = 10$, $10 + 3 = 13$.",
+   "Check $5 + 8$: $5 + 5 = 10$, $10 + 3 = 13$. Answer: $13$."
+  ],
+  "mistakes": {
+   "count-off": "It looks like you are off by one. Work out another sum and compare: all three give the same answer.",
+   "stop-at-ten": "You stopped at ten. After ten you still need to add what is left."
+  }
+ },
+ "t24": {
+  "q": "You know that $7 + 7 = 14$. So what is $7 + 8$?",
+  "hints": [
+   "Compare $8$ and $7$. Which is bigger, and by how much?",
+   "The second addend is $1$ bigger. What happens to the total?",
+   "Add $1$ to $14$."
+  ],
+  "solution": [
+   "$8$ is $7 + 1$, so $7 + 8 = 7 + 7 + 1$.",
+   "$7 + 7 = 14$, so $14 + 1 = 15$.",
+   "Answer: $7 + 8 = 15$. Check through ten: $7 + 3 = 10$, $10 + 5 = 15$."
+  ],
+  "mistakes": {
+   "forgot-plus-one": "You kept the answer to $7 + 7$. In the second sum the number is $1$ bigger, so the total is $1$ bigger too.",
+   "count-off": "It looks like you slipped. Add exactly $1$ to $14$ and nothing more."
+  }
+ },
+ "t25": {
+  "q": "You know that $8 + 7 = 15$. What is $15 - 7$?",
+  "hints": [
+   "If you take one addend away from the total, what is left?",
+   "The total $15$ is made of $8$ and $7$. We take away $7$.",
+   "Which addend is left?"
+  ],
+  "solution": [
+   "Addition and subtraction are linked: $8 + 7 = 15$.",
+   "If you take $7$ away from $15$, the other addend is left: $8$.",
+   "Answer: $15 - 7 = 8$."
+  ],
+  "mistakes": {
+   "added-instead": "You added $15$ and $7$. The sum asks you to subtract.",
+   "wrong-part": "You named the $7$ that we take away. Say what is left: the other addend.",
+   "count-off": "It looks like you are off by one. Check: your answer plus $7$ should make $15$."
+  }
+ },
+ "t26": {
+  "q": "There were 7 red balls and 8 blue balls on the tree. How many balls are on the tree altogether?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the sum: $7 + 8$.",
+   "Make $7$ into ten: $7 + 3 = 10$. How much is left to add?"
+  ],
+  "solution": [
+   "There are more now, so we add: $7 + 8$.",
+   "Make ten: $7 + 3 = 10$.",
+   "Add what is left: $10 + 5 = 15$.",
+   "Answer: 15 balls."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still have $5$ left to add.",
+   "add-whole": "Add only what is left, $5$, not the whole $8$. Part of $8$ was already used to make $7$ into ten.",
+   "count-off": "It looks like you are off by one. Start with ten: how many does $7$ need to reach 10? Then add what is left.",
+   "wrong-op": "Think: are there more or fewer now? If more, you need to add, not subtract."
+  }
+ },
+ "t27": {
+  "q": "There were 14 children on a bus. 8 children got off at the stop. How many children are left on the bus?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the subtraction: $14 - 8$.",
+   "First take away $4$: $14 - 4 = 10$. How many are left to take away?"
+  ],
+  "solution": [
+   "There are fewer now, so we subtract: $14 - 8$.",
+   "Take away $4$ to leave ten: $14 - 4 = 10$.",
+   "Take away what is left: $10 - 4 = 6$.",
+   "Answer: 6 children."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $4$ from ten.",
+   "sub-plus-rest": "The leftover $4$ must be taken away from ten, not added to it. We are subtracting.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $14$ to leave 10? Then take away what is left.",
+   "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
+  }
+ },
+ "t28": {
+  "q": "Mum baked 16 pies. 9 pies were eaten at lunch. How many pies are left?",
+  "hints": [
+   "Are there more or fewer now? Which operation do you need?",
+   "Write the subtraction: $16 - 9$.",
+   "First take away $6$: $16 - 6 = 10$. How many are left to take away?"
+  ],
+  "solution": [
+   "There are fewer now, so we subtract: $16 - 9$.",
+   "Take away $6$ to leave ten: $16 - 6 = 10$.",
+   "Take away what is left: $10 - 3 = 7$.",
+   "Answer: 7 pies."
+  ],
+  "mistakes": {
+   "stop-at-ten": "You got to 10, but that is not the answer yet. You still need to take away $3$ from ten.",
+   "sub-plus-rest": "The leftover $3$ must be taken away from ten, not added to it. We are subtracting.",
+   "minus-units-again": "You took away $6$ twice. $6$ of the $9$ is already gone, so only $3$ is left to take away.",
+   "count-off": "It looks like you are off by one. Start with ten: how many do you take from $16$ to leave 10? Then take away what is left.",
+   "wrong-op": "Think: are there more or fewer now? If fewer, you need to subtract, not add."
+  }
+ },
+ "t29": {
+  "q": "$9 + 4 + 3 = ?$",
+  "hints": [
+   "Work in order, left to right. First the first two numbers: $9 + 4$.",
+   "$9 + 1 = 10$, then $10 + 3 = 13$. What is left to do with the third number?",
+   "Add $3$ to $13$."
+  ],
+  "solution": [
+   "First $9 + 4$: $9 + 1 = 10$, $10 + 3 = 13$.",
+   "Now add the third number: $13 + 3 = 16$.",
+   "Answer: $9 + 4 + 3 = 16$."
+  ],
+  "mistakes": {
+   "forgot-last": "You worked out only $9 + 4$. There is a third number, and you need to add it too.",
+   "count-off": "It looks like you are off by one. Do both steps again: $9 + 4$, then $+ 3$."
+  }
+ },
+ "t30": {
+  "q": "Ben worked out $15 - 8$ like this: $15 - 5 = 10$, then $10 - 2 = 8$. Ben made a mistake. What is the right answer?",
+  "hints": [
+   "Ben split $8$ into $5$ and $2$. Add $5$ and $2$: do you get $8$?",
+   "$8$ should be split into $5$ and $3$. Ben's first step is right: $15 - 5 = 10$.",
+   "Now take $3$ away from $10$."
+  ],
+  "solution": [
+   "Ben split $8$ wrongly: $5 + 2 = 7$, not $8$.",
+   "The right split is $8 = 5 + 3$. Take away $5$: $15 - 5 = 10$.",
+   "Take away $3$: $10 - 3 = 7$. Answer: $15 - 8 = 7$."
+  ],
+  "mistakes": {
+   "kept-vitya": "That is Ben's answer, and it is wrong. Check the split of $8$: the parts must add up to exactly $8$.",
+   "count-off": "It looks like you are off by one. Check: your answer plus $8$ should make $15$."
+  }
+ },
+ "t31": {
+  "q": "There were 9 apples in a bowl. Mum put in 4 more apples, and then Ben took 6 apples. How many apples are in the bowl now?",
+  "hints": [
+   "There are two steps. What happened first: more apples or fewer?",
+   "First $9 + 4$ through ten: $9 + 1 = 10$, $10 + 3 = 13$. And then?",
+   "Then Ben took $6$ apples: $13 - 6$. First take away $3$."
+  ],
+  "solution": [
+   "First there were more apples: $9 + 4 = 13$.",
+   "Then there were fewer: $13 - 6$. Take away $3$: $13 - 3 = 10$.",
+   "Take away what is left: $10 - 3 = 7$. Answer: 7 apples."
+  ],
+  "mistakes": {
+   "stopped-halfway": "You did only the first step. Then Ben took some apples, and that is the second step.",
+   "wrong-op": "You added all three numbers. But Ben took apples away, so the last step is a subtraction.",
+   "count-off": "It looks like you slipped by one in one of the two steps. Check both."
+  }
+ },
+ "t32": {
+  "q": "Which is bigger? a) $8 + 7$  b) $6 + 8$  c) they are equal. Answer with a letter.",
+  "hints": [
+   "Do not guess by the look of it. First find the value of each sum.",
+   "$8 + 7$: $8 + 2 = 10$, $10 + 5 = ?$",
+   "$6 + 8$: $6 + 4 = 10$, $10 + 4 = ?$. Now compare the two numbers."
+  ],
+  "solution": [
+   "First sum: $8 + 7 = 8 + 2 + 5 = 10 + 5 = 15$.",
+   "Second sum: $6 + 8 = 6 + 4 + 4 = 10 + 4 = 14$.",
+   "$15 > 14$, so the first sum is bigger. Answer: a."
+  ],
+  "mistakes": {
+   "wrong-sum": "Check the sums again. The second sum is $14$, which is less than the first.",
+   "equal-guess": "The sums are not equal. Work each one out completely and compare the numbers."
+  }
+ },
+ "t33": {
+  "q": "The sum of two numbers is 16. One of the numbers is 9. Find the other number.",
+  "hints": [
+   "What do you do with the total to find the other addend?",
+   "Subtract the known number from the total: $16 - 9$. First take away $6$.",
+   "$16 - 6 = 10$. How many more to take away from ten?"
+  ],
+  "solution": [
+   "We find the other number by subtracting: $16 - 9$.",
+   "Take away $6$: $16 - 6 = 10$. What is left is $9 - 6 = 3$.",
+   "$10 - 3 = 7$. Answer: $7$. Check: $9 + 7 = 16$."
+  ],
+  "mistakes": {
+   "added-instead": "You added $16$ and $9$. The total is already given, so you need to subtract.",
+   "count-off": "It looks like you are off by one. Check: your answer plus $9$ should make $16$."
+  }
+ },
+ "t34": {
+  "q": "$\\square - 8 = 7$. What number goes in the box?",
+  "hints": [
+   "From which number did we take $8$ and get $7$?",
+   "There was a number. We took $8$ away and $7$ was left. What do you do to get the number back?",
+   "Add $8$ to $7$ through ten."
+  ],
+  "solution": [
+   "Subtraction can be checked by addition: if $\\square - 8 = 7$, then $7 + 8 = \\square$.",
+   "$7 + 3 = 10$, $10 + 5 = 15$.",
+   "Answer: $15$. Check: $15 - 8 = 7$."
+  ],
+  "mistakes": {
+   "swap-op": "You subtracted $7$ from $8$. But the box is at the start: it is the number we subtracted from. It must be bigger than $8$.",
+   "count-off": "It looks like you are off by one. Check: your answer minus $8$ should make $7$."
+  }
+ },
+ "t35": {
+  "q": "$14 - 6 + 5 = ?$",
+  "hints": [
+   "Work in order, left to right. What do you work out first?",
+   "$14 - 6$: first take away $4$, then $2$. What do you get?",
+   "Add $5$ to that number. Make ten first."
+  ],
+  "solution": [
+   "Go left to right. First $14 - 6$: $14 - 4 = 10$, $10 - 2 = 8$.",
+   "Then $8 + 5$: $8 + 2 = 10$, $10 + 3 = 13$.",
+   "Answer: $14 - 6 + 5 = 13$."
+  ],
+  "mistakes": {
+   "brackets-trap": "You subtracted both $6$ and $5$. But $+ 5$ must be added, not subtracted. Work in order, left to right.",
+   "stopped-halfway": "You did only the first step, $14 - 6$. The second one, $+ 5$, is still to come.",
+   "count-off": "It looks like you slipped by one in one of the two steps. Check both."
+  }
+ },
+ "t36": {
+  "q": "There were 7 red cars, 6 blue cars and 5 yellow cars in a car park. How many cars are in the car park altogether?",
+  "hints": [
+   "There are three groups. Add two of them first.",
+   "$7 + 6$: first $7 + 3 = 10$, then $10 + 3 = 13$. What about the yellow cars?",
+   "Add $5$ to $13$."
+  ],
+  "solution": [
+   "Red and blue together: $7 + 6$. Take $3$ from the six: $7 + 3 = 10$, $10 + 3 = 13$.",
+   "Add the yellow ones: $13 + 5 = 18$.",
+   "Answer: 18 cars."
+  ],
+  "mistakes": {
+   "stopped-halfway": "You added only the red and blue cars. The yellow cars are in the car park too.",
+   "count-off": "It looks like you are off by one. Check both additions: $7 + 6$, then $+ 5$."
+  }
+ }
+}

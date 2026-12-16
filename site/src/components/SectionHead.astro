@@ -1,0 +1,10 @@
+---
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang; n: number | string; id: string; title: string }
+const { lang, n, id, title } = Astro.props;
+---
+<div class="section-head" id={id}>
+  <div class="n ltr">{n}</div>
+  <h2>{title}</h2>
+  <a class="pill no-print" href="#contents">↑ {t(lang, 'to.contents')}</a>
+</div>

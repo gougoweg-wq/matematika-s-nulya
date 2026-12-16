@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Trainer from '../../components/Trainer.astro';
+import { LANGS, t, type Lang } from '../../lib/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={t(lang, 'trainer.title')} altPath="trenazher/">
+  <Cover lang={lang} kicker={t(lang, 'brand')} title={t(lang, 'trainer.title')} sub={t(lang, 'trainer.sub')} />
+  <main class="wrap" style="margin-top:28px" data-pagefind-ignore="all">
+    <Trainer lang={lang} gen="add-sub-bridge-10" />
+  </main>
+</Base>

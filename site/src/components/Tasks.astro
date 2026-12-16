@@ -1,0 +1,120 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import 'katex/dist/katex.min.css';
+import { t, type Lang } from '../lib/site';
+import { renderMath } from '../lib/tasks/math';
+import { formatAnswer } from '../lib/tasks/check';
+import type { Answer, ManualTask, TaskTexts } from '../lib/tasks/types';
+
+interface Props {
+  lang: Lang;
+  topic: string;
+  set: 'you-do' | 'bank' | 'we-do';
+}
+const { lang, topic, set } = Astro.props;
+
+// content/topics/<первые 3 символа id>/<id>/ ; сборка идёт из site/
+const dir = path.resolve(process.cwd(), '../content/topics', topic.slice(0, 3), topic);
+function read<T>(file: string): T | null {
+  const p = path.join(dir, file);
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as T) : null;
+}
+const tasks = read<ManualTask[]>('tasks.json') ?? [];
+const texts = read<Record<string, TaskTexts>>(`tasks.${lang}.json`) ?? read<Record<string, TaskTexts>>('tasks.ru.json') ?? {};
+const items = tasks.filter((x) => x.sets.includes(set) && texts[x.id] && (set !== 'we-do' || x.we_do?.length));
+
+function inputmode(a: Answer): string {
+  if (a.type === 'int') return a.value >= 0 ? 'numeric' : 'text';
+  if (a.type === 'decimal') return a.value >= 0 ? 'decimal' : 'text';
+  return 'text';
+}
+const mathHtml = (s: string) => renderMath(s);
+---
+
+{
+  items.length > 0 && (
+    <div
+      class="rts-tasks"
+      data-topic={topic}
+      data-ok={t(lang, 'task.ok')}
+      data-bad={t(lang, 'task.bad')}
+      data-nohint={t(lang, 'task.bad.nohint')}
+    >
+      {items.map((task, n) => {
+        const tx = texts[task.id];
+        const steps = set === 'we-do' ? task.we_do ?? [] : [];
+        const rows = [
+          ...steps.map((s, i) => ({ answer: s.answer, prompt: tx.we_do?.[i] ?? '', final: false })),
+          { answer: task.answer, prompt: '', final: true },
+        ];
+        return (
+          <article class="card rts-task" data-id={task.id} data-mistakes={JSON.stringify(task.mistakes ?? [])}>
+            <div class="t-head">
+              <span class="tag">№ {n + 1}</span>
+              <span class="tag">{t(lang, 'task.level')} {task.level}</span>
+            </div>
+            <div class="t-q" dir="auto" set:html={mathHtml(tx.q)} />
+            {rows.map((r, i) => (
+              <div class="t-row" data-answer={JSON.stringify(r.answer)} data-final={r.final ? '1' : '0'} hidden={i > 0}>
+                {r.prompt && <div class="t-prompt" dir="auto" set:html={mathHtml(r.prompt)} />}
+                <div class="t-line">
+                  <input
+                    class="t-input"
+                    type="text"
+                    dir="ltr"
+                    inputmode={inputmode(r.answer)}
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label={t(lang, 'task.answer')}
+                  />
+                  <button type="button" class="btn lime t-check">{t(lang, 'task.check')}</button>
+                </div>
+                <div class="t-fb" role="status" aria-live="polite" />
+              </div>
+            ))}
+            <div hidden>
+              {(tx.hints ?? []).map((h) => <div class="t-hint" set:html={mathHtml(h)} />)}
+              {Object.entries(tx.mistakes ?? {}).map(([tag, text]) => (
+                <div class="t-mistake" data-tag={tag} set:html={mathHtml(text)} />
+              ))}
+            </div>
+            <button type="button" class="btn ghost t-solbtn" hidden>{t(lang, 'task.solution')}</button>
+            <ol class="callout t-solution" hidden>
+              {(tx.solution ?? []).map((s) => <li set:html={mathHtml(s)} />)}
+            </ol>
+            <div class="teacher-only">
+              <span class="tlabel">{t(lang, 'task.answer')}</span>
+              <div dir="ltr">
+                {[...steps.map((s) => s.answer), task.answer].map(formatAnswer).join('  →  ')}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  .rts-tasks { display: grid; gap: 14px; margin: 18px 0; }
+  .rts-tasks [hidden] { display: none !important; }
+  .t-head { display: flex; gap: 8px; margin-bottom: 8px; }
+  .t-q { font-size: 1.15rem; margin-bottom: 12px; }
+  .t-prompt { margin: 10px 0 6px; }
+  .t-line { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .t-input { font: 600 1.1rem var(--font-text); padding: 10px 12px; border: 2px solid var(--line); border-radius: var(--radius); min-width: 0; width: 12rem; max-width: 100%; text-align: start; }
+  .t-input:focus { outline: 3px solid var(--violet); outline-offset: 1px; border-color: var(--violet); }
+  .t-input[readonly] { background: var(--soft); }
+  .t-fb { margin-top: 8px; min-height: 1.4em; }
+  .t-fb.good { color: var(--ok); font-weight: 600; }
+  .t-fb.bad { color: var(--bad); }
+  .rts-task.solved { border-color: var(--ok); }
+  .t-solution { margin-top: 10px; padding-inline-start: 36px; }
+  .t-solbtn { margin-top: 10px; }
+</style>
+
+<script>
+  import '../lib/tasks/tasks-client';
+</script>

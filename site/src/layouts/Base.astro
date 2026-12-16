@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { t, url, dir, LANGS, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; title: string; description?: string; print?: boolean; altPath?: string }
+const { lang, title, description, print = false, altPath } = Astro.props;
+// altPath: путь страницы без префикса языка, для переключателя языков
+const other = LANGS.filter((l) => l !== lang);
+---
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `RTS — ${t(lang, 'site')} · ${title}` : `RTS — ${t(lang, 'site')}`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <script is:inline>
+      try { if (localStorage.getItem('rts-teacher') === '1') document.documentElement.classList.add('teacher'); } catch (e) {}
+    </script>
+  </head>
+  <body class={print ? 'print' : ''}>
+    {!print && (
+      <header class="topbar">
+        <div class="wrap">
+          <a class="logo" href={url(`${lang}/`)}><span class="ltr" aria-label="RTS"><b>&gt;</b>[rts&gt;</span> {t(lang, 'site')}</a>
+          <a href={url(`${lang}/trenazher/`)}>{t(lang, 'nav.trainer')}</a>
+          <a href={url(`${lang}/poisk/`)}>{t(lang, 'nav.search')}</a>
+          <button type="button" id="teacher-toggle" aria-pressed="false">{t(lang, 'nav.teacher')}</button>
+          {altPath !== undefined && other.map((l) => <a href={url(`${l}/${altPath}`)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
+        </div>
+      </header>
+    )}
+    <slot />
+    {!print && (
+      <footer class="site"><div class="wrap">{t(lang, 'footer')} · {t(lang, 'author')} · {t(lang, 'school')}</div></footer>
+    )}
+    <script>
+      const btn = document.getElementById('teacher-toggle');
+      if (btn) {
+        const root = document.documentElement;
+        const sync = () => btn.setAttribute('aria-pressed', String(root.classList.contains('teacher')));
+        sync();
+        btn.addEventListener('click', () => {
+          root.classList.toggle('teacher');
+          try { localStorage.setItem('rts-teacher', root.classList.contains('teacher') ? '1' : '0'); } catch (e) {}
+          sync();
+        });
+      }
+    </script>
+  </body>
+</html>

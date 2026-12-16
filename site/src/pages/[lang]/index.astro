@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { LANGS, t, url, loc, systems, grades, topics, type Lang } from '../../lib/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title="" altPath="">
+  <Cover lang={lang} kicker={`${t(lang, 'brand')} · 1–12`} title={t(lang, 'home.title')} sub={t(lang, 'home.sub')} byline>
+    <p class="cta"><a class="btn lime" href="#choose">{t(lang, 'home.choose')} →</a> <a class="btn ghost" data-continue data-l={t(lang, 'home.continue')} hidden href="#"></a></p>
+  </Cover>
+  <main class="wrap">
+    <p class="kicker" id="choose" style="margin-top:40px">{t(lang, 'home.choose')}</p>
+    <div class="systems">
+      {systems.map((s) => (
+        <details class="card system">
+          <summary><b>{loc(s.title, lang)}</b> <span class="muted">· {s.programs.map((p) => loc(p.title, lang)).join(' · ')}</span></summary>
+          {s.programs.map((p) => (
+            <div class="program">
+              <p class="subhead">{loc(p.title, lang)}</p>
+              <ul class="steps-grid">
+                {p.steps.map((st) => <li><a class="btn ghost" href={url(`${lang}/programma/${st.id}/`)}>{st.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </details>
+      ))}
+    </div>
+
+    <p class="kicker" style="margin-top:48px">{t(lang, 'home.core')}</p>
+    <p class="muted">{t(lang, 'home.core.sub')}</p>
+    <ul class="toc">
+      {grades.map((g) => (
+        <li><a href={url(`${lang}/klass/${g}/`)}><span>{t(lang, 'grade.n', { n: g })}</span><span class="lead"></span><span class="meta">{t(lang, 'topics.n', { n: topics.filter((x) => x.grade === g).length })}</span><span class="arr">→</span></a></li>
+      ))}
+    </ul>
+  </main>
+</Base>
+<style>
+  .cta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .systems { display: grid; gap: 12px; margin-top: 14px; }
+  .system > summary { cursor: pointer; font-size: 17px; }
+  .system[open] > summary { margin-bottom: 6px; }
+  .steps-grid { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .steps-grid .btn { padding: 8px 14px; font-size: 14px; }
+</style>
+<script>
+  import { getStep } from '../../lib/progress';
+  const s = getStep();
+  const a = document.querySelector<HTMLAnchorElement>('[data-continue]');
+  if (s && a) { a.href = s.href; a.textContent = `${a.dataset.l}: ${s.systemTitle} · ${s.label}`; a.hidden = false; }
+</script>

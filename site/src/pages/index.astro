@@ -1,0 +1,16 @@
+---
+import { url } from '../lib/site';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>RTS — Математика с нуля</title>
+    <meta http-equiv="refresh" content={`0; url=${url('ru/')}`} />
+    <script is:inline define:vars={{ base: url('') }}>
+      var l = (navigator.language || 'ru').slice(0, 2);
+      location.replace(base + (l === 'en' ? 'en/' : 'ru/'));
+    </script>
+  </head>
+  <body><a href={url('ru/')}>Математика с нуля RTS</a></body>
+</html>

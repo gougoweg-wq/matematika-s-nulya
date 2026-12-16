@@ -1,0 +1,6 @@
+---
+// Выноска: главное, подсказка. <Callout title="Главное">текст</Callout>
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<div class="callout">{title && <p><b>{title}</b></p>}<slot /></div>

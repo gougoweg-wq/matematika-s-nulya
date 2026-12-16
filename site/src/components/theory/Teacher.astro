@@ -1,0 +1,6 @@
+---
+// Блок только для режима педагога
+import { t, type Lang } from '../../lib/site';
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<div class="teacher-only"><div class="tlabel">{t(lang, 'teacher.only')}</div><slot /></div>

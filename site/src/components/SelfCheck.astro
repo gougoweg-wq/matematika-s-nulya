@@ -1,0 +1,34 @@
+---
+// Метакогниция в конце темы (ТЗ 5.7) + «Тема пройдена». Сохраняется в localStorage.
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang; topic: string }
+const { lang, topic } = Astro.props;
+---
+<div class="card selfcheck no-print" data-selfcheck={topic}>
+  <p><b>{t(lang, 'self.rate')}</b></p>
+  <div class="rate">{[1, 2, 3, 4, 5].map((n) => <button type="button" class="btn ghost" data-rate={n} aria-pressed="false">{n}</button>)}</div>
+  <label><b>{t(lang, 'self.hard')}</b><textarea rows="2" data-hard></textarea></label>
+  <p><button type="button" class="btn lime" data-done>{t(lang, 'topic.done')}</button> <span data-done-for={topic}></span></p>
+</div>
+<style>
+  .selfcheck { margin-top: 40px; }
+  .rate { display: flex; gap: 8px; margin-bottom: 14px; }
+  .rate button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+  textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; font: inherit; }
+</style>
+<script>
+  import { getProgress, updateTopic, paintDone } from '../lib/progress';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-selfcheck]')) {
+    const id = box.dataset.selfcheck!;
+    const p = getProgress()[id] || {};
+    const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-rate]')];
+    const paint = (r?: number) => btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === r)));
+    paint(p.rating);
+    btns.forEach((b) => b.addEventListener('click', () => { updateTopic(id, { rating: Number(b.dataset.rate) }); paint(Number(b.dataset.rate)); }));
+    const ta = box.querySelector<HTMLTextAreaElement>('[data-hard]')!;
+    ta.value = p.hard || '';
+    ta.addEventListener('change', () => updateTopic(id, { hard: ta.value }));
+    box.querySelector('[data-done]')!.addEventListener('click', () => { updateTopic(id, { done: true }); paintDone(); });
+    paintDone(box);
+  }
+</script>

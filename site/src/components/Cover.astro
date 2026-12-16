@@ -1,0 +1,15 @@
+---
+import { t, type Lang } from '../lib/site';
+interface Props { lang: Lang; kicker: string; title: string; sub?: string; num?: string | number; byline?: boolean }
+const { lang, kicker, title, sub, num, byline = false } = Astro.props;
+---
+<section class="cover">
+  <div class="wrap">
+    <div class="kicker">{kicker}</div>
+    {num !== undefined && <div class="num ltr" aria-hidden="true">{String(num).padStart(2, '0')}</div>}
+    <h1>{title}</h1>
+    {sub && <p class="sub">{sub}</p>}
+    <slot />
+    {byline && <div class="byline"><b>{t(lang, 'author')}</b>{t(lang, 'school')}</div>}
+  </div>
+</section>
