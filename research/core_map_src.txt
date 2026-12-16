@@ -228,7 +228,7 @@ geo | trapeciya | Трапеция | Trapezia | |
 geo | srednyaya-liniya | Теорема Фалеса, средняя линия | Midpoint theorem and intercept theorem | |
 geo | ploshchadi-mnogougolnikov | Площади параллелограмма, треугольника, трапеции | Areas of parallelograms, triangles, trapezia | ploshchad-pryamougolnika |
 geo | obemy-kruglyh-tel | Объёмы цилиндра, конуса и шара | Volumes of cylinders, cones and spheres | cilindr-konus-shar,parallelepiped-obem |
-geo | teorema-pifagora | Теорема Пифагора | Pythagoras' theorem | kvadratnyy-koren | key
+geo | teorema-pifagora | Теорема Пифагора | Pythagoras' theorem | kvadratnyy-koren,ploshchadi-mnogougolnikov | noauto key
 geo | podobie-treugolnikov | Подобные треугольники | Similar triangles | otnosheniya | key
 geo | trigonometriya-pryamougolnogo | Синус, косинус, тангенс острого угла | Right-angle trigonometry: sin, cos, tan | | key
 geo | vpisannye-ugly | Центральные и вписанные углы | Circle theorems: angles | okruzhnost-kasatelnaya |
@@ -237,7 +237,7 @@ geo | vpisannaya-opisannaya | Вписанная и описанная окру�
 geo | zamechatelnye-tochki-treugolnika | Замечательные точки треугольника | Triangle centres: medians, altitudes, bisectors | |
 geo | vzaimnoe-raspolozhenie-okruzhnostey | Взаимное расположение двух окружностей | Relative position of two circles | okruzhnost-kasatelnaya |
 geo | azimut-masshtab | Азимут (пеленг) и масштабные чертежи | Bearings and scale drawings | masshtab,izmerenie-uglov |
-dat | mnozhestva | Множества и диаграммы Эйлера–Венна | Sets and Venn diagrams | verno-neverno |
+dat | mnozhestva | Множества и диаграммы Эйлера–Венна | Sets and Venn diagrams | verno-neverno | noauto
 dat | dvusstoronnie-tablicy | Двусторонние таблицы частот | Two-way frequency tables | |
 dat | kvartili-stvol-list | Квартили, межквартильный размах, диаграмма «ствол-листья» | Quartiles, IQR and stem-and-leaf diagrams | mediana-moda-razmah |
 dat | dispersiya | Дисперсия и стандартное отклонение | Variance and standard deviation | mediana-moda-razmah |
@@ -306,7 +306,7 @@ alg | chislo-e-natur-logarifm | Число e и натуральный лога�
 alg | iteraciya | Итерации и приближённые корни | Iteration and approximate solutions | uravneniya-vysshih-stepeney |
 geo | radiannaya-mera | Радианная мера угла | Radian measure | dlina-dugi-sektor |
 geo | trigonometricheskaya-okruzhnost | Тригонометрическая окружность | The unit circle | trigonometriya-0-180 | key
-alg | trigonometricheskie-tozhdestva | Основные тригонометрические тождества и формулы приведения | Trigonometric identities and reduction formulas | trigonometricheskaya-okruzhnost |
+alg | trigonometricheskie-tozhdestva | Основные тригонометрические тождества и формулы приведения | Trigonometric identities and reduction formulas | trigonometricheskaya-okruzhnost | noauto
 alg | formuly-slozheniya | Формулы сложения и двойного угла | Compound and double angle formulas | |
 alg | obratnye-trigonometricheskie | Арксинус, арккосинус, арктангенс; sec, cosec, cot | Inverse trig functions; sec, cosec, cot | |
 fun | trigonometricheskie-funkcii | Графики тригонометрических функций | Graphs of trigonometric functions | trigonometricheskaya-okruzhnost,svoystva-funkciy |
@@ -315,7 +315,7 @@ geo | aksiomy-stereometrii | Аксиомы стереометрии, прямы
 geo | parallelnost-prostranstvo | Параллельность прямых и плоскостей | Parallel lines and planes in space | |
 geo | perpendikulyarnost-prostranstvo | Перпендикулярность, теорема о трёх перпендикулярах | Perpendicularity in space | |
 geo | ugly-v-prostranstve | Углы между прямыми и плоскостями, 3D-тригонометрия | Angles in 3D, 3D trigonometry | teorema-pifagora |
-geo | mnogogranniki | Призма и пирамида: площади поверхности | Prisms and pyramids: surface area | parallelepiped-obem |
+geo | mnogogranniki | Призма и пирамида: площади поверхности | Prisms and pyramids: surface area | parallelepiped-obem | noauto
 geo | secheniya | Сечения многогранников | Cross-sections of solids | |
 geo | simmetriya-v-prostranstve | Симметрия в пространстве | Symmetry in space | simmetriya-centralnaya |
 dat | binomialnoe-raspredelenie | Биномиальное распределение | The binomial distribution | binom-nyutona |

@@ -29,6 +29,8 @@ const cells = (() => {
 
 /** Один блок на страницу: AnimShell вставляет его в первый экземпляр. */
 export const DEFS =
+  // лёгкая неровность маркерной линии, как у живой руки
+  '<filter id="an-wob" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
   radial('an-gi', '#5d67cc', '#1a2067', N) +
   radial('an-gv', '#d6b9ff', '#8d49ff', '#5714d4') +
   radial('an-gn', '#ffffff', '#ece2ff', '#bfa8ee') +
@@ -57,7 +59,7 @@ export const use = (id: string, extra = '') => `<use href="#${id}"${extra ? ` ${
 /** Маскот RTS ведёт анимацию. Сопло в точке (x, y). to: на что он показывает или что рисует (координаты сцены). */
 export function guide(x: number, y: number, pose: Pose, to?: [number, number], s = 0.95, k = '_ms'): Item {
   const angle = to ? (Math.atan2(to[1] - (y - 26 * s), to[0] - x) * 180) / Math.PI : undefined;
-  return { k, kind: 'g', x, y, s, cls: `ms-${pose}`, html: use('an-ms') + parts(pose, { angle }, use('an-mh')), fx: pose === 'cheer' ? 'jump' : pose === 'oops' ? 'shake' : 'bob' };
+  return { k, kind: 'g', x, y, s, to, cls: `ms-${pose}`, html: use('an-ms') + parts(pose, { angle }, use('an-mh')), fx: pose === 'cheer' ? 'jump' : pose === 'oops' ? 'shake' : 'bob' };
 }
 
 /** Облачко с хвостиком слева внизу (к маскоту). Центр в (x, y). */
@@ -67,9 +69,9 @@ export function bubble(k: string, x: number, y: number, w: number, h: number, o 
   return { k, kind: 'p', x, y, d, cls: 'bub', o };
 }
 
-/** Мягкий фон сцены на весь viewBox. */
+/** Невидимая подложка на весь viewBox: рисунок живёт прямо на «бумаге» страницы, отдельной рамки-сцены нет. */
 export function scene(w: number, h: number, grad = 'an-gbg'): Item {
-  return { k: '_bg', kind: 'g', x: 0, y: 0, cls: '', html: `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="22" fill="url(#${grad})"/>` };
+  return { k: '_bg', kind: 'g', x: 0, y: 0, cls: '', html: `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="22" fill="none" data-g="${grad}"/>` };
 }
 
 /** Искры вокруг точки: появляются в кадре on, в остальных спрятаны. */

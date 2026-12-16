@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang, gen } = Astro.props;
 
-const keys = ['check', 'ok', 'bad', 'bad.nohint', 'solution', 'pause', 'resume', 'score'];
+const keys = ['check', 'ok', 'bad', 'bad.nohint', 'solution', 'pause', 'resume', 'timeup', 'score'];
 const strings = Object.fromEntries(keys.map((k) => [k.replace('.', '_'), t(lang, `task.${k}`)]));
 ---
 
@@ -65,6 +65,7 @@ const strings = Object.fromEntries(keys.map((k) => [k.replace('.', '_'), t(lang,
   .tr-fb.bad { color: var(--bad); }
   .tr-solbtn { margin-top: 10px; }
   .tr-solution { margin-top: 10px; padding-inline-start: 36px; }
+  @media print { .rts-trainer { display: none !important; } }
 </style>
 
 <script>

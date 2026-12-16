@@ -11,7 +11,7 @@ import Staircase from './anim/Staircase.astro';
 import TenBundle from './anim/TenBundle.astro';
 import FingerPairs from './anim/FingerPairs.astro';
 import EqualScales from './anim/EqualScales.astro';
-import MascotGuide from './mascot/MascotGuide.astro';
+import Stage from './mascot3d/Stage.astro';
 import * as theoryComponents from './theory/index';
 import { t, url, loc, systems, topicById, topicUrl, type Lang, type Topic } from '../lib/site';
 import { theoryFor, teacherFor, isReady, gamesFor } from '../lib/content';
@@ -29,13 +29,15 @@ const Teacher = tload ? (await tload()).default : null;
 
 // аналоги в программах: по системе первая ступень, где тема встречается
 const bySystem = systems.map((s) => ({ s, refs: x.programs.filter((r) => r.system === s.id) })).filter((v) => v.refs.length);
-const analogs = bySystem.map((v) => v.refs[0].label).filter((l, i, a) => a.indexOf(l) === i).slice(0, 6);
+// подписи ступеней: по-русски label, в остальных языках label_en (если есть)
+const lab = (r: { label: string; label_en?: string }) => (lang === 'ru' ? r.label : (r.label_en ?? r.label));
+const analogs = bySystem.map((v) => lab(v.refs[0])).filter((l, i, a) => a.indexOf(l) === i).slice(0, 6);
 const pre = x.prerequisites.map((id) => topicById.get(id)!).filter(Boolean);
 const next = x.leads_to.map((id) => topicById.get(id)!).filter(Boolean);
 const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
 ---
 <Cover lang={lang} kicker={`${t(lang, 'brand')} · ${t(lang, 'grade.n', { n: x.grade })}`} num={x.grade} title={loc(x.title, lang)} byline={print}>
-  {analogs.length > 0 && <p class="sub">{analogs.map((l, i) => <>{i > 0 ? ' = ' : '= '}<bdi>{l}</bdi></>)}</p>}
+  {analogs.length > 0 && <ul class="analogs">{analogs.map((l) => <li><bdi>{l}</bdi></li>)}</ul>}
   {!print && (
     <p class="topic-actions no-print">
       {isReady(x) && <a class="btn lime" href={pdfHref} download>{t(lang, 'topic.pdf')}</a>}
@@ -61,7 +63,7 @@ const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
     <table class="rts">
       <tbody>
         {bySystem.map((v) => (
-          <tr data-system={v.s.id}><td><b>{loc(v.s.title, lang)}</b></td><td>{[...new Set(v.refs.map((r) => r.label))].map((l, i) => <>{i > 0 && ' · '}<a href={url(`${lang}/programma/${v.refs.find((r) => r.label === l)!.step}/`)}><bdi>{l}</bdi></a></>)}</td></tr>
+          <tr data-system={v.s.id}><td><b>{loc(v.s.title, lang)}</b></td><td>{[...new Set(v.refs.map(lab))].map((l, i) => <>{i > 0 && ' · '}<a href={url(`${lang}/programma/${v.refs.find((r) => lab(r) === l)!.step}/`)}><bdi>{l}</bdi></a></>)}</td></tr>
         ))}
       </tbody>
     </table>
@@ -69,18 +71,18 @@ const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
 
   {Content ? (
     <>
-      {th?.fallback && <div class="callout no-print"><p>Перевод этой темы готовится, ниже русская версия.</p></div>}
+      {th?.fallback && <div class="callout no-print"><p>{t(lang, 'topic.fallback')}</p></div>}
       <p class="kicker" id="contents" style="margin-top:36px">{t(lang, 'contents')}</p>
       <ul class="toc">
         {headings.filter((h) => h.depth === 2).map((h, i) => <li><a href={`#${h.slug}`}><span>{i + 1}. {h.text}</span><span class="lead"></span><span class="arr">→</span></a></li>)}
       </ul>
       <div class="mdx"><Content components={components} /></div>
       {Teacher && (
-        <div class="teacher-only teacher-plan"><div class="tlabel">{t(lang, 'teacher.only')}</div><Teacher components={components} /></div>
+        <div class="teacher-only teacher-plan" data-pagefind-ignore><div class="tlabel">{t(lang, 'teacher.only')}</div><Teacher components={components} /></div>
       )}
       {!print && <Games lang={lang} games={gamesFor(x, lang)} />}
       {!print && <SelfCheck lang={lang} topic={x.id} />}
-      {!print && <MascotGuide lang={lang} topicId={x.id} />}
+      {!print && <Stage lang={lang} topicId={x.id} />}
     </>
   ) : (
     <div class="callout" style="margin-top:28px"><p><b>{t(lang, 'topic.soon')}</b></p><p>{t(lang, 'topic.soon.text')}</p></div>
@@ -88,6 +90,10 @@ const pdfHref = url(`pdf/${lang}/${x.slug}.pdf`);
 </main>
 
 <style is:global>
+  /* аналоги темы в программах: чипы, каждый в своём bdi, чтобы иврит не переворачивал строку */
+  .analogs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; }
+  .analogs li { border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 3px 11px; font-size: 13px; color: rgba(255, 255, 255, .88); }
+  .print .analogs li { border-color: var(--line); color: var(--text); }
   .topic-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   .prepost { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
   .prepost ul { margin: 6px 0 0; padding-inline-start: 1.1em; }

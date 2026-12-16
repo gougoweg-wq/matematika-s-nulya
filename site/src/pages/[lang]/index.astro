@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
-import { LANGS, t, url, loc, systems, grades, topics, type Lang } from '../../lib/site';
+import { LANGS, t, url, loc, stepLabel, systems, grades, topics, type Lang } from '../../lib/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 ---
@@ -19,7 +19,7 @@ const lang = Astro.params.lang as Lang;
             <div class="program">
               <p class="subhead">{loc(p.title, lang)}</p>
               <ul class="steps-grid">
-                {p.steps.map((st) => <li><a class="btn ghost" href={url(`${lang}/programma/${st.id}/`)}>{st.label}</a></li>)}
+                {p.steps.map((st) => <li><a class="btn ghost" href={url(`${lang}/programma/${st.id}/`)}>{stepLabel(st, lang)}</a></li>)}
               </ul>
             </div>
           ))}

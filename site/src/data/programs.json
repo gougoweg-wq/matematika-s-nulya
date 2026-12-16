@@ -16,6 +16,7 @@
 {
 "id": "ru_frp-1",
 "label": "1 кл.",
+"label_en": "Grade 1",
 "age": "7",
 "items": [
 {
@@ -260,6 +261,7 @@
 {
 "id": "ru_frp-2",
 "label": "2 кл.",
+"label_en": "Grade 2",
 "age": "8",
 "items": [
 {
@@ -547,6 +549,7 @@
 {
 "id": "ru_frp-3",
 "label": "3 кл.",
+"label_en": "Grade 3",
 "age": "9",
 "items": [
 {
@@ -836,6 +839,7 @@
 {
 "id": "ru_frp-4",
 "label": "4 кл.",
+"label_en": "Grade 4",
 "age": "10",
 "items": [
 {
@@ -1125,6 +1129,7 @@
 {
 "id": "ru_frp-5",
 "label": "5 кл.",
+"label_en": "Grade 5",
 "age": "11",
 "items": [
 {
@@ -1396,6 +1401,7 @@
 {
 "id": "ru_frp-6",
 "label": "6 кл.",
+"label_en": "Grade 6",
 "age": "12",
 "items": [
 {
@@ -1725,6 +1731,7 @@
 {
 "id": "ru_frp-7",
 "label": "7 кл. алгебра",
+"label_en": "Grade 7, Algebra",
 "age": "13",
 "items": [
 {
@@ -1941,6 +1948,7 @@
 {
 "id": "ru_frp-8",
 "label": "7 кл. геометрия",
+"label_en": "Grade 7, Geometry",
 "age": "13",
 "items": [
 {
@@ -2041,6 +2049,7 @@
 {
 "id": "ru_frp-9",
 "label": "7 кл. вероятность и статистика",
+"label_en": "Grade 7, Probability and statistics",
 "age": "13",
 "items": [
 {
@@ -2083,6 +2092,7 @@
 {
 "id": "ru_frp-10",
 "label": "8 кл. алгебра",
+"label_en": "Grade 8, Algebra",
 "age": "14",
 "items": [
 {
@@ -2284,6 +2294,7 @@
 {
 "id": "ru_frp-11",
 "label": "8 кл. геометрия",
+"label_en": "Grade 8, Geometry",
 "age": "14",
 "items": [
 {
@@ -2404,6 +2415,7 @@
 {
 "id": "ru_frp-12",
 "label": "8 кл. вероятность и статистика",
+"label_en": "Grade 8, Probability and statistics",
 "age": "14",
 "items": [
 {
@@ -2495,6 +2507,7 @@
 {
 "id": "ru_frp-13",
 "label": "9 кл. алгебра",
+"label_en": "Grade 9, Algebra",
 "age": "15",
 "items": [
 {
@@ -2729,6 +2742,7 @@
 {
 "id": "ru_frp-14",
 "label": "9 кл. геометрия",
+"label_en": "Grade 9, Geometry",
 "age": "15",
 "items": [
 {
@@ -2828,6 +2842,7 @@
 {
 "id": "ru_frp-15",
 "label": "9 кл. вероятность и статистика",
+"label_en": "Grade 9, Probability and statistics",
 "age": "15",
 "items": [
 {
@@ -2925,6 +2940,7 @@
 {
 "id": "ru_frp-16",
 "label": "10 кл. база",
+"label_en": "Grade 10, Basic",
 "age": "16",
 "items": [
 {
@@ -3230,6 +3246,7 @@
 {
 "id": "ru_frp-17",
 "label": "11 кл. база",
+"label_en": "Grade 11, Basic",
 "age": "17",
 "items": [
 {
@@ -3540,6 +3557,7 @@
 {
 "id": "ru_frp-18",
 "label": "10 кл. углубл.",
+"label_en": "Grade 10, Advanced",
 "age": "16",
 "items": [
 {
@@ -3911,6 +3929,7 @@
 {
 "id": "ru_frp-19",
 "label": "11 кл. углубл.",
+"label_en": "Grade 11, Advanced",
 "age": "17",
 "items": [
 {
@@ -4177,6 +4196,7 @@
 {
 "id": "ru_oge-1",
 "label": "ОГЭ задания",
+"label_en": "OGE tasks",
 "age": "15",
 "items": [
 {
@@ -4422,6 +4442,7 @@
 {
 "id": "ru_oge-2",
 "label": "ОГЭ КЭС (кодификатор)",
+"label_en": "OGE content codifier",
 "age": "15",
 "items": [
 {
@@ -4711,6 +4732,7 @@
 {
 "id": "ru_ege_base-1",
 "label": "ЕГЭ база: задания",
+"label_en": "EGE basic: tasks",
 "age": "17",
 "items": [
 {
@@ -4925,6 +4947,7 @@
 {
 "id": "ru_ege_prof-1",
 "label": "ЕГЭ профиль: задания",
+"label_en": "EGE advanced: tasks",
 "age": "17",
 "items": [
 {
@@ -5115,6 +5138,7 @@
 {
 "id": "ru_ege_prof-2",
 "label": "ЕГЭ КЭС (кодификатор)",
+"label_en": "EGE content codifier",
 "age": "17",
 "items": [
 {
@@ -5508,6 +5532,7 @@
 {
 "id": "uk_nc-1",
 "label": "Year 1 (KS1)",
+"label_en": "Year 1 (KS1)",
 "age": "5-6",
 "items": [
 {
@@ -5682,6 +5707,7 @@
 {
 "id": "uk_nc-2",
 "label": "Year 2 (KS1)",
+"label_en": "Year 2 (KS1)",
 "age": "6-7",
 "items": [
 {
@@ -5982,6 +6008,7 @@
 {
 "id": "uk_nc-3",
 "label": "Year 3 (KS2)",
+"label_en": "Year 3 (KS2)",
 "age": "7-8",
 "items": [
 {
@@ -6271,6 +6298,7 @@
 {
 "id": "uk_nc-4",
 "label": "Year 4 (KS2)",
+"label_en": "Year 4 (KS2)",
 "age": "8-9",
 "items": [
 {
@@ -6611,6 +6639,7 @@
 {
 "id": "uk_nc-5",
 "label": "Year 5 (KS2)",
+"label_en": "Year 5 (KS2)",
 "age": "9-10",
 "items": [
 {
@@ -7017,6 +7046,7 @@
 {
 "id": "uk_nc-6",
 "label": "Year 6 (KS2)",
+"label_en": "Year 6 (KS2)",
 "age": "10-11",
 "items": [
 {
@@ -7440,6 +7470,7 @@
 {
 "id": "uk_nc-7",
 "label": "Years 7-9 (KS3)",
+"label_en": "Years 7-9 (KS3)",
 "age": "11-14",
 "items": [
 {
@@ -8014,6 +8045,7 @@
 {
 "id": "gcse-1",
 "label": "GCSE F/H",
+"label_en": "GCSE F/H",
 "age": "14-16",
 "items": [
 {
@@ -8780,6 +8812,7 @@
 {
 "id": "gcse-2",
 "label": "GCSE H only",
+"label_en": "GCSE H only",
 "age": "14-16",
 "items": [
 {
@@ -9105,6 +9138,7 @@
 {
 "id": "alevel-1",
 "label": "A-level Y12 (AS and A)",
+"label_en": "A-level Y12 (AS and A)",
 "age": "16-18",
 "items": [
 {
@@ -9566,6 +9600,7 @@
 {
 "id": "alevel-2",
 "label": "A-level Y13 (A2 only)",
+"label_en": "A-level Y13 (A2 only)",
 "age": "17-18",
 "items": [
 {
@@ -9962,6 +9997,7 @@
 {
 "id": "alevel_fm-1",
 "label": "FM core (A-level only)",
+"label_en": "FM core (A-level only)",
 "age": "16-18",
 "items": [
 {
@@ -10298,6 +10334,7 @@
 {
 "id": "alevel_fm-2",
 "label": "FM core (in AS Further Maths)",
+"label_en": "FM core (in AS Further Maths)",
 "age": "16-18",
 "items": [
 {
@@ -10432,6 +10469,7 @@
 {
 "id": "alevel_fm-3",
 "label": "FM option (Edexcel 3A Further Pure 1)",
+"label_en": "FM option (Edexcel 3A Further Pure 1)",
 "age": "16-18",
 "items": [
 {
@@ -10450,6 +10488,7 @@
 {
 "id": "alevel_fm-4",
 "label": "FM option (Edexcel 4A Further Pure 2)",
+"label_en": "FM option (Edexcel 4A Further Pure 2)",
 "age": "16-18",
 "items": [
 {
@@ -10468,6 +10507,7 @@
 {
 "id": "alevel_fm-5",
 "label": "FM option (Edexcel 3B Further Statistics 1)",
+"label_en": "FM option (Edexcel 3B Further Statistics 1)",
 "age": "16-18",
 "items": [
 {
@@ -10485,6 +10525,7 @@
 {
 "id": "alevel_fm-6",
 "label": "FM option (Edexcel 4B Further Statistics 2)",
+"label_en": "FM option (Edexcel 4B Further Statistics 2)",
 "age": "16-18",
 "items": [
 {
@@ -10502,6 +10543,7 @@
 {
 "id": "alevel_fm-7",
 "label": "FM option (Edexcel 3C Further Mechanics 1)",
+"label_en": "FM option (Edexcel 3C Further Mechanics 1)",
 "age": "16-18",
 "items": [
 {
@@ -10518,6 +10560,7 @@
 {
 "id": "alevel_fm-8",
 "label": "FM option (Edexcel 4C Further Mechanics 2)",
+"label_en": "FM option (Edexcel 4C Further Mechanics 2)",
 "age": "16-18",
 "items": [
 {
@@ -10536,6 +10579,7 @@
 {
 "id": "alevel_fm-9",
 "label": "FM option (Edexcel 3D Decision Maths 1)",
+"label_en": "FM option (Edexcel 3D Decision Maths 1)",
 "age": "16-18",
 "items": [
 {
@@ -10551,6 +10595,7 @@
 {
 "id": "alevel_fm-10",
 "label": "FM option (Edexcel 4D Decision Maths 2)",
+"label_en": "FM option (Edexcel 4D Decision Maths 2)",
 "age": "16-18",
 "items": [
 {
@@ -10584,6 +10629,7 @@
 {
 "id": "cam_primary-1",
 "label": "Stage 1",
+"label_en": "Stage 1",
 "age": "5-6",
 "items": [
 {
@@ -10888,6 +10934,7 @@
 {
 "id": "cam_primary-2",
 "label": "Stage 2",
+"label_en": "Stage 2",
 "age": "6-7",
 "items": [
 {
@@ -11285,6 +11332,7 @@
 {
 "id": "cam_primary-3",
 "label": "Stage 3",
+"label_en": "Stage 3",
 "age": "7-8",
 "items": [
 {
@@ -11725,6 +11773,7 @@
 {
 "id": "cam_primary-4",
 "label": "Stage 4",
+"label_en": "Stage 4",
 "age": "8-9",
 "items": [
 {
@@ -12109,6 +12158,7 @@
 {
 "id": "cam_primary-5",
 "label": "Stage 5",
+"label_en": "Stage 5",
 "age": "9-10",
 "items": [
 {
@@ -12536,6 +12586,7 @@
 {
 "id": "cam_primary-6",
 "label": "Stage 6",
+"label_en": "Stage 6",
 "age": "10-11",
 "items": [
 {
@@ -13003,6 +13054,7 @@
 {
 "id": "cam_lowersec-1",
 "label": "Stage 7",
+"label_en": "Stage 7",
 "age": "11-12",
 "items": [
 {
@@ -13540,6 +13592,7 @@
 {
 "id": "cam_lowersec-2",
 "label": "Stage 8",
+"label_en": "Stage 8",
 "age": "12-13",
 "items": [
 {
@@ -14062,6 +14115,7 @@
 {
 "id": "cam_lowersec-3",
 "label": "Stage 9",
+"label_en": "Stage 9",
 "age": "13-14",
 "items": [
 {
@@ -14545,6 +14599,7 @@
 {
 "id": "igcse_0580-1",
 "label": "IGCSE Core",
+"label_en": "IGCSE Core",
 "age": "14-16",
 "items": [
 {
@@ -15017,6 +15072,7 @@
 {
 "id": "igcse_0580-2",
 "label": "IGCSE Extended only",
+"label_en": "IGCSE Extended only",
 "age": "14-16",
 "items": [
 {
@@ -15201,6 +15257,7 @@
 {
 "id": "igcse_0580-3",
 "label": "IGCSE Extended",
+"label_en": "IGCSE Extended",
 "age": "14-16",
 "items": [
 {
@@ -15680,6 +15737,7 @@
 {
 "id": "igcse_0607-1",
 "label": "IGCSE 0607 Core",
+"label_en": "IGCSE 0607 Core",
 "age": "14-16",
 "items": [
 {
@@ -15730,6 +15788,7 @@
 {
 "id": "igcse_0607-2",
 "label": "IGCSE 0607 Extended",
+"label_en": "IGCSE 0607 Extended",
 "age": "14-16",
 "items": [
 {
@@ -15813,6 +15872,7 @@
 {
 "id": "cam_as_a-1",
 "label": "9709 P1",
+"label_en": "9709 P1",
 "age": "16-17",
 "items": [
 {
@@ -15899,6 +15959,7 @@
 {
 "id": "cam_as_a-2",
 "label": "9709 P2",
+"label_en": "9709 P2",
 "age": "16-17",
 "items": [
 {
@@ -15962,6 +16023,7 @@
 {
 "id": "cam_as_a-3",
 "label": "9709 P3",
+"label_en": "9709 P3",
 "age": "17-18",
 "items": [
 {
@@ -16050,6 +16112,7 @@
 {
 "id": "cam_as_a-4",
 "label": "9709 M",
+"label_en": "9709 M",
 "age": "16-17",
 "items": [
 {
@@ -16100,6 +16163,7 @@
 {
 "id": "cam_as_a-5",
 "label": "9709 S1",
+"label_en": "9709 S1",
 "age": "16-17",
 "items": [
 {
@@ -16154,6 +16218,7 @@
 {
 "id": "cam_as_a-6",
 "label": "9709 S2",
+"label_en": "9709 S2",
 "age": "17-18",
 "items": [
 {
@@ -16210,6 +16275,7 @@
 {
 "id": "cam_fm-1",
 "label": "9231 FP1",
+"label_en": "9231 FP1",
 "age": "17-18",
 "items": [
 {
@@ -16275,6 +16341,7 @@
 {
 "id": "cam_fm-2",
 "label": "9231 FP2",
+"label_en": "9231 FP2",
 "age": "17-18",
 "items": [
 {
@@ -16334,6 +16401,7 @@
 {
 "id": "cam_fm-3",
 "label": "9231 FM",
+"label_en": "9231 FM",
 "age": "17-18",
 "items": [
 {
@@ -16390,6 +16458,7 @@
 {
 "id": "cam_fm-4",
 "label": "9231 FS",
+"label_en": "9231 FS",
 "age": "17-18",
 "items": [
 {
@@ -16456,6 +16525,7 @@
 {
 "id": "ib_pyp-1",
 "label": "PYP phase 1",
+"label_en": "PYP phase 1",
 "age": "3-5",
 "items": [
 {
@@ -16664,6 +16734,7 @@
 {
 "id": "ib_pyp-2",
 "label": "PYP phase 2",
+"label_en": "PYP phase 2",
 "age": "5-7",
 "items": [
 {
@@ -16885,6 +16956,7 @@
 {
 "id": "ib_pyp-3",
 "label": "PYP phase 3",
+"label_en": "PYP phase 3",
 "age": "7-9",
 "items": [
 {
@@ -17204,6 +17276,7 @@
 {
 "id": "ib_pyp-4",
 "label": "PYP phase 4",
+"label_en": "PYP phase 4",
 "age": "9-11",
 "items": [
 {
@@ -17504,6 +17577,7 @@
 {
 "id": "ib_myp-1",
 "label": "MYP 1-3",
+"label_en": "MYP 1-3",
 "age": "11-14",
 "items": [
 {
@@ -17852,6 +17926,7 @@
 {
 "id": "ib_myp-2",
 "label": "MYP 4-5 standard",
+"label_en": "MYP 4-5 standard",
 "age": "14-16",
 "items": [
 {
@@ -18270,6 +18345,7 @@
 {
 "id": "ib_myp-3",
 "label": "MYP 4-5 extended",
+"label_en": "MYP 4-5 extended",
 "age": "14-16",
 "items": [
 {
@@ -18496,6 +18572,7 @@
 {
 "id": "ib_myp-4",
 "label": "MYP enrichment",
+"label_en": "MYP enrichment",
 "age": "14-16",
 "items": [
 {
@@ -18790,6 +18867,7 @@
 {
 "id": "ib_dp_aa-1",
 "label": "AA SL",
+"label_en": "AA SL",
 "age": "16-18",
 "items": [
 {
@@ -19252,6 +19330,7 @@
 {
 "id": "ib_dp_aa-2",
 "label": "AA HL only",
+"label_en": "AA HL only",
 "age": "16-18",
 "items": [
 {
@@ -19546,6 +19625,7 @@
 {
 "id": "ib_dp_ai-1",
 "label": "AI SL",
+"label_en": "AI SL",
 "age": "16-18",
 "items": [
 {
@@ -19895,6 +19975,7 @@
 {
 "id": "ib_dp_ai-2",
 "label": "AI HL only",
+"label_en": "AI HL only",
 "age": "16-18",
 "items": [
 {
@@ -20251,6 +20332,7 @@
 {
 "id": "us_cc-1",
 "label": "Kindergarten",
+"label_en": "Kindergarten",
 "age": "5-6",
 "items": [
 {
@@ -20443,6 +20525,7 @@
 {
 "id": "us_cc-2",
 "label": "Grade 1",
+"label_en": "Grade 1",
 "age": "6-7",
 "items": [
 {
@@ -20625,6 +20708,7 @@
 {
 "id": "us_cc-3",
 "label": "Grade 2",
+"label_en": "Grade 2",
 "age": "7-8",
 "items": [
 {
@@ -20848,6 +20932,7 @@
 {
 "id": "us_cc-4",
 "label": "Grade 3",
+"label_en": "Grade 3",
 "age": "8-9",
 "items": [
 {
@@ -21064,6 +21149,7 @@
 {
 "id": "us_cc-5",
 "label": "Grade 4",
+"label_en": "Grade 4",
 "age": "9-10",
 "items": [
 {
@@ -21307,6 +21393,7 @@
 {
 "id": "us_cc-6",
 "label": "Grade 5",
+"label_en": "Grade 5",
 "age": "10-11",
 "items": [
 {
@@ -21532,6 +21619,7 @@
 {
 "id": "us_cc-7",
 "label": "Grade 6",
+"label_en": "Grade 6",
 "age": "11-12",
 "items": [
 {
@@ -21788,6 +21876,7 @@
 {
 "id": "us_cc-8",
 "label": "Grade 7",
+"label_en": "Grade 7",
 "age": "12-13",
 "items": [
 {
@@ -21999,6 +22088,7 @@
 {
 "id": "us_cc-9",
 "label": "Grade 8",
+"label_en": "Grade 8",
 "age": "13-14",
 "items": [
 {
@@ -22258,6 +22348,7 @@
 {
 "id": "us_hs-1",
 "label": "Algebra 1",
+"label_en": "Algebra 1",
 "age": "14-15",
 "items": [
 {
@@ -22675,6 +22766,7 @@
 {
 "id": "us_hs-2",
 "label": "Geometry",
+"label_en": "Geometry",
 "age": "15-16",
 "items": [
 {
@@ -23110,6 +23202,7 @@
 {
 "id": "us_hs-3",
 "label": "Algebra 2",
+"label_en": "Algebra 2",
 "age": "16-17",
 "items": [
 {
@@ -23485,6 +23578,7 @@
 {
 "id": "us_hs-4",
 "label": "Precalculus",
+"label_en": "Precalculus",
 "age": "17-18",
 "items": [
 {
@@ -23785,6 +23879,7 @@
 {
 "id": "ap_calc_ab-1",
 "label": "AP Calculus AB",
+"label_en": "AP Calculus AB",
 "age": "16-18",
 "items": [
 {
@@ -24472,6 +24567,7 @@
 {
 "id": "sat-1",
 "label": "Digital SAT Math",
+"label_en": "Digital SAT Math",
 "age": "16-18",
 "items": [
 {
@@ -24673,6 +24769,7 @@
 {
 "id": "il-1",
 "label": "כיתה א / 1 кл.",
+"label_en": "Grade 1",
 "age": "6-7",
 "items": [
 {
@@ -24837,6 +24934,7 @@
 {
 "id": "il-2",
 "label": "כיתה ב / 2 кл.",
+"label_en": "Grade 2",
 "age": "7-8",
 "items": [
 {
@@ -25014,6 +25112,7 @@
 {
 "id": "il-3",
 "label": "כיתה ג / 3 кл.",
+"label_en": "Grade 3",
 "age": "8-9",
 "items": [
 {
@@ -25235,6 +25334,7 @@
 {
 "id": "il-4",
 "label": "כיתה ד / 4 кл.",
+"label_en": "Grade 4",
 "age": "9-10",
 "items": [
 {
@@ -25434,6 +25534,7 @@
 {
 "id": "il-5",
 "label": "כיתה ה / 5 кл.",
+"label_en": "Grade 5",
 "age": "10-11",
 "items": [
 {
@@ -25606,6 +25707,7 @@
 {
 "id": "il-6",
 "label": "כיתה ו / 6 кл.",
+"label_en": "Grade 6",
 "age": "11-12",
 "items": [
 {
@@ -25776,6 +25878,7 @@
 {
 "id": "il-7",
 "label": "כיתה ז / 7 кл.",
+"label_en": "Grade 7",
 "age": "12-13",
 "items": [
 {
@@ -25992,6 +26095,7 @@
 {
 "id": "il-8",
 "label": "כיתה ח / 8 кл.",
+"label_en": "Grade 8",
 "age": "13-14",
 "items": [
 {
@@ -26202,6 +26306,7 @@
 {
 "id": "il-9",
 "label": "כיתה ט / 9 кл.",
+"label_en": "Grade 9",
 "age": "14-15",
 "items": [
 {
@@ -26422,6 +26527,7 @@
 {
 "id": "il-10",
 "label": "10 кл. 5 יח\"ל",
+"label_en": "Grade 10, 5 units",
 "age": "15-16",
 "items": [
 {
@@ -26544,6 +26650,7 @@
 {
 "id": "il-11",
 "label": "10 кл. 4 יח\"ל",
+"label_en": "Grade 10, 4 units",
 "age": "15-16",
 "items": [
 {
@@ -26622,6 +26729,7 @@
 {
 "id": "il-12",
 "label": "10 кл. 3 יח\"ל",
+"label_en": "Grade 10, 3 units",
 "age": "15-16",
 "items": [
 {
@@ -26684,6 +26792,7 @@
 {
 "id": "il-13",
 "label": "11 кл. 5 יח\"ל",
+"label_en": "Grade 11, 5 units",
 "age": "16-17",
 "items": [
 {
@@ -26781,6 +26890,7 @@
 {
 "id": "il-14",
 "label": "11 кл. 4 יח\"ל",
+"label_en": "Grade 11, 4 units",
 "age": "16-17",
 "items": [
 {
@@ -26834,6 +26944,7 @@
 {
 "id": "il-15",
 "label": "11 кл. 3 יח\"ל",
+"label_en": "Grade 11, 3 units",
 "age": "16-17",
 "items": [
 {
@@ -26879,6 +26990,7 @@
 {
 "id": "il-16",
 "label": "12 кл. 5 יח\"ל",
+"label_en": "Grade 12, 5 units",
 "age": "17-18",
 "items": [
 {
@@ -26949,6 +27061,7 @@
 {
 "id": "il-17",
 "label": "12 кл. 4 יח\"ל",
+"label_en": "Grade 12, 4 units",
 "age": "17-18",
 "items": [
 {
@@ -27000,6 +27113,7 @@
 {
 "id": "il-18",
 "label": "12 кл. 3 יח\"ל",
+"label_en": "Grade 12, 3 units",
 "age": "17-18",
 "items": [
 {
@@ -27043,6 +27157,7 @@
 {
 "id": "il_bagrut-1",
 "label": "Багрут 35571",
+"label_en": "Bagrut 35571",
 "age": "16-17",
 "items": [
 {
@@ -27099,6 +27214,7 @@
 {
 "id": "il_bagrut-2",
 "label": "Багрут 35572",
+"label_en": "Bagrut 35572",
 "age": "17-18",
 "items": [
 {
@@ -27159,6 +27275,7 @@
 {
 "id": "il_bagrut-3",
 "label": "Багрут 35471",
+"label_en": "Bagrut 35471",
 "age": "16-17",
 "items": [
 {
@@ -27195,6 +27312,7 @@
 {
 "id": "il_bagrut-4",
 "label": "Багрут 35472",
+"label_en": "Bagrut 35472",
 "age": "17-18",
 "items": [
 {
@@ -27237,6 +27355,7 @@
 {
 "id": "il_bagrut-5",
 "label": "Багрут 35371",
+"label_en": "Bagrut 35371",
 "age": "16-17",
 "items": [
 {
@@ -27273,6 +27392,7 @@
 {
 "id": "il_bagrut-6",
 "label": "Багрут 35372",
+"label_en": "Bagrut 35372",
 "age": "17-18",
 "items": [
 {
@@ -27307,6 +27427,7 @@
 {
 "id": "il_bagrut-7",
 "label": "Багрут 35581",
+"label_en": "Bagrut 35581",
 "age": "16-17",
 "items": [
 {
@@ -27342,6 +27463,7 @@
 {
 "id": "il_bagrut-8",
 "label": "Багрут 35582",
+"label_en": "Bagrut 35582",
 "age": "17-18",
 "items": [
 {
@@ -27384,6 +27506,7 @@
 {
 "id": "il_bagrut-9",
 "label": "Багрут 35481",
+"label_en": "Bagrut 35481",
 "age": "16-17",
 "items": [
 {
@@ -27419,6 +27542,7 @@
 {
 "id": "il_bagrut-10",
 "label": "Багрут 35482",
+"label_en": "Bagrut 35482",
 "age": "17-18",
 "items": [
 {
@@ -27452,6 +27576,7 @@
 {
 "id": "il_bagrut-11",
 "label": "Багрут 35381",
+"label_en": "Bagrut 35381",
 "age": "16-17",
 "items": [
 {
@@ -27486,6 +27611,7 @@
 {
 "id": "il_bagrut-12",
 "label": "Багрут 35382",
+"label_en": "Bagrut 35382",
 "age": "17-18",
 "items": [
 {
@@ -27518,6 +27644,7 @@
 {
 "id": "il_bagrut-13",
 "label": "Багрут 35182",
+"label_en": "Bagrut 35182",
 "age": "15-16",
 "items": [
 {
@@ -27570,6 +27697,7 @@
 {
 "id": "lv-1",
 "label": "1 кл.",
+"label_en": "Grade 1",
 "age": "7-8",
 "items": [
 {
@@ -27760,6 +27888,7 @@
 {
 "id": "lv-2",
 "label": "2 кл.",
+"label_en": "Grade 2",
 "age": "8-9",
 "items": [
 {
@@ -27895,6 +28024,7 @@
 {
 "id": "lv-3",
 "label": "3 кл.",
+"label_en": "Grade 3",
 "age": "9-10",
 "items": [
 {
@@ -28046,6 +28176,7 @@
 {
 "id": "lv-4",
 "label": "4 кл.",
+"label_en": "Grade 4",
 "age": "10-11",
 "items": [
 {
@@ -28202,6 +28333,7 @@
 {
 "id": "lv-5",
 "label": "5 кл.",
+"label_en": "Grade 5",
 "age": "11-12",
 "items": [
 {
@@ -28440,6 +28572,7 @@
 {
 "id": "lv-6",
 "label": "6 кл.",
+"label_en": "Grade 6",
 "age": "12-13",
 "items": [
 {
@@ -28600,6 +28733,7 @@
 {
 "id": "lv-7",
 "label": "7 кл.",
+"label_en": "Grade 7",
 "age": "13-14",
 "items": [
 {
@@ -28842,6 +28976,7 @@
 {
 "id": "lv-8",
 "label": "8 кл.",
+"label_en": "Grade 8",
 "age": "14-15",
 "items": [
 {
@@ -29062,6 +29197,7 @@
 {
 "id": "lv-9",
 "label": "9 кл.",
+"label_en": "Grade 9",
 "age": "15-16",
 "items": [
 {
@@ -29340,6 +29476,7 @@
 {
 "id": "lv-10",
 "label": "3 кл. (стандарт)",
+"label_en": "Grade 3, (standard)",
 "age": "9-10",
 "items": [
 {
@@ -29512,6 +29649,7 @@
 {
 "id": "lv-11",
 "label": "6 кл. (стандарт)",
+"label_en": "Grade 6, (standard)",
 "age": "12-13",
 "items": [
 {
@@ -29699,6 +29837,7 @@
 {
 "id": "lv-12",
 "label": "9 кл. (стандарт)",
+"label_en": "Grade 9, (standard)",
 "age": "15-16",
 "items": [
 {
@@ -29835,6 +29974,7 @@
 {
 "id": "lv_vid-1",
 "label": "Mat I",
+"label_en": "Mat I",
 "age": "16-19",
 "items": [
 {
@@ -30291,6 +30431,7 @@
 {
 "id": "lv_vid-2",
 "label": "Mat II",
+"label_en": "Mat II",
 "age": "16-19",
 "items": [
 {
@@ -30709,6 +30850,7 @@
 {
 "id": "lv_exam-1",
 "label": "Экзамен 9 кл.",
+"label_en": "Exam, grade 9",
 "age": "15-16",
 "items": [
 {
@@ -30990,6 +31132,7 @@
 {
 "id": "lv_exam-2",
 "label": "Экзамен 12 кл. OL",
+"label_en": "Exam, grade 12 OL",
 "age": "18-19",
 "items": [
 {
@@ -31159,6 +31302,7 @@
 {
 "id": "lv_exam-3",
 "label": "Экзамен 12 кл. AL",
+"label_en": "Exam, grade 12 AL",
 "age": "18-19",
 "items": [
 {
@@ -31310,6 +31454,7 @@
 {
 "id": "lv_exam-4",
 "label": "Экзамен 12 кл. VL",
+"label_en": "Exam, grade 12 VL",
 "age": "18-19",
 "items": [
 {
@@ -31367,6 +31512,7 @@
 {
 "id": "de_kmk-1",
 "label": "Kl. 4 KMK Primar",
+"label_en": "Kl. 4 KMK Primar",
 "age": "9-10",
 "items": [
 {
@@ -31524,6 +31670,7 @@
 {
 "id": "de_kmk-2",
 "label": "Kl. 9 KMK ESA",
+"label_en": "Kl. 9 KMK ESA",
 "age": "14-15",
 "items": [
 {
@@ -31773,6 +31920,7 @@
 {
 "id": "de_kmk-3",
 "label": "Kl. 10 KMK MSA",
+"label_en": "Kl. 10 KMK MSA",
 "age": "15-16",
 "items": [
 {
@@ -31915,6 +32063,7 @@
 {
 "id": "de_land-1",
 "label": "Kl. 1-2 Bayern GS",
+"label_en": "Kl. 1-2 Bayern GS",
 "age": "6-7",
 "items": [
 {
@@ -32305,6 +32454,7 @@
 {
 "id": "de_land-2",
 "label": "Kl. 3-4 Bayern GS",
+"label_en": "Kl. 3-4 Bayern GS",
 "age": "8-9",
 "items": [
 {
@@ -32706,6 +32856,7 @@
 {
 "id": "de_land-3",
 "label": "Kl. 5 Bayern Gym",
+"label_en": "Kl. 5 Bayern Gym",
 "age": "10-11",
 "items": [
 {
@@ -33010,6 +33161,7 @@
 {
 "id": "de_land-4",
 "label": "Kl. 6 Bayern Gym",
+"label_en": "Kl. 6 Bayern Gym",
 "age": "11-12",
 "items": [
 {
@@ -33256,6 +33408,7 @@
 {
 "id": "de_land-5",
 "label": "Kl. 7 Bayern Gym",
+"label_en": "Kl. 7 Bayern Gym",
 "age": "12-13",
 "items": [
 {
@@ -33514,6 +33667,7 @@
 {
 "id": "de_land-6",
 "label": "Kl. 8 Bayern Gym",
+"label_en": "Kl. 8 Bayern Gym",
 "age": "13-14",
 "items": [
 {
@@ -33762,6 +33916,7 @@
 {
 "id": "de_land-7",
 "label": "Kl. 9 Bayern Gym",
+"label_en": "Kl. 9 Bayern Gym",
 "age": "14-15",
 "items": [
 {
@@ -34039,6 +34194,7 @@
 {
 "id": "de_land-8",
 "label": "Kl. 10 Bayern Gym",
+"label_en": "Kl. 10 Bayern Gym",
 "age": "15-16",
 "items": [
 {
@@ -34255,6 +34411,7 @@
 {
 "id": "de_land-9",
 "label": "Kl. 11 Bayern Gym",
+"label_en": "Kl. 11 Bayern Gym",
 "age": "16-17",
 "items": [
 {
@@ -34481,6 +34638,7 @@
 {
 "id": "de_land-10",
 "label": "Kl. 12 Bayern Gym",
+"label_en": "Kl. 12 Bayern Gym",
 "age": "17-18",
 "items": [
 {
@@ -34729,6 +34887,7 @@
 {
 "id": "de_land-11",
 "label": "Kl. 13 Bayern Gym",
+"label_en": "Kl. 13 Bayern Gym",
 "age": "18-19",
 "items": [
 {
@@ -34926,6 +35085,7 @@
 {
 "id": "de_abitur-1",
 "label": "Abitur GK+LK (KMK 2012)",
+"label_en": "Abitur GK+LK (KMK 2012)",
 "age": "17-19",
 "items": [
 {
@@ -35110,6 +35270,7 @@
 {
 "id": "de_abitur-2",
 "label": "Abitur LK (eA)",
+"label_en": "Abitur LK (eA)",
 "age": "17-19",
 "items": [
 {
@@ -35209,6 +35370,7 @@
 {
 "id": "de_abitur-3",
 "label": "Abitur GK/LK темы",
+"label_en": "Abitur GK/LK topics",
 "age": "17-19",
 "items": [
 {
@@ -35277,6 +35439,7 @@
 {
 "id": "es_primaria-1",
 "label": "Primaria ciclo 1 (1º–2º)",
+"label_en": "Primaria ciclo 1 (1º–2º)",
 "age": "6-8",
 "items": [
 {
@@ -35528,6 +35691,7 @@
 {
 "id": "es_primaria-2",
 "label": "Primaria ciclo 2 (3º–4º)",
+"label_en": "Primaria ciclo 2 (3º–4º)",
 "age": "8-10",
 "items": [
 {
@@ -35836,6 +36000,7 @@
 {
 "id": "es_primaria-3",
 "label": "Primaria ciclo 3 (5º–6º)",
+"label_en": "Primaria ciclo 3 (5º–6º)",
 "age": "10-12",
 "items": [
 {
@@ -36217,6 +36382,7 @@
 {
 "id": "es_eso-1",
 "label": "1º–3º ESO (общий блок RD 217/2022)",
+"label_en": "1º–3º ESO (common block RD 217/2022)",
 "age": "12-15",
 "items": [
 {
@@ -36647,6 +36813,7 @@
 {
 "id": "es_eso-2",
 "label": "4º ESO Mat A",
+"label_en": "4º ESO Mat A",
 "age": "15-16",
 "items": [
 {
@@ -36865,6 +37032,7 @@
 {
 "id": "es_eso-3",
 "label": "4º ESO Mat B",
+"label_en": "4º ESO Mat B",
 "age": "15-16",
 "items": [
 {
@@ -37065,6 +37233,7 @@
 {
 "id": "es_bach-1",
 "label": "Bach Mat I",
+"label_en": "Bach Mat I",
 "age": "16-17",
 "items": [
 {
@@ -37279,6 +37448,7 @@
 {
 "id": "es_bach-2",
 "label": "Bach Mat II",
+"label_en": "Bach Mat II",
 "age": "17-18",
 "items": [
 {
@@ -37503,6 +37673,7 @@
 {
 "id": "es_bach-3",
 "label": "Bach CCSS I",
+"label_en": "Bach CCSS I",
 "age": "16-17",
 "items": [
 {
@@ -37679,6 +37850,7 @@
 {
 "id": "es_bach-4",
 "label": "Bach CCSS II",
+"label_en": "Bach CCSS II",
 "age": "17-18",
 "items": [
 {
@@ -37864,6 +38036,7 @@
 {
 "id": "es_bach-5",
 "label": "Bach Mat Generales",
+"label_en": "Bach Mat Generales",
 "age": "16-18",
 "items": [
 {
@@ -38046,6 +38219,7 @@
 {
 "id": "es_pau-1",
 "label": "PAU Mat II (Ciencias y Tecnología)",
+"label_en": "PAU Mat II (Ciencias y Tecnología)",
 "age": "17-18",
 "items": [
 {
@@ -38143,6 +38317,7 @@
 {
 "id": "es_pau-2",
 "label": "PAU CCSS II (Ciencias Sociales)",
+"label_en": "PAU CCSS II (Ciencias Sociales)",
 "age": "17-18",
 "items": [
 {

@@ -46,13 +46,18 @@ function initTrainer(root: HTMLElement) {
     remaining = Math.max(0, remaining - (now - last));
     last = now;
     showTime();
-    if (remaining === 0) clearInterval(timerId);
+    if (remaining === 0) {
+      clearInterval(timerId);
+      pauseBtn.hidden = true;
+      if (!solved) { fb.className = 'tr-fb'; fb.textContent = s.timeup; }
+    }
   }
   function stopTimer() { clearInterval(timerId); }
   function startTimer() {
     stopTimer();
     paused = false;
     pauseBtn.textContent = s.pause;
+    pauseBtn.hidden = false;
     input.disabled = false;
     remaining = TIME_LIMIT_MS;
     last = Date.now();
@@ -60,7 +65,8 @@ function initTrainer(root: HTMLElement) {
     timerId = window.setInterval(tick, 250);
   }
 
-  function newTask() {
+  /** byUser: задачу попросил сам ученик (кнопка), тогда ставим курсор в поле. При загрузке страницы фокус не трогаем. */
+  function newTask(byUser = true) {
     let seed = 0, g: Generated;
     for (let i = 0; i < 50; i++) {
       seed = Math.floor(Math.random() * 2 ** 31);
@@ -82,7 +88,7 @@ function initTrainer(root: HTMLElement) {
     show(sol, false);
     sol.replaceChildren(...cur.steps.map((m) => Object.assign(document.createElement('li'), { textContent: renderMsg(tpl, m) })));
     if (timerOn.checked) startTimer();
-    input.focus();
+    if (byUser) input.focus({ preventScroll: true });
   }
 
   function check() {
@@ -99,6 +105,7 @@ function initTrainer(root: HTMLElement) {
       fb.textContent = `✓ ${s.ok}`;
       show(solBtn, false);
       stopTimer();
+      pauseBtn.hidden = true;
       return;
     }
     tries++;
@@ -118,18 +125,19 @@ function initTrainer(root: HTMLElement) {
     }),
   );
   checkBtn.addEventListener('click', check);
-  newBtn.addEventListener('click', newTask);
+  newBtn.addEventListener('click', () => newTask());
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); check(); }
   });
   solBtn.addEventListener('click', () => { show(sol, true); show(solBtn, false); });
   timerOn.addEventListener('change', () => {
     show(timeEl, timerOn.checked);
-    show(pauseBtn, timerOn.checked);
+    show(pauseBtn, timerOn.checked && !solved);
     if (timerOn.checked) { if (!solved) startTimer(); }
     else { stopTimer(); paused = false; input.disabled = false; }
   });
   pauseBtn.addEventListener('click', () => {
+    if (solved) return;
     if (paused) {
       paused = false;
       last = Date.now();
@@ -145,7 +153,7 @@ function initTrainer(root: HTMLElement) {
   });
 
   scoreEl.textContent = s.score.replace('{n}', '0');
-  newTask();
+  newTask(false);
 }
 
 for (const root of document.querySelectorAll<HTMLElement>('.rts-trainer')) initTrainer(root);

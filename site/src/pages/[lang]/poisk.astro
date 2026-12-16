@@ -9,11 +9,11 @@ const lang = Astro.params.lang as Lang;
   <Cover lang={lang} kicker={t(lang, 'brand')} title={t(lang, 'search.title')} />
   <main class="wrap" style="margin-top:28px" data-pagefind-ignore="all">
     <link rel="stylesheet" href={url('pagefind/pagefind-ui.css')} />
-    <div id="search" data-bundle={url('pagefind/')}></div>
+    <div id="search" data-bundle={url('pagefind/')} data-lang={lang}></div>
     <script is:inline src={url('pagefind/pagefind-ui.js')}></script>
     <script is:inline>
       var el = document.getElementById('search');
-      if (window.PagefindUI) new PagefindUI({ element: '#search', bundlePath: el.dataset.bundle, showSubResults: true });
+      if (window.PagefindUI) new PagefindUI({ element: '#search', bundlePath: el.dataset.bundle, showSubResults: true, translations: el.dataset.lang === 'ru' ? { one_result: 'Найдено: [COUNT]', many_results: 'Найдено: [COUNT]' } : {} });
       else el.textContent = 'Поиск появится после сборки (npm run build).';
     </script>
   </main>

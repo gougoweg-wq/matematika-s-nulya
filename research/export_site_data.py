@@ -54,6 +54,29 @@ PROGRAMS = {  # код программы -> (ru, en)
     "es_pau": ("PAU", "PAU"),
 }
 
+EN_WORDS = [  # порядок важен: длинные раньше
+    ("вероятность и статистика", "Probability and statistics"), ("алгебра", "Algebra"), ("геометрия", "Geometry"),
+    ("база", "basic"), ("углубл.", "advanced"), ("задания", "tasks"),
+    ("темы", "topics"), ("(стандарт)", "(standard)"), ("(общий блок RD 217/2022)", "(common block RD 217/2022)"),
+    ("יח\"ל", "units"), ("Багрут", "Bagrut"), ("Экзамен", "Exam"), ("КЭС (кодификатор)", "content codifier"), ("ОГЭ", "OGE"), ("ЕГЭ", "EGE"), ("профиль", "advanced"), ("КЭС", "content codifier"),
+]
+
+def label_en(label):
+    """Английская подпись ступени: «7 кл. алгебра» -> «Grade 7, Algebra»."""
+    if " / " in label and label.startswith("כיתה"):  # иврит / N кл.
+        label = label.split(" / ", 1)[1]
+    import re
+    m = re.match(r"^(\d+) кл\.\s*(.*)$", label)
+    if m:
+        rest = label_en(m.group(2)) if m.group(2) else ""
+        return f"Grade {m.group(1)}" + (f", {rest}" if rest else "")
+    m = re.match(r"^Экзамен (\d+) кл\.\s*(.*)$", label)
+    if m:
+        return f"Exam, grade {m.group(1)}" + (f" {m.group(2)}" if m.group(2) else "")
+    for ru, en in EN_WORDS:
+        label = label.replace(ru, en)
+    return label[0].upper() + label[1:] if label and label[0].islower() else label
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     topics = []
@@ -79,7 +102,7 @@ def main():
             sysd["programs"].append(progs[p])
         key = (p, r["grade_label"])
         if key not in steps:
-            st = {"id": f"{p}-{len(progs[p]['steps']) + 1}", "label": r["grade_label"], "age": r["age"], "items": []}
+            st = {"id": f"{p}-{len(progs[p]['steps']) + 1}", "label": r["grade_label"], "label_en": label_en(r["grade_label"]), "age": r["age"], "items": []}
             steps[key] = st
             progs[p]["steps"].append(st)
         core = [x for x in r["core_ids"].split(";") if x]
@@ -93,7 +116,7 @@ def main():
             for st in p["steps"]:
                 for it in st["items"]:
                     for c in it["topics"]:
-                        ref = {"system": s["id"], "program": p["id"], "step": st["id"], "label": st["label"]}
+                        ref = {"system": s["id"], "program": p["id"], "step": st["id"], "label": st["label"], "label_en": st["label_en"]}
                         if ref not in refs[c]:
                             refs[c].append(ref)
     for t in topics:

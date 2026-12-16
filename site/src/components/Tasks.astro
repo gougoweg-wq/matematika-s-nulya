@@ -113,6 +113,13 @@ const mathHtml = (s: string) => renderMath(s);
   .rts-task.solved { border-color: var(--ok); }
   .t-solution { margin-top: 10px; padding-inline-start: 36px; }
   .t-solbtn { margin-top: 10px; }
+  @media print {
+    .rts-tasks .t-row[hidden] { display: block !important; }
+    .t-check, .t-fb, .t-solbtn { display: none !important; }
+    .t-input { border: 0; border-bottom: 1.5px solid #000; border-radius: 0; background: none; width: 14rem; height: 2rem; padding: 0; }
+    .rts-tasks .t-row + .t-row[data-final='1'] { display: none !important; }
+    .rts-task { break-inside: avoid; }
+  }
 </style>
 
 <script>

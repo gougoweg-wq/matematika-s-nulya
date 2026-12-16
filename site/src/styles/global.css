@@ -59,10 +59,22 @@ img, svg { max-width: 100%; }
 .cover a { color: var(--lime); }
 
 /* Шапка сайта */
+/* якоря и «К играм» не прячут заголовок под липкой шапкой */
+html { scroll-padding-top: 76px; }
+@media (max-width: 600px) { html { scroll-padding-top: 58px; } }
 .topbar { position: sticky; top: 0; z-index: 10; background: rgba(4,7,37,.97); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
 .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 54px; flex-wrap: wrap; max-width: 1100px; }
 .topbar .logo { font: 700 15px var(--font-head); color: #fff; text-decoration: none; margin-inline-end: auto; }
 .topbar .logo b { color: var(--lime); }
+/* телефон: шапка в одну строку (название сайта прячем, остаётся знак), меню листается вбок */
+@media (max-width: 600px) {
+  .topbar .wrap { flex-wrap: nowrap; gap: 12px; min-height: 46px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .topbar .wrap::-webkit-scrollbar { display: none; }
+  .topbar .logo { font-size: 0; }
+  .topbar .logo .ltr { font-size: 15px; }
+  .topbar a, .topbar button { font-size: 13px; flex: none; }
+  .topbar button { padding: 4px 10px; }
+}
 .topbar a, .topbar button { color: rgba(255,255,255,.85); font-size: 14px; text-decoration: none; }
 .topbar button { background: none; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .topbar button[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--lime); }

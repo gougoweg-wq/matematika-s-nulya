@@ -2,18 +2,19 @@
 // Ступень программы (Year 4, 7 класс, MYP 1-3...): пункты программы по порядку и темы сайта по ним
 import Base from '../../../layouts/Base.astro';
 import Cover from '../../../components/Cover.astro';
-import { LANGS, t, url, loc, systems, topicById, topicUrl, type Lang } from '../../../lib/site';
+import { LANGS, t, url, loc, stepLabel, systems, topicById, topicUrl, type Lang } from '../../../lib/site';
 import { isReady } from '../../../lib/content';
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => systems.flatMap((s) => s.programs.flatMap((p) => p.steps.map((st) => ({ params: { lang, step: st.id }, props: { s, p, st } })))));
 }
 const lang = Astro.params.lang as Lang;
 const { s, p, st } = Astro.props;
+const label = stepLabel(st, lang);
 const ids = [...new Set(st.items.flatMap((i) => i.topics))];
-const saved = { system: s.id, systemTitle: loc(s.title, lang), step: st.id, label: `${loc(p.title, lang)}, ${st.label}`, href: url(`${lang}/programma/${st.id}/`) };
+const saved = { system: s.id, systemTitle: loc(s.title, lang), step: st.id, label: `${loc(p.title, lang)}, ${label}`, href: url(`${lang}/programma/${st.id}/`) };
 ---
-<Base lang={lang} title={`${loc(s.title, lang)} · ${st.label}`} altPath={`programma/${st.id}/`}>
-  <Cover lang={lang} kicker={`${loc(s.title, lang)} · ${loc(p.title, lang)}`} title={st.label} sub={`${t(lang, 'topics.n', { n: ids.length })}${st.age ? ` · ${st.age}` : ''}`}>
+<Base lang={lang} title={`${loc(s.title, lang)} · ${label}`} altPath={`programma/${st.id}/`}>
+  <Cover lang={lang} kicker={`${loc(s.title, lang)} · ${loc(p.title, lang)}`} title={label} sub={`${t(lang, 'topics.n', { n: ids.length })}${st.age ? ` · ${st.age}` : ''}`}>
     <p style="margin-top:22px"><button type="button" class="btn lime" data-save={JSON.stringify(saved)} data-l-saved={t(lang, 'step.saved')}>{t(lang, 'step.mine')}</button></p>
   </Cover>
   <main class="wrap" data-pagefind-ignore>
@@ -21,7 +22,7 @@ const saved = { system: s.id, systemTitle: loc(s.title, lang), step: st.id, labe
     <ol class="items">
       {st.items.map((it) => (
         <li class="item">
-          <div class="item-head">{it.code && <span class="tag ltr">{it.code}</span>} <span>{it.title}</span></div>
+          <div class="item-head">{it.code && <span class="tag ltr">{lang === 'ru' ? it.code : it.code.replace('кл', 'gr')}</span>} {lang === 'ru' ? <span>{it.title}</span> : !it.code && <span>{it.topics.map((id) => loc(topicById.get(id)!.title, lang)).join('; ')}</span>}</div>
           <ul class="toc">
             {it.topics.map((id) => { const x = topicById.get(id)!; return (
               <li><a href={topicUrl(lang, x)}><span>{loc(x.title, lang)}</span><span class="lead"></span><span data-done-for={x.id}></span><span class={`tag ${isReady(x) ? 'ready' : ''}`}>{isReady(x) ? t(lang, 'status.ready') : t(lang, 'status.soon')}</span><span class="arr">→</span></a></li>

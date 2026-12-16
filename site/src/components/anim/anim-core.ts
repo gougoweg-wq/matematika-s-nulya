@@ -22,6 +22,7 @@ export interface Item {
   r?: number; // радиус круга
   d?: string; // контур
   text?: string;
+  to?: [number, number]; // куда показывает маскот (координаты сцены): для объёмного маскота на странице
 }
 
 export interface Frame {
@@ -208,6 +209,8 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     prev.disabled = step === 0;
     reset.disabled = step === 0;
     next.disabled = step === frames.length - 1;
+    // объёмный маскот (mascot3d/stage.ts) слушает шаги: показывает, радуется, дорисовывает
+    root.dispatchEvent(new CustomEvent('an:step', { bubbles: true, detail: { step, items: frames[step].items } }));
   };
   const syncInputs = () => {
     const rg = anim.ranges?.(p) ?? {};
@@ -239,6 +242,8 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     if (root.classList.contains('an-go')) return;
     root.classList.add('an-seen');
     const intro = root.dataset.intro;
+    // если на странице есть объёмный маскот, он сам подлетит, скажет реплику и нарисует кадр (вызовет go)
+    if (!root.dispatchEvent(new CustomEvent('an:seen', { bubbles: true, cancelable: true, detail: { go, intro: intro ?? '', items: () => frames[step].items } }))) return;
     if (!intro || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
     caption.textContent = intro;
     setTimeout(go, 1400);

@@ -7,16 +7,16 @@
     "think": "Маскот RTS думает",
     "oops": "Маскот RTS: упс, попробуем ещё раз",
     "intro": [
-      "А теперь давай покажу!",
-      "Смотри, сейчас нарисую!",
-      "Стоп, это лучше увидеть!",
-      "Дай-ка я покажу на деле!"
+      "А теперь смотри!",
+      "Смотри, нарисую!",
+      "Это лучше увидеть!",
+      "Покажу на деле!"
     ],
     "guide": {
-      "hello": "Привет! Я рядом. Что-то непонятно? Нажми на меня",
-      "half": "Половина пути. Мозг уже прокачался!",
-      "tasks": "Задачи! Ошибаться можно, я никому не скажу",
-      "games": "О, игры. Моё любимое место!",
+      "hello": "Привет! Лечу с тобой. Вопрос? Жми на меня",
+      "half": "Полпути! Мозг прокачан",
+      "tasks": "Задачи! Ошибаться можно",
+      "games": "О, игры! Люблю",
       "done": "Спасибо, что прошёл тему! Теперь можешь поиграть",
       "doneNoGames": "Спасибо, что прошёл тему! Ты космос",
       "toGames": "К играм",
@@ -36,16 +36,16 @@
     "think": "RTS mascot is thinking",
     "oops": "RTS mascot: oops, let us try again",
     "intro": [
-      "Now let me show you!",
+      "Now watch!",
       "Watch, I will draw it!",
-      "Wait, this is better seen!",
-      "Let me show it for real!"
+      "Better to see it!",
+      "Let me show you!"
     ],
     "guide": {
-      "hello": "Hi! I am right here. Stuck? Tap me",
-      "half": "Halfway there. Brain upgraded!",
-      "tasks": "Tasks! Mistakes are fine, I will not tell",
-      "games": "Oh, games. My favorite place!",
+      "hello": "Hi! I fly with you. Question? Tap me",
+      "half": "Halfway! Brain upgraded",
+      "tasks": "Tasks! Mistakes are fine",
+      "games": "Oh, games! Love them",
       "done": "Thanks for finishing the topic! Now you can play",
       "doneNoGames": "Thanks for finishing the topic! You rock",
       "toGames": "To the games",

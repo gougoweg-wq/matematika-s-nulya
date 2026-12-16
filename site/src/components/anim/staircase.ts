@@ -66,6 +66,8 @@ const STAIRS = `<path d="${stairPath()}" fill="url(#an-gst)" stroke="#040725" st
 const STAIRS_SK = `<path d="${stairPath()}" pathLength="1"/>`;
 const CLOUD = '<path d="M-22 6a8 8 0 0 1 2-15.6 11 11 0 0 1 20.6-3.4 9 9 0 0 1 13.4 8.6 6 6 0 0 1-1 10.4Z" fill="#fff" stroke="#d6b6ff" stroke-width="1.5"/>';
 const SUN = '<circle r="15" fill="#ffe27a" stroke="#f2b73f" stroke-width="2"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".6"/>';
+/** Ракета-фишка: шагает по ступенькам вместо плоского маскота, когда на странице летает объёмный (класс m3-on). */
+const ROCKET = '<g class="ms-alt" transform="translate(0 -4)"><path d="M-5-6Q-12-2-10 6L-4 1ZM5-6Q12-2 10 6L4 1Z" fill="#8239ff" stroke="#040725" stroke-width="1.4" stroke-linejoin="round"/><path d="M-3.4 2 0 12 3.4 2Z" fill="#ffb02e" stroke="#040725" stroke-width="1.2" stroke-linejoin="round"/><path d="M0-30Q9-19 6.4 2H-6.4Q-9-19 0-30Z" fill="#fff" stroke="#040725" stroke-width="1.6" stroke-linejoin="round"/><path d="M0-30Q5-24 6.3-18H-6.3Q-5-24 0-30Z" fill="#ff5a6e" stroke="#040725" stroke-width="1.4" stroke-linejoin="round"/><circle cy="-10.5" r="3.4" fill="#bbff2c" stroke="#040725" stroke-width="1.4"/></g>';
 /** Флажок на ступеньке 10: здесь остановка. */
 const FLAG = '<path d="M0 0V-44" stroke="#040725" stroke-width="2.4" stroke-linecap="round"/><path d="M1-44H25L19-36 25-28H1Z" fill="#bbff2c" stroke="#040725" stroke-width="1.8" stroke-linejoin="round"/><text x="11.5" y="-31.5" text-anchor="middle" style="font:700 10px var(--font-head)" fill="#040725">10</text>';
 
@@ -100,7 +102,7 @@ export function build(p: P, S: any): Frame[] {
         return { k: `fs${i + 1}`, kind: 'c', x: X(v), y: TY(v) - 4, r: 4, cls: 'f-ink s-none', o: i + 1 < s ? 1 : 0 };
       }),
       { k: 'nx', kind: 'c', x: X(nx), y: TY(nx) - 12, r: 9, cls: 'f-paper s-violet sw3 dash np', o: s < b ? 0.95 : 0 },
-      { ...man, fx: first ? man.fx : f <= b ? (f % 2 ? 'hop' : 'hop2') : 'jump' },
+      { ...man, html: `<g class="ms-2d">${man.html}</g>${ROCKET}`, fx: first ? man.fx : f <= b ? (f % 2 ? 'hop' : 'hop2') : 'jump' },
       ...sparks('_sp', X(end), TY(end) - 22, 30, 24, last, 5),
       { k: 'tag', kind: 't', x: 210, y: 64, text: on10 ? (kind === 'cross' ? S.stopSvg : S.exactSvg) : '', cls: 't-md t-violet', o: on10 ? 1 : 0, fx: on10 ? 'pop' : '' },
       { k: 'eqb', kind: 'p', x: 210, y: 28, d: roundRect(190, 38, 14), cls: last ? 'card card-res' : 'card', ...drawn(first, 700) },

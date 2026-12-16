@@ -12,7 +12,7 @@ const { lang, topic } = Astro.props;
 </div>
 <style>
   .selfcheck { margin-top: 40px; }
-  .rate { display: flex; gap: 8px; margin-bottom: 14px; }
+  .rate { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .rate button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
   textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; font: inherit; }
 </style>

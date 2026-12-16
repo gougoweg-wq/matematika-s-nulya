@@ -27,9 +27,9 @@ export type Localized = { ru: string; en: string; [k: string]: string };
 export type Topic = {
   id: string; slug: string; grade: number; strand: string; order: number;
   title: Localized; prerequisites: string[]; leads_to: string[]; key: boolean;
-  programs: { system: string; program: string; step: string; label: string }[];
+  programs: { system: string; program: string; step: string; label: string; label_en: string }[];
 };
-export type Step = { id: string; label: string; age: string; items: { code: string; title: string; topics: string[]; match: string }[] };
+export type Step = { id: string; label: string; label_en: string; age: string; items: { code: string; title: string; topics: string[]; match: string }[] };
 export type Program = { id: string; title: Localized; steps: Step[] };
 export type System = { id: string; title: Localized; programs: Program[] };
 
@@ -40,6 +40,8 @@ export const topicBySlug = new Map(topics.map((x) => [x.slug, x]));
 export const grades = [...new Set(topics.map((x) => x.grade))].sort((a, b) => a - b);
 
 export const loc = (v: Localized, lang: Lang) => v[lang] || v.ru;
+/** Подпись ступени на языке страницы (для не-ru берём английскую). */
+export const stepLabel = (st: { label: string; label_en: string }, lang: Lang) => (lang === 'ru' ? st.label : st.label_en);
 export const topicUrl = (lang: Lang, x: Topic) => url(`${lang}/tema/${x.slug}/`);
 
 export function findStep(stepId: string) {
