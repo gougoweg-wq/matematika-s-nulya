@@ -1,0 +1,33 @@
+---
+/* Общая оболочка новых анимаций: SVG первого кадра, подпись шага, кнопки, печатные кадры. */
+import { t, type Lang } from '../../lib/site';
+import './anim-base.css';
+import { fill, printHtml, renderItems, type Frame } from './anim-core';
+
+interface Props {
+  lang: Lang;
+  name: string;
+  params: Record<string, number | string>;
+  strings: Record<string, any>;
+  frames: Frame[];
+  labels: string[];
+  viewBox: string;
+  svgLabel: string;
+}
+const { lang, name, params, strings, frames, labels, viewBox, svgLabel } = Astro.props;
+---
+
+<div class="an" data-an={name} data-params={JSON.stringify(params)} data-strings={JSON.stringify(strings)} tabindex="0" role="group" aria-label={labels[0]}>
+  <div class="an-live">
+    <svg class="an-svg" viewBox={viewBox} dir="ltr" role="img" aria-label={svgLabel} set:html={renderItems(frames[0].items)} />
+    <p class="an-stepno" aria-hidden="true">{fill(strings.stepOf, { n: 1, total: frames.length })}</p>
+    <p class="an-caption" aria-live="polite">{labels[0]}</p>
+    <div class="an-controls">
+      <button type="button" class="btn ghost" data-act="prev" disabled>{t(lang, 'anim.prev')}</button>
+      <button type="button" class="btn" data-act="next">{t(lang, 'anim.next')}</button>
+      <button type="button" class="btn ghost" data-act="reset" disabled>{t(lang, 'anim.reset')}</button>
+    </div>
+    <slot />
+  </div>
+  <div class="anim-print" set:html={printHtml(frames, labels, svgLabel, viewBox)} />
+</div>

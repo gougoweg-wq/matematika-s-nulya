@@ -1,0 +1,24 @@
+{
+  "ru": {
+    "stepOf": "Шаг {n} из {total}",
+    "svgLabel": "Весы с фишками: на левой чаше {a} + {b}, на правой {sum}",
+    "steps": [
+      "Весы. На левой чаше выражение {a} + {b}: фишки двух цветов, {a} и ещё {b}. Правая чаша пока пустая, поэтому левая тяжелее и опустилась",
+      "Кладём на правую чашу {sum} фишек. Теперь на обеих чашах поровну, и весы встали ровно",
+      "Слева {a} + {b}, справа {sum}. Слева столько же, сколько справа, поэтому пишем знак =: {a} + {b} = {sum}",
+      "Уберём с левой чаши одну фишку. Слева стало меньше, левая чаша поднялась, весы наклонились",
+      "Слева теперь {left}, справа {sum}. Поровну уже нет, поэтому знак = писать нельзя. Пишем ≠, это «не равно». Знак = значит «весы стоят ровно»"
+    ]
+  },
+  "en": {
+    "stepOf": "Step {n} of {total}",
+    "svgLabel": "A scale: {a} + {b} counters on the left, {sum} counters on the right",
+    "steps": [
+      "A scale. The left pan holds the expression {a} + {b}: {a} counters and {b} more. The right pan is empty for now, so the left one is heavier and sinks",
+      "We put {sum} counters on the right pan. Now both pans hold the same amount and the scale is level",
+      "Left: {a} + {b}, right: {sum}. The left has the same amount as the right, so we write the sign =: {a} + {b} = {sum}",
+      "Let us take one counter off the left pan. The left has less now, the left pan rises and the scale tips",
+      "The left now has {left}, the right has {sum}. They are not the same, so we cannot write =. We write ≠, which means \"not equal\". The sign = means \"the scale is level\""
+    ]
+  }
+}

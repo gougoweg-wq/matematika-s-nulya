@@ -1,0 +1,51 @@
+/* Общие стили новых анимаций (.an). Цвета только из tokens.css. */
+.an { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px; margin: 24px 0; font-family: var(--font-text); color: var(--text); }
+.an:focus-visible { outline: 3px solid var(--violet-line); outline-offset: 2px; }
+.an .an-svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.an .an-i { transition: transform .7s ease, opacity .5s ease; }
+.an .an-s { transition: fill .5s ease, stroke .5s ease; }
+.an .an-t { text-anchor: middle; font: 600 18px var(--font-text); fill: var(--ink); }
+.an .t-tick { font: 600 17px var(--font-text); }
+.an .t-md { font: 600 20px var(--font-text); }
+.an .t-num { font: 600 22px var(--font-head); }
+.an .t-big { font: 700 40px var(--font-head); }
+.an .t-res { font: 800 26px var(--font-head); fill: var(--anim-result-light); }
+.an .t-ink { fill: var(--ink); }
+.an .t-violet { fill: var(--violet); }
+.an .t-bad { fill: var(--bad); }
+.an .t-muted { fill: var(--muted); }
+.an .f-ink { fill: var(--ink); }
+.an .f-violet { fill: var(--violet); }
+.an .f-soft { fill: var(--violet-soft); }
+.an .f-lav { fill: var(--soft); }
+.an .f-paper { fill: var(--paper); }
+.an .f-none { fill: none; }
+.an .s-ink { stroke: var(--ink); }
+.an .s-violet { stroke: var(--violet); }
+.an .s-lime { stroke: var(--lime); }
+.an .s-none { stroke: none; }
+.an .sw1 { stroke-width: 1.5; }
+.an .sw2 { stroke-width: 2; }
+.an .sw3 { stroke-width: 3; }
+.an .sw4 { stroke-width: 4; }
+.an .sw6 { stroke-width: 6; }
+.an .rr { stroke-linecap: round; stroke-linejoin: round; }
+.an .dash { stroke-dasharray: 5 4; }
+.an .an-stepno { margin: 8px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+.an .an-caption { margin: 4px 0 12px; font: 500 16px/1.4 var(--font-text); min-height: 4.2em; text-align: center; color: var(--text); }
+.an .an-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.an .an-pick { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.an .an-pick label { display: grid; gap: 4px; font-size: 15px; }
+.an .an-pick input[type="range"] { width: 100%; accent-color: var(--violet); }
+.an .an-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.an .anim-print { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .an .an-i, .an .an-s { transition: none; }
+}
+@media print {
+  .an .an-live { display: none; }
+  .an .anim-print { display: flex; flex-wrap: wrap; gap: 12px; }
+  .an .an-print-frame { margin: 0; width: calc(50% - 6px); break-inside: avoid; }
+  .an .an-print-frame figcaption { font-size: 13px; text-align: center; }
+  .an .an-i, .an .an-s { transition: none; }
+}

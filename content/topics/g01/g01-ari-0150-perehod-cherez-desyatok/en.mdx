@@ -74,6 +74,10 @@ Now take 3 more sticks and put them to one side. They are loose, not in a bundle
 
 That is how the number 13 is built. It is written with two <Term id="cifra">digits</Term>: 1 and 3. The left digit tells how many bundles of ten. The right digit tells how many loose sticks. One ten and three ones: digits 1 and 3, the number 13.
 
+Press "Next" and watch the scattered sticks turn into a bundle, and then into a number.
+
+<TenBundle lang="en" units={3} />
+
 Now the same thing as a picture. A frame of 10 squares is called a <Term id="desyatiramka">ten frame</Term>. You put one <Term id="fishka">counter</Term> in each square. When all 10 squares are filled, the frame is full. A full frame is one ten, just drawn. A ten likes to be full: then it is easy to work with.
 
 Here is 13: a full frame and 3 more counters next to it.
@@ -117,6 +121,10 @@ Imagine you have 5 buttons. Put them into two piles. One pile has 2 buttons, the
 
 This is called <Term id="razlozhit">splitting a number into parts</Term>. We write it $5 = 2 + 3$. It means: five buttons are the same amount as 2 buttons and 3 more buttons. The sign <Term id="ravno">equals</Term> here means "the same amount": both sides have the same number of buttons.
 
+Press "Next" and watch: the counters move into two piles and back, and there are still the same number of them.
+
+<SplitNumber lang="en" n={5} a={2} />
+
 You can split 5 in other ways too: $5 = 1 + 4$ or $5 = 3 + 2$. Any two parts that make 5 together. Such parts are called a <Term id="sostav-chisla">number bond</Term>.
 
 How do you check that a split is right? Add the parts. If you get the number you started with, it is right. $2 + 3 = 5$, so it is right. But $2 + 4 = 6$ is not five, so 5 cannot be split like that.
@@ -130,6 +138,10 @@ Now <Term id="para-do-10">pairs that make 10</Term>. These are two numbers that 
 - 5 and 5
 
 How do you find the pair for any number without remembering? Show 10 fingers and fold down as many as the number says. The fingers that are still up are the pair. For example for 7: fold down 7 and 3 are left. So the pair for 7 is 3.
+
+Press "Next" and watch it on the fingers. You can pick another number with the slider.
+
+<FingerPairs lang="en" k={7} interactive />
 
 This is called <Term id="dopolnit-do-10">making a number up to 10</Term>: finding how many more it needs. Our whole trick is built on this question: "How many more to reach ten?"
 
@@ -163,7 +175,15 @@ Imagine a staircase. The steps have numbers on them: 1, 2, 3 and on upwards. Ste
 
 You stand on step 8 and want to climb 5 steps. You go: 9, 10 (stop at ten), 11, 12, 13. You end up on 13. You went past step 10 and kept going. That is <Term id="perekhod">crossing ten</Term>: a path where you go past the number 10.
 
+Press "Next" and watch the little figure walk up the steps and stop at the ten.
+
+<Staircase lang="en" a={8} b={5} />
+
 Compare with $8 + 1$. You go one step from 8: 9. You did not even reach ten. No crossing. And with $8 + 2$ there is no crossing either: you arrive exactly at 10 and stop. There is a crossing when you reach 10 and keep going: $8 + 3$, $8 + 4$, $8 + 5$ and so on.
+
+Here is $8 + 2$: the figure arrives exactly at 10 and stops. Press "Next" and compare with the previous picture.
+
+<Staircase lang="en" a={8} b={2} />
 
 It is the same going down. You stand on 13 and want to go down 5 steps. You go: 12, 11, 10 (stop), 9, 8. You went past ten downwards, which is crossing ten too.
 
@@ -204,6 +224,10 @@ You solved $8 + 5$ without counting all 13 buttons one by one. Notice that there
 <MakeTen lang="en" a={8} b={5} />
 
 **Step 3. Numbers.** Now write down what you did with your hands. The sign <Term id="plyus">plus</Term> means "put more" and the sign <Term id="ravno">equals</Term> means "the same amount". The line reads like a story: "8 and 5 more is the same amount as 13".
+
+Why exactly "equals"? Press "Next" and watch the scale: while both pans hold the same amount, the scale stays level, and then we may write =.
+
+<EqualScales lang="en" a={8} b={5} />
 
 $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
 

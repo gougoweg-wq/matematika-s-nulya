@@ -20,5 +20,10 @@
 | Задачи темы | `<Tasks lang="ru" topic="<id>" set="we-do|you-do|bank" />` |
 | Тренажёр | `<Trainer lang="ru" gen="add-sub-bridge-10" />` |
 | Анимация десятирамок | `<MakeTen lang="ru" a={8} b={5} />`, `op="-"`, `interactive` |
+| Анимация «Фишки не пропадают» (n = a + b) | `<SplitNumber lang="ru" n={5} a={2} />` |
+| Анимация «Переход через десяток» (лестница 0 до 20) | `<Staircase lang="ru" a={8} b={5} />`, `op="-"` |
+| Анимация «Связка палочек» (десяток и единицы) | `<TenBundle lang="ru" units={3} />` |
+| Анимация «Пары до 10 на пальцах» | `<FingerPairs lang="ru" k={7} />`, `interactive` |
+| Анимация «Равно как весы» | `<EqualScales lang="ru" a={8} b={5} />` |
 
 Коды систем в `Method`: ru, uk, cambridge, ib, us, il, lv, de, es.

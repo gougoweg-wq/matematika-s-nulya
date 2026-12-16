@@ -1,0 +1,34 @@
+{
+  "ru": {
+    "stepOf": "Шаг {n} из {total}",
+    "hint": "Выбери число, и пальцы покажут его пару до 10.",
+    "pickLabel": "Число",
+    "folded": "загнуто",
+    "left": "осталось",
+    "forms": { "finger": ["палец", "пальца", "пальцев"] },
+    "svgLabel": "Две ладони, десять пальцев: загнуто {k}, осталось {p}, вместе 10",
+    "steps": [
+      "Вот все 10 пальцев, две ладони. Найдём пару для числа {k}: сколько не хватает, чтобы набрать 10?",
+      "Загибаем {k} {kFingers}. Именно столько, сколько в числе: это наше {k}",
+      "Посчитаем загнутые: 1, 2, и так до {k}. Загнуто {k}",
+      "Теперь считаем те, что торчат: 1, 2, и так до {p}. Осталось {p} {pFingers}. Это и есть пара для {k}",
+      "Каждый палец или загнут, или торчит, третьего не бывает. Поэтому загнутые и торчащие вместе дают все 10: {k} + {p} = 10. Значит пара для {k} это 10 − {k} = {p}"
+    ]
+  },
+  "en": {
+    "stepOf": "Step {n} of {total}",
+    "hint": "Pick a number and the fingers show its pair to 10.",
+    "pickLabel": "Number",
+    "folded": "folded",
+    "left": "left",
+    "forms": { "finger": ["finger", "fingers"] },
+    "svgLabel": "Two hands, ten fingers: {k} folded, {p} left, 10 together",
+    "steps": [
+      "Here are all 10 fingers, two hands. Let us find the pair for {k}: how many more do we need to make 10?",
+      "We fold {k} {kFingers}. Exactly as many as the number says: that is our {k}",
+      "Let us count the folded ones: 1, 2, and so on up to {k}. Folded: {k}",
+      "Now we count the ones still up: 1, 2, and so on up to {p}. {p} {pFingers} left. That is the pair for {k}",
+      "Every finger is either folded or up, there is no third way. So the folded and the up ones together make all 10: {k} + {p} = 10. So the pair for {k} is 10 − {k} = {p}"
+    ]
+  }
+}

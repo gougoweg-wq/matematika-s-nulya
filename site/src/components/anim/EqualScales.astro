@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../../lib/site';
+import i18n from './equal-scales.i18n.json';
+import AnimShell from './AnimShell.astro';
+import { VIEWBOX, build, isValid, labels, vars } from './equal-scales';
+import { fill } from './anim-core';
+
+interface Props { lang: Lang; a?: number; b?: number }
+const { lang, a = 8, b = 5 } = Astro.props;
+const p = { a, b };
+if (!isValid(p)) throw new Error(`EqualScales: a=${a}, b=${b} (a от 1 до 9, b от 2 до 9)`);
+const key = lang === 'en' ? 'en' : 'ru';
+const S = { ...i18n[key], lang: key };
+const frames = build(p);
+---
+
+<AnimShell lang={lang} name="equal-scales" params={p} strings={S} frames={frames} labels={labels(p, S)} viewBox={VIEWBOX} svgLabel={fill(S.svgLabel, vars(p))} />
+
+<script>
+  import { initAll } from './equal-scales';
+  initAll();
+</script>

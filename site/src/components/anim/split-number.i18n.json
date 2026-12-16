@@ -1,0 +1,32 @@
+{
+  "ru": {
+    "stepOf": "Шаг {n} из {total}",
+    "was": "Было",
+    "now": "стало",
+    "same": "столько же",
+    "forms": { "chip": ["фишка", "фишки", "фишек"] },
+    "svgLabel": "{n} {nChips} в одной кучке разъезжаются на две кучки: {a} и {b}, а потом съезжаются обратно",
+    "steps": [
+      "Вот {n} {nChips} в одной кучке. Запомни: было {n}",
+      "Разложили на две кучки: в одной {a}, в другой {b}. Мы ничего не добавили и не забрали, просто разложили по двум местам",
+      "Над кучками пишем {a} + {b}. Это запись того, что мы сделали: {a} в одной кучке и ещё {b} в другой",
+      "Сдвинули кучки обратно. Фишки те же самые, никто не убежал и никто не прибежал",
+      "Было {n}, стало {n}: столько же. Поэтому можно написать {n} = {a} + {b}. Знак = говорит: «слева столько же, сколько справа»"
+    ]
+  },
+  "en": {
+    "stepOf": "Step {n} of {total}",
+    "was": "Was",
+    "now": "now",
+    "same": "the same amount",
+    "forms": { "chip": ["counter", "counters"] },
+    "svgLabel": "{n} {nChips} in one pile move apart into two piles, {a} and {b}, and then move back together",
+    "steps": [
+      "Here are {n} {nChips} in one pile. Remember: there were {n}",
+      "We split them into two piles: {a} in one, {b} in the other. We did not add or take away anything, we only put them in two places",
+      "Above the piles we write {a} + {b}. It records what we did: {a} in one pile and {b} more in the other",
+      "We pushed the piles back together. The counters are the same ones, none ran away and none ran in",
+      "Was {n}, now {n}: the same amount. So we can write {n} = {a} + {b}. The sign = says: \"the left side has the same amount as the right side\""
+    ]
+  }
+}

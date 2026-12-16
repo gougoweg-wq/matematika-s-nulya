@@ -5,13 +5,18 @@ import SelfCheck from './SelfCheck.astro';
 import Tasks from './Tasks.astro';
 import Trainer from './Trainer.astro';
 import MakeTen from './anim/MakeTen.astro';
+import SplitNumber from './anim/SplitNumber.astro';
+import Staircase from './anim/Staircase.astro';
+import TenBundle from './anim/TenBundle.astro';
+import FingerPairs from './anim/FingerPairs.astro';
+import EqualScales from './anim/EqualScales.astro';
 import * as theoryComponents from './theory/index';
 import { t, url, loc, systems, topicById, topicUrl, type Lang, type Topic } from '../lib/site';
 import { theoryFor, teacherFor, isReady } from '../lib/content';
 
 interface Props { lang: Lang; x: Topic; print?: boolean }
 const { lang, x, print = false } = Astro.props;
-const components = { ...theoryComponents, Tasks, Trainer, MakeTen };
+const components = { ...theoryComponents, Tasks, Trainer, MakeTen, SplitNumber, Staircase, TenBundle, FingerPairs, EqualScales };
 
 const th = theoryFor(x, lang);
 const mod = th ? await th.load() : null;

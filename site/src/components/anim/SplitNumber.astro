@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../../lib/site';
+import i18n from './split-number.i18n.json';
+import AnimShell from './AnimShell.astro';
+import { VIEWBOX, build, isValid, labels, vars } from './split-number';
+import { fill } from './anim-core';
+
+interface Props { lang: Lang; n?: number; a?: number }
+const { lang, n = 5, a = 2 } = Astro.props;
+const p = { n, a };
+if (!isValid(p)) throw new Error(`SplitNumber: недопустимо n=${n}, a=${a} (n от 2 до 10, a от 1 до n - 1)`);
+const key = lang === 'en' ? 'en' : 'ru';
+const S = { ...i18n[key], lang: key };
+const frames = build(p, S);
+---
+
+<AnimShell lang={lang} name="split-number" params={p} strings={S} frames={frames} labels={labels(p, S)} viewBox={VIEWBOX} svgLabel={fill(S.svgLabel, vars(p, S))} />
+
+<script>
+  import { initAll } from './split-number';
+  initAll();
+</script>
