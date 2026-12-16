@@ -1,4 +1,4 @@
-# Карта тем ядра, исходник (черновик v0, 16.12.2026).
+# Карта тем ядра, исходник (черновик v2, 16.12.2026).
 # Формат строки: strand | slug | название ru | title en | доп. пререквизиты (slug через запятую) | флаги
 # Порядок строк внутри класса = порядок изучения.
 # Пререквизит по умолчанию: предыдущая тема той же ветки (strand). Флаг "noauto" отключает его.
@@ -26,6 +26,7 @@ ari | slozhenie-vychitanie-20-bez-perehoda | Сложение и вычитан�
 ari | perehod-cherez-desyatok | Сложение и вычитание с переходом через десяток | Adding and subtracting across ten | | key
 wrd | zadachi-bolshe-menshe-na | Задачи «больше на» и «меньше на» | Word problems: how many more, how many fewer | perehod-cherez-desyatok |
 mea | massa-obem-kg-l | Масса и вместимость: килограмм и литр | Mass and capacity: kilograms and litres | |
+mea | ocenka-velichin | Оценка величин на глаз и по опорным значениям | Estimating measures using benchmarks | | noauto
 mea | chasy-celyy-chas | Часы: целый час и половина | Telling time: o'clock and half past | |
 log | algoritmy-instrukcii | Алгоритмы: пошаговые инструкции | Algorithms: step-by-step instructions | | noauto
 mea | dengi-monety | Деньги: монеты и купюры | Money: coins and notes | |
@@ -44,6 +45,7 @@ alg | prostye-uravneniya | Найди неизвестное: □ + 5 = 12 | Mis
 mea | metr-detsimetr-millimetr | Метр, дециметр, миллиметр | Metres, decimetres, millimetres | dlina-santimetr |
 geo | ugol-pryamoy-ugol | Угол и прямой угол | Angles and right angles | |
 geo | pryamougolnik-kvadrat | Прямоугольник и квадрат: свойства | Rectangles and squares: properties | |
+geo | parketty-bordyury | Паркеты и бордюры: узоры из фигур | Tessellations and frieze patterns | figury,zakonomernosti | noauto
 geo | perimetr | Периметр | Perimeter | metr-detsimetr-millimetr |
 mea | vremya-chas-minuta | Время: часы и минуты | Time: hours and minutes | chasy-celyy-chas |
 ari | smysl-umnozheniya | Умножение: сумма одинаковых слагаемых | Multiplication as repeated addition | slozhenie-vychitanie-100-ustno | key
@@ -194,6 +196,7 @@ dat | mediana-moda-razmah | Медиана, мода, размах | Median, mod
 dat | grafy | Графы: вершины, рёбра, пути | Graphs: vertices, edges, paths | perebor-variantov |
 dat | chastota-veroyatnost | Случайные события, частота и вероятность | Chance, relative frequency and probability | |
 dat | veroyatnost-chastota-7 | Теоретическая и экспериментальная вероятность | Theoretical and experimental probability | veroyatnost-shkala |
+dat | simulyaciya-sluchaynyh-opytov | Моделирование случайных опытов | Simulating random experiments | veroyatnost-chastota-7 | noauto
 
 ## 8
 num | standartnyy-vid | Стандартный вид числа | Standard form (scientific notation) | stepen-naturalnaya |
@@ -245,6 +248,7 @@ dat | uslovnaya-veroyatnost | Условная вероятность | Conditio
 
 ## 9
 fun | kvadratichnaya-funkciya | Квадратичная функция и парабола | Quadratic functions and parabolas | parabola-x2,kvadratnye-uravneniya | key
+fun | ekstremum-bez-proizvodnoy | Наибольшее и наименьшее значение через параболу | Maximum and minimum problems with quadratics | |
 fun | preobrazovaniya-grafikov | Сдвиги и растяжения графиков | Transformations of graphs | |
 fun | raspoznavanie-grafikov | Узнаём графики: кубический, обратный, показательный | Recognising graphs: cubic, reciprocal, exponential | obratnaya-proporcionalnost |
 fun | kusochnye-funkcii | Кусочные функции | Piecewise functions | |
@@ -282,7 +286,10 @@ dat | rasseyanie-korrelyaciya | Диаграммы рассеяния и кор�
 ## 10
 num | deystvitelnye-chisla-10 | Действительные числа, множества и интервалы | Real numbers, sets and interval notation | irracionalnye-chisla,mnozhestva |
 alg | dokazatelstva-algebra | Доказательства в алгебре | Algebraic proof | fsu |
+log | neobhodimye-dostatochnye-usloviya | Необходимые и достаточные условия, доказательство от противного | Necessary and sufficient conditions, proof by contradiction | dokazatelstva-algebra | noauto
+log | princip-dirihle-vklyucheniya-isklyucheniya | Принцип Дирихле и формула включений-исключений | The pigeonhole principle and inclusion-exclusion | kombinatorika,mnozhestva | noauto
 alg | mnogochleny-delenie | Многочлены: деление, теорема Безу | Polynomial division and the factor theorem | uravneniya-vysshih-stepeney |
+fun | grafiki-mnogochlenov | Многочлены как функции: графики и поведение на краях | Polynomial functions: graphs and end behaviour | uravneniya-vysshih-stepeney | noauto
 alg | binom-nyutona | Бином Ньютона | The binomial theorem | kombinatorika |
 alg | koren-n-stepeni | Корень n-й степени | nth roots | preobrazovanie-korney |
 alg | stepen-racionalnaya | Степень с рациональным показателем | Fractional indices | stepen-celaya |
@@ -295,6 +302,7 @@ alg | pokazatelnye-uravneniya | Показательные уравнения и
 alg | logarifmy | Логарифм и его свойства | Logarithms and their laws | | key
 fun | logarifmicheskaya-funkciya | Логарифмическая функция | Logarithmic functions | logarifmy |
 alg | logarifmicheskie-uravneniya | Логарифмические уравнения и неравенства | Logarithmic equations and inequalities | logarifmicheskaya-funkciya |
+alg | chislo-e-natur-logarifm | Число e и натуральный логарифм | The number e and natural logarithms | pokazatelnaya-funkciya |
 alg | iteraciya | Итерации и приближённые корни | Iteration and approximate solutions | uravneniya-vysshih-stepeney |
 geo | radiannaya-mera | Радианная мера угла | Radian measure | dlina-dugi-sektor |
 geo | trigonometricheskaya-okruzhnost | Тригонометрическая окружность | The unit circle | trigonometriya-0-180 | key
@@ -312,6 +320,7 @@ geo | secheniya | Сечения многогранников | Cross-sections o
 geo | simmetriya-v-prostranstve | Симметрия в пространстве | Symmetry in space | simmetriya-centralnaya |
 dat | binomialnoe-raspredelenie | Биномиальное распределение | The binomial distribution | binom-nyutona |
 dat | formula-polnoy-veroyatnosti | Формула полной вероятности | The law of total probability | uslovnaya-veroyatnost | noauto
+dat | nezavisimost-sobytiy | Независимость событий | Independent events | uslovnaya-veroyatnost | noauto
 dat | planirovanie-issledovaniy | Планирование исследования: выборка, эксперимент, наблюдение | Designing studies: samples, experiments, observational studies | sbor-dannyh-vyborki | noauto
 
 ## 11
@@ -335,11 +344,14 @@ cal | kinematika-proizvodnaya | Скорость и ускорение чере�
 cal | pervoobraznaya | Первообразная, неопределённый интеграл | Antiderivatives and indefinite integrals | | key
 cal | opredelennyy-integral | Определённый интеграл и площадь | Definite integrals and area | |
 geo | vektory-prostranstvo | Координаты и векторы в пространстве | Coordinates and vectors in 3D | koordinaty-vektora,aksiomy-stereometrii |
+geo | vektornoe-proizvedenie | Векторное произведение, базис, линейная зависимость | Vector product, basis, linear dependence | |
 geo | tela-vrashcheniya | Тела вращения: сечения и площади поверхностей | Solids of revolution: cross-sections and surface area | cilindr-konus-shar,mnogogranniki | 
 geo | obemy-mnogogrannikov | Объёмы призмы и пирамиды | Volumes of prisms and pyramids | mnogogranniki |
 dat | normalnoe-raspredelenie | Нормальное распределение | The normal distribution | matozhidanie-dispersiya |
 dat | regressiya | Линейная регрессия, коэффициент корреляции | Linear regression and correlation coefficient | rasseyanie-korrelyaciya |
 dat | zakon-bolshih-chisel | Закон больших чисел | The law of large numbers | |
+dat | aksiomy-veroyatnosti | Аксиомы вероятности | Axioms of probability | nezavisimost-sobytiy | noauto
+alg | reshenie-sistem-gauss-rang | Системы линейных уравнений: метод Гаусса, ранг | Linear systems: Gaussian elimination and rank | sistemy-lineynyh | noauto
 fun | matematicheskoe-modelirovanie | Моделирование функциями | Modelling with functions | regressiya |
 mec | kinematika-suvat | Движение с постоянным ускорением | Constant acceleration (suvat) | skorost-vremya-rasstoyanie | noauto
 mec | sily-nyuton | Силы и законы Ньютона | Forces and Newton's laws | vektory |
@@ -368,6 +380,7 @@ geo | pryamye-ploskosti-vektory | Прямые и плоскости в вект
 geo | konicheskie-secheniya | Конические сечения: эллипс, гипербола | Conic sections | metod-koordinat |
 geo | polyarnye-koordinaty | Полярные координаты | Polar coordinates | trigonometricheskaya-okruzhnost |
 geo | diagrammy-voronogo | Диаграммы Вороного | Voronoi diagrams | metod-koordinat |
+geo | metody-proecirovaniya | Методы проецирования (начертательная геометрия) | Projection methods (descriptive geometry) | vektory-prostranstvo | noauto
 dat | teoriya-grafov | Теория графов: деревья, кратчайшие пути | Graph theory: trees and shortest paths | grafy |
 dat | diskretnaya-optimizaciya | Дискретная оптимизация: потоки в сетях, теория игр | Decision maths: network flows, game theory | lineynoe-programmirovanie |
 dat | formula-bayesa | Формула Байеса | Bayes' theorem | uslovnaya-veroyatnost |

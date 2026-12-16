@@ -338,7 +338,7 @@ us_hs,Algebra 2,16-17,A-SSE.1,"Структура выражения: степе
 us_hs,Algebra 2,16-17,A-SSE.2,Структура выражения: многочлены и рациональные выражения,razlozhenie-na-mnozhiteli;algebraicheskie-drobi,part,,,,,
 us_hs,Algebra 2,16-17,A-SSE.4,Формула суммы геометрической прогрессии,geometricheskaya-progressiya,exact,,,,,
 us_hs,Algebra 2,16-17,A-APR.2,Теорема Безу: остаток и корни многочлена,mnogochleny-delenie,exact,,,,,
-us_hs,Algebra 2,16-17,A-APR.3,Нули многочлена и эскиз графика,mnogochleny-delenie,part,,,,,
+us_hs,Algebra 2,16-17,A-APR.3,Нули многочлена и эскиз графика,mnogochleny-delenie;grafiki-mnogochlenov,part,,,,,
 us_hs,Algebra 2,16-17,A-APR.4,Тождества для многочленов,fsu;mnogochleny-delenie,part,,,,,
 us_hs,Algebra 2,16-17,A-APR.5,Биномиальная теорема (+),binom-nyutona,exact,,,,,
 us_hs,Algebra 2,16-17,A-APR.6,Деление многочленов и рациональные выражения,mnogochleny-delenie;deystviya-algebraicheskie-drobi,part,,,,,

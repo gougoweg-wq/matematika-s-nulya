@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SYSTEMS = ["ru", "uz", "uk", "cambridge", "ib", "us"]
+SYSTEMS = ["ru", "uk", "cambridge", "ib", "us", "il", "lv", "de", "es"]
 
 # Предложенные агентами новые slug -> slug в карте ядра v1
 ALIAS = {

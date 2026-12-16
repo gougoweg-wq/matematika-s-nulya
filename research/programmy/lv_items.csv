@@ -1,0 +1,430 @@
+program,grade_label,age,strand,code,topic_ru,topic_en,source_url
+lv,1 кл.,7-8,number,T1.1.1,"Количество, счёт, число и его изображение, цифры","Counting, number and its representation, digits",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,number,T1.1.2,Ряды предметов и чисел,Sequences of objects and numbers,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,geometry,T1.1.2,Положение предметов и направления на плоскости и в пространстве,Position and direction in plane and space,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,geometry,T1.1.3,"Фигуры (линия, многоугольник, круг): описание, сравнение, группировка","Shapes (line, polygon, circle): describe, compare, group",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,number,T1.2.1,"Состав числа, его изображение и запись","Number composition, visualising and writing",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,arithmetic,T1.2.2,Сложение и вычитание в пределах 10,Addition and subtraction within 10,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,data_probability,T1.2.3,Таблица для записи данных,Table for recording data,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,measures,T1.3.1,"Определение, сравнение и вычисление длин","Measuring, comparing and calculating lengths",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,geometry,T1.3.2,Симметричные фигуры,Symmetric figures,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,number,T1.4.1,"Числа 10-100: десятичный состав, чтение, запись","Numbers 10-100: decimal composition, reading, writing",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,number,T1.4.2,"Сравнение чисел, числовые ряды до 100","Comparing numbers, sequences up to 100",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,measures,T1.4.3,Измерение длины в см и сравнение,Measuring length in cm and comparing,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,arithmetic,T1.5.1,Прибавление однозначного числа к двузначному в пределах 20,Adding a single-digit number to a two-digit number within 20,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,arithmetic,T1.5.2,Сложение однозначных чисел с переходом через 10,Adding single-digit numbers with carry over 10,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,arithmetic,T1.5.3,Вычитание в пределах 20,Subtraction within 20,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,word_problems,T1.6.1,"Сравнение двух величин: «на столько больше / меньше», в пределах 20","Comparing two quantities: ""more by / less by"", within 20",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,word_problems,T1.6.2,Бытовые задачи на сложение и вычитание в пределах 20,Everyday addition/subtraction problems within 20,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,measures,T1.7.1,Деньги: евро и центы,Money: euro and cents,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,measures,T1.7.2,"Измерение длины: см, дм, м","Length: cm, dm, m",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,measures,T1.7.3,Измерение и счёт времени,Measuring and counting time,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,arithmetic,T1.7.4,Сложение и вычитание в пределах 100 в бытовых ситуациях,Addition and subtraction within 100 in everyday situations,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,1 кл.,7-8,geometry,T1.8,Как описывают и строят фигуры,Describing and building figures,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,logic,T2.1,Как группируют объекты: общие и различающиеся признаки,Grouping objects by shared and distinct properties,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,measures,T2.2,"Как определяют длины: см, дм, м, мм",Determining lengths,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,arithmetic,T2.3.1,"Сложение и вычитание в пределах 20, бытовые ситуации",Add/subtract within 20 in everyday situations,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,arithmetic,T2.3.2,Сложение и вычитание двузначных чисел в пределах 100,Add/subtract two-digit numbers within 100,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,measures,T2.4,Как расчёты времени помогают планировать,Time calculations,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,algebra,T2.5,Как возникает выражение,Forming numerical expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,geometry,T2.6,Как создают и характеризуют фигуры,Building and describing shapes,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,arithmetic,T2.7,Что значит умножать и делить на 2,Multiplying and dividing by 2,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,arithmetic,T2.8.1,Умножение и деление на 3 и 4,Multiplying and dividing by 3 and 4,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,arithmetic,T2.8.2,"Умножение и деление на 5, в пределах 50","Multiplying and dividing by 5, within 50",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,2 кл.,8-9,number,SR 3.1.5,Чётные и нечётные числа (группировка чисел по признаку),Even and odd numbers (grouping numbers),https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,2 кл.,8-9,algebra,SR 4.3.1,"Неизвестное число в равенстве, обозначенное символом",Unknown number in an equation shown by a symbol,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,2 кл.,8-9,arithmetic,SR 3.2.1,Свойства действий: перестановка слагаемых,Properties of operations: swapping addends,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,2 кл.,8-9,data_probability,SR 5.1.3,Столбчатые диаграммы и пиктограммы,Bar charts and pictograms,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,2 кл.,8-9,logic,SR 2.3.1,Верно или неверно: проверка утверждения с объяснением,True or false statements,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл.,9-10,arithmetic,T3.1.1,Таблица умножения и деления на 6-10,Multiplication and division tables 6-10,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,arithmetic,T3.1.2,Умножение и деление двузначных чисел,Multiplying and dividing two-digit numbers,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,arithmetic,T3.2.1,"Повторение действий в пределах 100, самопроверка",Revising operations within 100,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,arithmetic,T3.2.2,Числовые выражения,Numerical expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,measures,T3.2.3,"Периметр прямоугольника, формулы","Perimeter of a rectangle, formulas",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.3.1,Трёхзначные и четырёхзначные числа,Three- and four-digit numbers,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,arithmetic,T3.3.2,"Умножение и деление на 10, 100 и на круглые десятки","Multiplying and dividing by 10, 100",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,geometry,T3.3.3,План помещения,Floor plan,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.4.1,Деление на равные части: целое и часть,Equal parts: whole and part,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.4.2,"Запись дроби, сложение дробей, дроби на числовой прямой","Writing fractions, adding, number line",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.4.3,Сравнение дробей,Comparing fractions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.4.4,Десятые доли в виде десятичной дроби,Tenths as decimals,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,number,T3.4.5,Часть от числа,Part of a number,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,measures,T3.5,"Величины, характеризующие фигуру",Quantities describing a figure,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,arithmetic,T3.6,Сложение и вычитание трёхзначных чисел,Add/subtract three-digit numbers,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,geometry,T3.7.1,Объёмные фигуры,Solids,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл.,9-10,geometry,T3.7.2,"Развёртки, вид фигуры с разных сторон","Nets, views from different sides",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.1.1,Повторение: числа до 1000,Revision: numbers up to 1000,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.1.2,Четырёхзначные числа: сложение и вычитание,Four-digit numbers: add/subtract,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.2.1,Умножение двузначного и трёхзначного числа на однозначное,Multiplying by a single-digit number,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.2.2,Деление двузначного и трёхзначного числа на однозначное,Dividing by a single-digit number,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,geometry,T4.3.1,Параллельные и перпендикулярные прямые,Parallel and perpendicular lines,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,geometry,T4.3.2,"Углы в многоугольниках, определение угла","Angles in polygons, defining an angle",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,measures,T4.3.3,Величина угла и её измерение транспортиром,Measuring angles,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,geometry,T4.3.4,Построение фигур с заданным углом,Drawing figures with given angle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.4.1,Умножение многозначного числа на двузначное,Multiplying by a two-digit number,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,arithmetic,T4.4.2,Деление многозначного числа на двузначное,Dividing by a two-digit number,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,number,T4.5.1,Дроби и их место на числовой прямой,Fractions on the number line,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,number,T4.5.2,Сравнение дробей,Comparing fractions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,number,T4.5.3,Сложение и вычитание дробей с одинаковыми знаменателями,Adding/subtracting like fractions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,number,T4.5.4,Дробь как произведение числителя и доли,Fraction as numerator times unit fraction,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,number,T4.6,"Часть от целого: целое видимое, невидимое, значение величины","Part of a whole, three kinds of whole",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,measures,T4.7,Площадь различных фигур,Area of figures,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,word_problems,T4.8.1,"Количество, плата, цена","Quantity, payment, price",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,4 кл.,10-11,word_problems,T4.8.2,"Время, путь, скорость","Time, distance, speed",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,5 кл.,11-12,number,T5.1.1,Запись натуральных чисел в десятичной системе,Natural numbers in the decimal system,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.1.2,Другие системы записи натуральных чисел (римские цифры),"Other number systems, Roman numerals",https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.1.3,Округление натуральных чисел,Rounding natural numbers,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,arithmetic,T5.1.4,Применение сложения и вычитания в новых ситуациях,Applying addition and subtraction in new situations,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,algebra,T5.1.5,Связи между компонентами сумм и разностей,Relations between terms of sums and differences,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,arithmetic,T5.2.1,Приёмы и свойства умножения и деления,Multiplication and division methods and properties,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.2.2,"Разложение на множители, простые и составные числа","Factorisation, primes and composites",https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.2.3,Возведение в степень,Powers,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.3.1,"Основное свойство дроби, сокращение и расширение",Fundamental property of fractions,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.3.2,Деление дроби на целое число и целого на дробь,Dividing a fraction by an integer and an integer by a fraction,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.3.3,Сравнение дробей,Comparing fractions,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.3.4,Сложение и вычитание дробей с разными знаменателями,Adding fractions with unlike denominators,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.4.1,Числовое значение части и целого,Numerical value of part and whole,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.4.2,Дробь как запись деления,Fraction as division,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.5.1,Смешанные числа,Mixed numbers,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.5.2,Сложение и вычитание смешанных чисел (в том числе с разными знаменателями),Add/subtract mixed numbers,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,geometry,T5.6.1,Угол как сумма или разность углов,Angle as sum or difference of angles,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,geometry,T5.6.2,Окружность и её длина,Circle and circumference,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,geometry,T5.6.3,"Свойства и величины многоугольников, площадь комбинированных фигур",Polygons and combined figures,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,geometry,T5.6.4,Сумма углов треугольника и четырёхугольника,Angle sum of triangle and quadrilateral,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.7.1,"Десятичные дроби на числовой прямой, сравнение",Decimals: number line and comparison,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,arithmetic,T5.7.2,Сложение и вычитание десятичных дробей,Add/subtract decimals,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,number,T5.7.3,Проценты,Percentages,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,word_problems,T5.7.4,Задачи на проценты,Percentage problems,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,data_probability,T5.7.5,Секторная диаграмма,Pie chart,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,data_probability,T5.7.6,Среднее арифметическое,Arithmetic mean,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,functions,T5.8.1,Координаты точки на плоскости,Coordinates of a point,https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,5 кл.,11-12,functions,T5.8.2,"График движения, сравнение данных","Motion graph, comparing data",https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf
+lv,6 кл.,12-13,number,T6.1.1,"Отношение чисел, деление целого в заданном отношении","Ratio, dividing a whole in a given ratio",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,algebra,T6.1.2,"Пропорциональные величины, пропорция","Proportional quantities, proportion",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,measures,T6.1.3,Масштаб,Scale,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,number,T6.2,"Умножение и деление обыкновенных дробей, обратные числа","Multiplying and dividing fractions, reciprocals",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,arithmetic,T6.3,Умножение и деление десятичных дробей,Multiplying and dividing decimals,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,geometry,T6.4.1,"Телесные фигуры, поверхность прямоугольного параллелепипеда","Solids, surface area of cuboid",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,measures,T6.4.2,Объём; комбинированные фигуры,"Volume, combined figures",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,word_problems,T6.5,Проценты в бытовых ситуациях: число как процент другого,Percentages in everyday contexts,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,number,T6.6.1,"Противоположные числа, положительные и отрицательные, числовая прямая","Opposites, positive and negative numbers",https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,number,T6.6.2,Сравнение рациональных чисел,Comparing rational numbers,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,functions,T6.6.3,"Координатная плоскость, рисунки по координатам",Coordinate plane,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,geometry,T6.6.4,Симметрия в координатной плоскости,Symmetry in the coordinate plane,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,arithmetic,T6.7.1,Сложение и вычитание целых чисел,Adding/subtracting integers,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,arithmetic,T6.7.2,Сложение и вычитание положительных и отрицательных дробей,Adding/subtracting signed fractions,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,algebra,T6.7.3,Неизвестный член действия,Unknown term,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,arithmetic,T6.8.1,"Умножение и деление положительных и отрицательных чисел, знак произведения",Multiplying/dividing signed numbers,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,arithmetic,T6.8.2,Порядок действий и возведение в степень с рациональными числами,Order of operations and powers with rationals,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,6 кл.,12-13,word_problems,T6.8.3,"Задачи: движение по течению и против ветра, пропорциональное деление",Stream/wind motion problems,https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf
+lv,7 кл.,13-14,logic,T7.1.1,"Множества, диаграмма Эйлера-Венна, полный перебор","Sets, Euler-Venn diagram, complete enumeration",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,data_probability,T7.1.2,"Образование выборок, подсчёт числа выборок","Forming samples, counting samples",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,data_probability,T7.1.3,Вероятность и её применения,Probability and its uses,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.2.1,Определение и изображение геометрических фигур,Defining and drawing figures,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.2.2,"Равные фигуры, длина отрезка","Congruent figures, segment length",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.2.3,"Две прямые на плоскости, угол","Two lines in a plane, angle",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,functions,T7.3.1,Прямо пропорциональные величины,Direct proportion,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,functions,T7.3.2,Обратная пропорциональность и другие зависимости,Inverse proportion and other relations,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,functions,T7.4.1,"Функция и связанные понятия, линейная функция","Function, linear function",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,functions,T7.4.2,Свойства линейной функции,Properties of linear function,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.5.1,"Положение трёх точек, треугольник","Three points, triangle",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.5.2,"Равные треугольники, признаки равенства",Congruent triangles,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.5.3,Треугольники с равными сторонами,Isosceles and equilateral triangles,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.5.4,"Серединный перпендикуляр, характерные отрезки треугольника","Perpendicular bisector, cevians",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.6.1,Связь сторон и углов треугольника,Sides and angles of a triangle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.6.2,Три прямые на плоскости,Three lines in a plane,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,geometry,T7.6.3,Сумма углов треугольника,Angle sum of a triangle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.7.1,Числовые и алгебраические выражения,Numerical and algebraic expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.7.2,Алгебраические выражения и их значение,Value of algebraic expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.7.3,Преобразования алгебраических выражений,Transforming algebraic expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.7.4,Тождественно равные выражения,Identically equal expressions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.8.1,Линейное уравнение и его решение,Linear equation,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.8.2,Равносильные преобразования уравнений,Equivalent transformations,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,word_problems,T7.8.3,Линейные уравнения в текстовых задачах,Linear equations in word problems,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.8.4,"Пропорция, выражение величины из пропорции","Proportion, expressing a quantity",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.9.1,"Сравнение выражений, неравенство и его решение","Comparing expressions, inequality",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.9.2,Решение линейных неравенств,Solving linear inequalities,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,7 кл.,13-14,algebra,T7.9.3,Применение неравенств,Applying inequalities,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,data_probability,T8.1.1,"Сбор, обобщение и отображение данных","Collecting, summarising and displaying data",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,data_probability,T8.1.2,Упорядочивание данных и статистические показатели,Ordering data and statistical measures,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.2.1,Степень с натуральным показателем и её свойства,Powers with natural exponents,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.2.2,Степень с целым показателем,Powers with integer exponents,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,number,T8.3.1,"Приближённые значения, рациональные и иррациональные числа","Approximations, rational and irrational numbers",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,number,T8.3.2,Арифметический квадратный корень,Square root,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.3.3,Свойства арифметического квадратного корня,Properties of square roots,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,measures,T8.4.1,"Площадь, площадь треугольника","Area, triangle area",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,measures,T8.4.2,"Площадь круга, комбинированных фигур","Circle area, combined figures",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,measures,T8.4.3,Прямая призма: площадь поверхности и объём,Prism surface area and volume,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,measures,T8.4.4,Цилиндр: площадь поверхности и объём,Cylinder,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.5.1,Признаки параллельности прямых,Parallel lines criteria,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.5.2,Четырёхугольники,Quadrilaterals,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.5.3,Параллелограмм,Parallelogram,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.5.4,Ромб и прямоугольник,Rhombus and rectangle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,measures,T8.5.5,Площадь параллелограмма,Parallelogram area,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.6.1,Одночлены: сложение и вычитание,Monomials: add and subtract,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.6.2,"Одночлены: умножение, деление, возведение в степень","Monomials: multiply, divide, power",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.6.3,Многочлены: сложение и вычитание,Polynomials: add and subtract,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.6.4,Произведение одночлена и многочлена,Monomial times polynomial,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,algebra,T8.6.5,Умножение многочлена на многочлен,Polynomial times polynomial,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,functions,T8.7.1,Функция y=k/x,Function y=k/x,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,functions,T8.7.2,Квадратичная функция и её свойства,Quadratic function: properties,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,functions,T8.7.3,График квадратичной функции,Graph of quadratic function,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.8.1,"Прямоугольный треугольник, равенство прямоугольных треугольников","Right triangle, congruence",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,8 кл.,14-15,geometry,T8.8.2,Теорема Пифагора и её применение,Pythagorean theorem,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.1.1,"Теорема Фалеса, пропорциональные отрезки",Thales theorem,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.1.2,Средняя линия треугольника,Midline of a triangle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.1.3,"Подобные треугольники, признаки подобия",Similar triangles,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.1.4,Применение подобия треугольников,Applications of similarity,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.2.1,"Трапеция, прямоугольная трапеция",Trapezoid,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.2.2,Равнобедренная трапеция,Isosceles trapezoid,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,measures,T9.2.3,Средняя линия и площадь трапеции,Trapezoid midline and area,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.2.4,"Прямая четырёхугольная призма, телесные фигуры","Quadrilateral prism, solids",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.3.1,"Определение sin, cos, tg, неизвестные величины в прямоугольном треугольнике","Sine, cosine, tangent",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.3.2,Соотношения в прямоугольном треугольнике в практических задачах,Right triangle applications,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.4.1,Разложение многочлена: вынесение общего множителя,Common factor,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.4.2,Квадрат бинома,Square of binomial,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.4.3,Разность квадратов,Difference of squares,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.4.4,Все действия с одночленами и многочленами,All operations on polynomials,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.1,Квадратное уравнение,Quadratic equation,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.2,Формула корней квадратного уравнения,Quadratic formula,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.3,"Уравнения x^2=t, ax^2=t, (x+k)^2=t",Equations x^2=t,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.4,"Произведение равно нулю, уравнения ax^2+bx=0","Zero-product, ax^2+bx=0",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.5,Теорема Виета,Vieta theorem,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,functions,T9.5.6,Квадратичные функции,Quadratic functions,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.5.7,Квадратные неравенства,Quadratic inequalities,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.6.1,Уравнение с двумя неизвестными и его график,"Equation in two unknowns, graph",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.6.2,Система уравнений: способ сложения,Systems: elimination,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.6.3,Система уравнений: способ подстановки,Systems: substitution,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.6.4,Система уравнений: графический способ,Systems: graphical,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.6.5,Аналитические способы решения систем (сводка),Analytic methods for systems,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.7.1,Числовые последовательности и расположения чисел,Sequences,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.7.2,Арифметическая прогрессия и её свойства,Arithmetic progression,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,algebra,T9.7.3,Применение арифметической прогрессии,Applications of AP,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.8.1,Описанная окружность треугольника,Circumscribed circle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.8.2,"Касательная к окружности, вписанная в треугольник окружность","Tangent, incircle",https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.8.3,Четырёхугольник и окружность,Quadrilateral and circle,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,9 кл.,15-16,geometry,T9.8.4,Правильные многоугольники,Regular polygons,https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas
+lv,3 кл. (стандарт),9-10,logic,SR 1.1.2 (3 кл.),Римские цифры и их отличие от десятичной системы,Roman numerals vs decimal system,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,algebra,SR 1.1.3 (6 кл.),"Буквы в формулах и выражениях как неизвестные, единицы, обозначения","Letters as unknowns, units, labels",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,logic,SR 2.1.4 (3 кл.),"Группировка объектов, диаграммы Эйлера-Венна","Grouping, Euler-Venn diagrams",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,logic,SR 2.3.4 (3 кл.),Полный перебор для обоснования утверждения,Complete enumeration,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,logic,SR 2.3.2 (6 кл.),"Аксиома, теорема, свойство и признак","Axiom, theorem, property and criterion",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,number,SR 3.1.1 (3 кл.),Десятичный состав натурального числа,Decimal composition of natural numbers,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,number,SR 3.1.3 (3 кл.),Отрицательные числа: температура; евро и центы как десятичная дробь,"Negative numbers via temperature, euros as decimals",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,arithmetic,SR 3.2.1 (3 кл.),"Сложение, вычитание в пределах 1000, умножение и деление на однозначное, на 10 и 100",Operations within 1000,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,arithmetic,SR 3.2.2 (3 кл.),"Устные вычисления: до 20, круглые десятки и сотни, таблица умножения",Mental calculation,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,arithmetic,SR 3.2.3 (3 кл.),Значение выражения с двумя действиями и скобками,Expressions with two operations and brackets,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,measures,SR 3.2.4 (3 кл.),Действия с именованными числами,Operations with denominate numbers,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,word_problems,SR 3.3.1 (3 кл.),Запись реальной ситуации выражением в 1-2 действия,Writing situations as expressions,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,number,SR 3.1.4 (6 кл.),Простые и составные числа до 100,Primes and composites up to 100,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,number,SR 3.1.2 (6 кл.),"Разные записи рационального числа: перевод дроби, процента в десятичную",Different forms of rational numbers,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,arithmetic,SR 3.2.1 (6 кл.),"Действия с обыкновенными, десятичными, положительными и отрицательными числами, возведение в степень",Operations with rational numbers,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,number,SR 3.2.4 (6 кл.),"Процент, процентное увеличение, уменьшение, сравнение",Percent change,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,number,SR 3.2.8 (6 кл.),Округление бесконечной десятичной дроби,Rounding infinite decimals,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,algebra,SR 4.1.1 (3 кл.),"Продолжение рядов, закономерности, периодичность",Number and shape patterns,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,functions,SR 4.2.1 (3 кл.),"Связанные величины, простая таблица, описание словами",Related quantities in a table,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,word_problems,SR 4.2.3 (3 кл.),"Связь трёх величин: скорость, путь, время","Speed, distance, time",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,algebra,SR 4.2.4 (6 кл.),"Прямая и обратная пропорциональность, задачи",Direct and inverse proportion,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,algebra,SR 4.2.6 (6 кл.),Деление числа в отношении a:b:c,Dividing in ratio a:b:c,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,measures,SR 4.2.7 (6 кл.),Масштаб в математике и в жизни,Scale,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,algebra,SR 4.3.1 (6 кл.),"Неизвестный член действия в равенстве и неравенстве, числовая прямая",Unknown in equation and inequality,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,algebra,SR 4.3.4 (9 кл.),"Решение линейных и квадратных уравнений и их систем, линейных и квадратных неравенств","Solving equations, systems and inequalities",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,algebra,SR 4.3.6 (9 кл.),Выражение величины из формулы с тремя и более величинами,Rearranging formulas,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,algebra,SR 4.4.1 (9 кл.),"Моделирование выражениями, уравнениями, пропорциями и системами",Modelling with algebra,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,data_probability,SR 5.1.4 (6 кл.),"Мода, медиана, амплитуда, абсолютная и относительная частота, электронные таблицы","Mode, median, range, frequency",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,data_probability,SR 5.1.5 (3 кл.),Среднее арифметическое набора данных,Arithmetic mean,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,data_probability,SR 5.1.3 (3 кл.),"Таблицы, столбчатые диаграммы, пиктограммы","Tables, bar charts",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,data_probability,SR 5.1.3 (6 кл.),Чтение столбчатых и секторных диаграмм,Reading bar and pie charts,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,data_probability,SR 5.2.1 (6 кл.),"Частота и вероятность события (кубик, монеты, цифровые средства)",Frequency and probability,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,data_probability,SR 5.2.2 (9 кл.),"Равновозможные и благоприятные исходы, вероятность события",Classical probability,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,measures,SR 5.3.1 (6 кл.),"Измерение угла транспортиром, точность измерений",Measuring angles,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,measures,SR 5.3.2 (6 кл.),"Единицы площади и объёма, скорость км/ч и м/с","Area, volume and speed units",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,measures,SR 5.3.4 (3 кл.),"Единицы длины, массы, времени, денег, их соотношения",Units and conversions,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,measures,SR 5.3.4 (6 кл.),"Переход между единицами, составные единицы (расход топлива)",Compound units,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,geometry,SR 6.1.1 (3 кл.),"Названия фигур и тел (ломаная, куб, пирамида, шар, цилиндр, конус)",Named figures and solids,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,geometry,SR 6.1.3 (3 кл.),Классификация многоугольников и четырёхугольников; симметрия,Classifying polygons; symmetry,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,geometry,SR 6.1.3 (6 кл.),Классификация углов и треугольников,Classifying angles and triangles,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.1.6 (9 кл.),"Построения циркулем и линейкой (середина, биссектриса, перпендикуляр, вписанная и описанная окружности)",Compass-and-ruler constructions,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.1.4 (9 кл.),Геометрическое место точек,Locus of points,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.1.9 (9 кл.),"Развёртки правильной пирамиды, цилиндра, конуса","Nets of pyramid, cylinder, cone",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.1.8 (9 кл.),"Вид тела по плоскостям, восстановление тела по видам",Views of solids,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,geometry,SR 6.2.1 (6 кл.),Координаты точки на плоскости,Coordinates,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.2.1 (9 кл.),Условие существования треугольника по длинам сторон,Triangle existence,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.2.2 (9 кл.),"Взаимное расположение окружностей и многоугольников, двух окружностей",Positions of circles and polygons,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,geometry,SR 6.3.1 (6 кл.),"Равенство фигур на клетчатой бумаге, повороты на 90 и 180 градусов, осевая симметрия","Congruence on grid, rotations",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.3.3 (9 кл.),"Подобные треугольники, отношения и пропорциональность в геометрии",Similar triangles,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.3.2 (9 кл.),Доказательство равенства треугольников по признакам,Proving congruence,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,geometry,SR 6.3.4 (9 кл.),Доказательство подобия треугольников по признакам,Proving similarity,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,6 кл. (стандарт),12-13,measures,SR 6.4.1 (6 кл.),"Площадь и периметр прямоугольника, длина окружности (около 3 диаметров), объём параллелепипеда","Rectangle, circle, cuboid",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,9 кл. (стандарт),15-16,measures,SR 6.4.1 (9 кл.),"Углы при пересечении прямых, Пифагор, тригонометрия острого угла, площадь круга, площади и объёмы призмы и цилиндра","Angles, Pythagoras, trig, areas, volumes",https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv,3 кл. (стандарт),9-10,measures,SR 6.4.3 (3 кл.),Оценка длины и площади на местности и проверка измерением,Estimating lengths and areas,https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem
+lv_vid,Mat I,16-19,logic,OL 1.2.1,"Выбор формы представления математических объектов: выражение, таблица, график",Choosing a representation of mathematical objects,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,logic,OL 2.2.1,Полный цикл математического моделирования реальной задачи,Full cycle of mathematical modelling,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,logic,OL 2.3.1,"Прямое доказательство, контрпример","Direct proof, counterexample",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,logic,OL 2.3.2-2.3.3,"Необходимое и достаточное условие, доказательство от противного","Necessary and sufficient conditions, proof by contradiction",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,number,OL 3.1.1,"Корень n-й степени, степень с рациональным показателем, логарифм: определения","n-th roots, rational powers, logarithm: definitions",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 3.2.1,"Свойства корней, степеней и логарифмов, преобразование выражений","Properties of roots, powers and logarithms",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,number,OL 3.1.2,"Действительные числа и их приближённые значения, стандартный вид","Real numbers, approximations, standard form",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 3.2.2,"Синус и косинус угла поворота, радианная мера","Sine and cosine of rotation angle, radians",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.1.1,"Геометрическая прогрессия, формулы n-го члена и суммы",Geometric progression,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.1.2,"Рекуррентно заданные последовательности, сложные проценты","Recurrent sequences, compound percent",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.1,"Функция, способы задания, приращение аргумента и функции","Function, ways of defining, increments",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.2-4.2.3,Композиция функций (внешняя и внутренняя функция),Composite functions,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.4,"Графики и свойства y=sqrt(x), y=1/x, степенных функций","Graphs of sqrt(x), 1/x, power functions",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.3,"Кусочные и показательные функции, графики",Piecewise and exponential functions,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.5,"Свойства функций: область определения, значения, монотонность, чётность",Function properties,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.6,"Функции в моделировании ситуаций, цифровые средства","Functions in modelling, digital tools",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.4,"Функции sin, cos, tg, их графики и свойства",Trigonometric functions and graphs,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,functions,OL 4.2.5,Логарифмическая функция (для Mat I в моделях роста),Logarithmic function,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.4.1-4.4.2,"Рациональные дроби: область определения, разложение на множители","Algebraic fractions, factoring",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.4.4,Действия с алгебраическими дробями,Operations with algebraic fractions,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.4.5,Преобразования со степенями и тригонометрическими выражениями,Transformations with powers and trig expressions,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.4.6-4.4.8,"Редукционные формулы, формулы суммы и двойного угла","Reduction, sum and double-angle formulas",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.4.1,"Разложение на множители, формулы суммы и разности кубов","Factoring, cube formulas",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.2,Дробно-рациональные уравнения и неравенства,Fractional equations and inequalities,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.3,Показательные уравнения и неравенства,Exponential equations and inequalities,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.1,Логарифмические уравнения и неравенства,Logarithmic equations and inequalities,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.4,Тригонометрические уравнения на промежутке,Trigonometric equations on an interval,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.5,"Методы решения: разложение, замена, графический способ","Solving methods: factoring, substitution, graphical",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.6,Системы и неравенства с двумя переменными в плоскости,Systems and inequalities in two variables,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.1,"Квадратные неравенства, метод интервалов","Quadratic inequalities, interval method",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,algebra,OL 4.5.7,Уравнения с целыми решениями в N (Ax+By=C),Integer-solution equations,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,logic,OL 5.1.1-5.1.4,"Множества, объединение, пересечение, разность, полный перебор","Sets, operations, enumeration",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.1.5-5.1.6,"Перестановки, размещения, сочетания","Permutations, variations, combinations",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.2.1-5.2.3,"Событие, исходы, вероятность, статистическая вероятность","Events, outcomes, probability",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.2.4,"Операции над событиями, диаграмма Эйлера-Венна, несовместные события",Operations on events,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.2.5-5.2.6,"Условная вероятность, независимость событий","Conditional probability, independence",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.3.1-5.3.2,"Генеральная совокупность, выборка, репрезентативность, виды данных","Population, sample, data types",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.3.3,"Гистограмма, частотная таблица, ящик с усами","Histogram, frequency table, boxplot",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.3.5,"Сравнение выборок: среднее, медиана, мода, меры разброса",Comparing samples,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,data_probability,OL 5.3.6,"Диаграмма рассеяния, связь двух признаков","Scatter plot, relationship of two features",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.1.1,Теорема синусов и теорема косинусов,Sine and cosine laws,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.1.2,"Параллельный перенос, симметрия, поворот, гомотетия","Translation, reflection, rotation, homothety",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.1,"Векторы на плоскости: равные, противоположные, действия",Vectors in the plane,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.2,"Координаты вектора, длина, сложение, умножение на число",Vector coordinates and length,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.3,"Координаты точки в пространстве, векторы в пространстве",Coordinates in space,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.4,Уравнение прямой на плоскости,Equation of a line,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.5,Параллельные и перпендикулярные прямые: условия на коэффициенты,Parallel and perpendicular lines conditions,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.2.7,"Уравнение окружности, геометрическое место точек","Equation of a circle, locus",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.3.1,"Плоскость в пространстве, аксиомы и следствия, взаимное положение","Plane in space, axioms",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.3.2,"Перпендикуляр, наклонная, проекция, теорема о трёх перпендикулярах","Perpendicular, slant line, three perpendiculars",https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,geometry,OL 6.3.4,Сечения многогранников плоскостью,Sections of polyhedra,https://likumi.lv/ta/id/309597
+lv_vid,Mat I,16-19,measures,OL 6.3.5,"Площади поверхности и объёмы: призма, пирамида, цилиндр, конус, шар",Surface areas and volumes of solids,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,logic,AL 2.1-2.3,"Доказательство от противного, неравенства, обоснования в новых ситуациях","Proof by contradiction, deduction",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,logic,AL 2.3.4,Математическая индукция в доказательстве,Mathematical induction,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,number,AL 3.1.1,"Число e через предел последовательности, натуральный логарифм","Number e, natural logarithm",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,number,AL 3.1.2-3.1.3,"Комплексные числа: алгебраическая, показательная форма, модуль",Complex numbers: forms and modulus,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,number,AL 3.1.4,"Системы счисления, алгоритмы перехода между основаниями",Number systems and conversion,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,number,AL 3.2.2,"Тригонометрические функции поворота, комплексные числа и действия",Complex number operations,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.1.1,Индукция для арифметической и геометрической прогрессий,Induction for progressions,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.1.2,"Предел последовательности, графическое и числовое обоснование",Limit of a sequence,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.1,"Доказательство свойств функций, в том числе на интервалах",Proving function properties,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.2,"Обратная функция, условия её существования",Inverse function,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.3,Степенная функция с рациональным показателем,Power function with rational exponent,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.4,Показательная и логарифмическая функции и их свойства,Exponential and logarithmic functions,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.5,"Обратные тригонометрические функции, графики",Inverse trigonometric functions,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,functions,AL 4.2.5,Графики с модулем и преобразования графиков,"Graphs with modulus, transformations",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.1,"Понятие предела функции, непрерывность","Limit of a function, continuity",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.2,Производная как скорость изменения и касательная,Derivative as rate of change,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.3,"Правила дифференцирования, производная сложной функции","Differentiation rules, chain rule",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.4-4.3.5,"Исследование функции с помощью производной, экстремумы, оптимизация",Function analysis with derivatives,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.6,Первообразная и неопределённый интеграл,Antiderivative and indefinite integral,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,calculus,AL 4.3.7,"Определённый интеграл, формула Ньютона-Лейбница, площади",Definite integral,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.4.2-4.4.3,"Деление многочленов, разложение дроби на простейшие","Polynomial division, partial fractions",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.3,Неэквивалентные преобразования при решении уравнений,Non-equivalent transformations,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.4,Уравнения высших порядков,Higher-order equations,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.5,"Смешанные системы: степенные, дробные, показательные, логарифмические",Mixed systems,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.6,"Уравнения, системы и неравенства с параметром",Equations with a parameter,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.7,Уравнения и неравенства с модулем,Equations with modulus,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,number,AL 4.5.8-4.5.9,"Диофантовы уравнения, делимость и сравнения","Diophantine equations, congruences",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.10,Доказательство неравенств и делимости,Proving inequalities and divisibility,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,algebra,AL 4.5.11,Уравнения во множестве комплексных чисел,Equations over complex numbers,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.1.1-5.1.3,"Формулы числа перестановок и размещений, бином Ньютона, треугольник Паскаля","Newton binomial, Pascal triangle",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.2.1,Вероятность объединения совместных событий,Probability of union,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.2.2,Формула полной вероятности,Total probability,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.2.3,"Случайная величина, распределение, математическое ожидание","Random variables, expectation",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.2.4,"Равномерное, Бернулли и биномиальное распределения","Uniform, Bernoulli, binomial distributions",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.3.1,Нормальное распределение и подбор кривой к гистограмме,Normal distribution,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.3.3,"Линейная регрессия, коэффициент корреляции Пирсона",Regression and correlation,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,data_probability,AL 5.3.4,Самостоятельное исследование данных,Independent data study,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.1.1-6.1.2,"Геометрические преобразования как функции, доказательства",Geometric transformations as functions,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.2.1-6.2.2,"Проекция вектора, скалярное произведение","Vector projection, dot product",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.2.3,Расстояние от точки до прямой,Distance from a point to a line,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.2.4,"Геометрическое место точек, заданное аналитически",Locus defined analytically,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.3.1,Стереометрия как аксиоматическая система,Stereometry as axiomatic system,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.3.2-6.3.3,"Параллельная проекция, сечения многогранников","Parallel projection, sections",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.3.5,Площадь и объём наклонной призмы,Oblique prism,https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,AL 6.3.6-6.3.7,"Тела вращения, комбинации тел (вписанные, описанные)","Solids of revolution, combinations",https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,geometry,Kurss,"Методы проецирования (отдельный факультативный курс, 70 ч)",Projection methods (elective course),https://likumi.lv/ta/id/309597
+lv_vid,Mat II,16-19,other,Kurss,"Элементы дискретной математики (факультативный курс, 70 ч)",Elements of discrete mathematics (elective),https://likumi.lv/ta/id/309597
+lv_exam,Экзамен 9 кл.,15-16,number,E9 1.1,"Степени с натуральным и целым показателем, стандартный вид",Powers with natural/integer exponent,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,number,E9 1.2,"Округление, действия с рациональными числами","Rounding, rational operations",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,number,E9 1.3,Квадратные корни и иррациональные числа,"Square roots, irrationals",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 1.4,"Формулы сокращённого умножения, преобразование выражений","Abbreviated multiplication, expressions",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 1.5,Многочлены и одночлены,Polynomials and monomials,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 2.1,Линейные уравнения и неравенства,Linear equations and inequalities,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 2.2,"Квадратные уравнения, теорема Виета","Quadratic equations, Vieta",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 2.3,Системы уравнений,Systems of equations,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 2.4,"Система неравенств, ответ в виде промежутка","System of inequalities, interval",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 2.5,Квадратное неравенство,Quadratic inequality,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 3.1,Арифметическая прогрессия,Arithmetic progression,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,algebra,E9 3.2,"Последовательность фигур, закономерность",Sequence of figures,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,functions,E9 3.3,Линейная функция и её график,Linear function graph,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,functions,E9 3.4,"Квадратичная функция, вершина параболы","Quadratic function, vertex",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,functions,E9 3.5,График движения: расстояние и скорость,Distance-time graph,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 4.1,"Смежные углы, углы параллелограмма, параллельные прямые","Adjacent angles, parallelogram angles",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 4.2,Теорема Пифагора,Pythagorean theorem,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 4.3,Тригонометрия прямоугольного треугольника,Right-triangle trigonometry,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 4.4,"Окружность: центр, хорда, касательная","Circle: centre, chord, tangent",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 4.5,"Трапеция: высота, площадь",Trapezoid,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 5.1,"Подобные треугольники, площади подобных фигур","Similar triangles, areas",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 5.2,Доказательство равенства или подобия треугольников,Proof of congruence or similarity,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,measures,E9 5.3,"Площади комбинированных фигур, процент площади",Areas of combined figures as percent,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,measures,E9 5.4,"Объём цилиндра, призмы",Cylinder and prism volume,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,geometry,E9 5.5,"Развёртка куба, вид тела",Cube net,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,data_probability,E9 6.1,"Полный перебор, правило умножения","Exhaustive search, multiplication rule",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,data_probability,E9 6.2,Вероятность события,Probability of an event,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,data_probability,E9 6.3,"Среднее арифметическое, медиана","Mean, median",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,data_probability,E9 6.4,Процент и отношение по диаграмме,Percent and ratio from a chart,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,word_problems,E9 2.6,Текстовая задача: линейное уравнение или система,Word problem via equation or system,https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,word_problems,E9 2.7,"Задачи на проценты, пропорции, движение","Percent, proportion, motion problems",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 9 кл.,15-16,other,E9 Struktura,"Структура: 80 баллов, 180 мин; 1-я часть 60 б., 2-я часть 20 б.; калькулятор только во 2-й части","Structure: 80 points, 180 min",https://www.viaa.gov.lv/lv/media/48143/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Alg-1,"Дробно-рациональные функции, уравнения и неравенства","Fractional functions, equations, inequalities",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Alg-2,"Показательная функция, показательные уравнения и неравенства",Exponential function and equations,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Alg-3,"Корни, степени, логарифмы в преобразованиях","Roots, powers, logarithms",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Alg-4,Логарифмические уравнения и неравенства,Logarithmic equations,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Alg-5,"Геометрическая прогрессия, сложные проценты","Geometric progression, compound percent",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,functions,EOL Alg-6,"Свойства функций, композиция","Function properties, composition",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Anal-1,Векторы на плоскости и в пространстве,Vectors,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Anal-2,Уравнения прямой и окружности,Equations of line and circle,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Geo-1,"Планиметрия: теоремы синусов и косинусов, площади",Planimetry: sine and cosine laws,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Geo-2,"Стереометрия: перпендикуляр, наклонная, углы в пространстве",Stereometry: angles in space,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,measures,EOL Geo-3,"Многогранники и тела вращения: площади, объёмы",Polyhedra and solids of revolution,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Geo-4,Преобразования плоскости,Plane transformations,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,geometry,EOL Trig-1,"Радианы, единичная окружность","Radians, unit circle",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Trig-2,Тригонометрические тождества и формулы,Trig identities and formulas,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,algebra,EOL Trig-3,Тригонометрические уравнения,Trig equations,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,data_probability,EOL Prob-1,"Комбинаторика: перестановки, размещения, сочетания",Combinatorics,https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,data_probability,EOL Prob-2,"Вероятность, условная вероятность, независимость","Probability, conditional, independence",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,data_probability,EOL Stat-1,"Статистика: выборки, меры центра и разброса, ящик с усами, диаграмма рассеяния","Statistics: samples, spread, boxplot",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. OL,18-19,other,EOL Struktura,"Структура: 100 баллов, 240 мин; 1-я часть 75 б., 2-я 25 б.; порог 20%; научный калькулятор","Structure: 100 points, 240 min",https://www.viaa.gov.lv/lv/media/48146/download
+lv_exam,Экзамен 12 кл. AL,18-19,algebra,EAL Alg-1,"Уравнения и неравенства: дробные, показательные, логарифмические, с модулем",Equation types incl. modulus,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,algebra,EAL Alg-2,"Системы уравнений и неравенств, уравнения с параметром","Systems, parameter equations",https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,number,EAL Alg-3,"Комплексные числа, уравнения во множестве C",Complex numbers,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,algebra,EAL Alg-4,"Преобразования выражений, доказательства, математическая индукция","Expressions, proofs, induction",https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,algebra,EAL Alg-5,"Последовательности и прогрессии, предел последовательности","Sequences, progressions, limits",https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,functions,EAL Alg-6,"Обратная функция, обратные тригонометрические функции",Inverse functions,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,geometry,EAL Anal,"Аналитическая геометрия: скалярное произведение, расстояние до прямой, ГМТ",Analytic geometry,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,algebra,EAL Trig,"Тригонометрия: уравнения, формулы, обратные функции",Trigonometry,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,geometry,EAL Geo,"Геометрия: планиметрия и стереометрия, сечения, тела",Planimetry and stereometry,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,data_probability,EAL Kombinatorika,"Комбинаторика, бином Ньютона, математическая индукция","Combinatorics, binomial",https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,data_probability,EAL Prob,"Вероятность: полная вероятность, случайные величины, нормальное и биномиальное распределения",Probability distributions,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,data_probability,EAL Stat,Статистика: регрессия и корреляция,Regression and correlation,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,calculus,EAL Analiz-1,Предел и непрерывность функции,Limit and continuity,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,calculus,EAL Analiz-2,"Производная: правила, касательная, исследование функции, оптимизация",Derivative applications,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,calculus,EAL Analiz-3,"Интеграл: первообразная, определённый интеграл, площадь",Integral,https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. AL,18-19,other,EAL Struktura,"Структура: 100 баллов, 255 мин; 30±3% уровень OL и 70±3% уровень AL","Structure: 100 points, 255 min",https://www.viaa.gov.lv/lv/media/48017/download
+lv_exam,Экзамен 12 кл. VL,18-19,algebra,EVL Alg,"Алгебра: выражения, степени, уравнения, неравенства, функции (общий уровень)",Algebra (general level),https://www.viaa.gov.lv/lv/media/47999/download
+lv_exam,Экзамен 12 кл. VL,18-19,geometry,EVL Geo,"Геометрия: планиметрия, объёмы, векторы, прямая в плоскости (общий уровень)",Geometry (general level),https://www.viaa.gov.lv/lv/media/47999/download
+lv_exam,Экзамен 12 кл. VL,18-19,data_probability,EVL Prob-Stat,Вероятность и статистика (общий уровень),Probability and statistics (general),https://www.viaa.gov.lv/lv/media/47999/download
+lv_exam,Экзамен 12 кл. VL,18-19,other,EVL Struktura,"Структура: 80 баллов, 240 мин; порог 20%","Structure: 80 points, 240 min",https://www.viaa.gov.lv/lv/media/47999/download

@@ -412,7 +412,7 @@ alevel,A-level Y12 (AS and A),16-18,AL-B4,"Системы уравнений, в
 alevel,A-level Y12 (AS and A),16-18,AL-B5,"Линейные и квадратные неравенства, области на плоскости",kvadratnye-neravenstva;lineynye-neravenstva,exact,,,,,
 alevel,A-level Y12 (AS and A),16-18,AL-B6,"Многочлены, деление, теорема о множителях",mnogochleny-delenie,exact,,,,,
 alevel,A-level Y13 (A2 only),17-18,AL-B6b,"Рациональные выражения, деление на линейный двучлен",deystviya-algebraicheskie-drobi;mnogochleny-delenie,part,,,,,
-alevel,A-level Y12 (AS and A),16-18,AL-B7,"Графики функций, многочлены, y = a/x, y = a/x², пропорциональность",raspoznavanie-grafikov,exact,,,,,
+alevel,A-level Y12 (AS and A),16-18,AL-B7,"Графики функций, многочлены, y = a/x, y = a/x², пропорциональность",raspoznavanie-grafikov;grafiki-mnogochlenov,exact,,,,,
 alevel,A-level Y13 (A2 only),17-18,AL-B7b,Модуль линейной функции,modul-funkciya,exact,,,,,
 alevel,A-level Y13 (A2 only),17-18,AL-B8,Составные и обратные функции и их графики,slozhnaya-obratnaya-funkciya,exact,,,,,
 alevel,A-level Y12 (AS and A),16-18,AL-B9,"Преобразования графиков: af(x), f(x)+a, f(x+a), f(ax)",preobrazovaniya-grafikov,exact,,,,,

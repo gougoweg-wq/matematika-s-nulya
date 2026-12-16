@@ -4,7 +4,7 @@
 
 ---
 
-## Источники: Россия
+# Источники: Россия
 
 Все ссылки открыты 16.12.2026. Документы скачаны и прочитаны целиком (PDF, текстовый слой).
 
@@ -33,53 +33,7 @@
 
 ---
 
-## Источники: Узбекистан
-
-Ссылки, использованные для `research/programmy/uz.md` и `uz_items.csv`. Все проверены 16.12.2026.
-
-## Нормативные и программные документы
-- https://lex.uz/docs/-3153714 : постановление КМ № 187 от 06.04.2017 «Об утверждении государственных образовательных стандартов общего среднего и среднего специального образования» (редакция 16.12.2025). Читал страницу: в ней общие требования к учебно-методическим комплектам, текста предметного стандарта математики нет.
-- https://www.unicef.org/uzbekistan/en/press-releases/national-education-milestone-new-national-curriculum-launched-achieve-world-class : запуск новой национальной учебной рамки 18.08.2026 (UNICEF, Cambridge University Press & Assessment).
-- https://www.unicef.org/uzbekistan/en/press-releases/curriculum-reform-stepped-uzbekistan-unique-national-uzbekistan-curriculum-aims : предыдущий релиз UNICEF о реформе программы (только упоминание в поиске, не читал).
-- https://daryo.uz/en/2026/08/20/uzbekistan-launches-new-national-curriculum-framework-for-7mn-learners/ : новость о запуске рамки (сервер отдал 403, использован только заголовок из поиска).
-- https://kun.uz/news/2026/09/28/ozbekistonda-maktab-darsliklarini-yangilash-davom-ettiriladi : новые учебники, сингапурская и финская основа, план 1342 учебника к 2027.
-- https://talimxabarlari.uz/80065/ : обновление учебников, 1257 ошибок в 260 учебниках, согласование стандарта, программы, учебника и оценивания.
-- https://uza.uz/ar/posts/yangi-darsliklar-mushohadani-rivojlantirib-fanni-hayot-bilan-boglaydi_406943 : статья UzA 2022 о математических учебниках: спиральное построение, национальная программа.
-
-## Оглавления действующих учебников
-- https://infoedu.uz/darsliklar/1 ... /11 : каталоги учебников по классам (1-4: Репьёва, Novda; 5-6: Erik Chan Chun Ming; 7-11).
-- https://infoedu.uz/darsliklar/1/1-sinf-matematika (и -2-qism, -3-qism, -4-qism) : оглавление 1 кл.
-- https://infoedu.uz/darsliklar/2/2-sinf-matematika (и -2-qism, -3-qism, -4-qism) : оглавление 2 кл.
-- https://infoedu.uz/darsliklar/3/3-sinf-matematika (и -2-qism, -3-qism, -4-qism) : оглавление 3 кл.
-- https://infoedu.uz/darsliklar/4/4-sinf-matematika (и -2-qism, -3-qism, -4-qism) : оглавление 4 кл.
-- https://infoedu.uz/darsliklar/5/5-sinf-matematika-1-qism и https://infoedu.uz/darsliklar/5/5-sinf-matematika-2-qism : оглавление 5 кл.
-- https://infoedu.uz/darsliklar/6/6-sinf-matematika : оглавление 6 кл. (ч.1) и рабочая тетрадь https://infoedu.uz/darsliklar/6/6-sinf-matematika-mashq-daftari
-- https://infoedu.uz/darsliklar/7/7-sinf-algebra , https://infoedu.uz/darsliklar/7/7-sinf-geometriya : 7 кл.
-- https://infoedu.uz/darsliklar/8/8-sinf-algebra , https://infoedu.uz/darsliklar/8/8-sinf-geometriya : 8 кл.
-- https://infoedu.uz/darsliklar/9/9-sinf-algebra , https://infoedu.uz/darsliklar/9/9-sinf-geometriya : 9 кл.
-- https://infoedu.uz/darsliklar/10/10-sinf-matematika , https://infoedu.uz/darsliklar/10/10-sinf-geometriya : 10 кл.
-- https://infoedu.uz/darsliklar/11/11-sinf-matematika-1-qism : 11 кл. (на странице показана только стереометрия).
-- https://static.oliygoh.uz/uploads/darsliklar/11/algebra-11-sinf-uz.pdf : PDF учебника 11 кл. (Zamin Nashr, 2018); оглавление «Алгебра и начала анализа» прочитано на с.112 PDF (глава I производная, глава II интеграл).
-- https://oliygoh.uz/darsliklar/oqish/11/algebra-11-sinf-uz : карточка того же учебника (выходные данные).
-- https://talimxabarlari.uz/uz-uz/45571/ и https://talimxabarlari.uz/?p=45356 : электронные версии учебников математики 6 и 5 кл. 2025/26 на узбекском, русском и каракалпакском.
-
-## Аттестация и вступительные тесты
-- https://api-portal.gov.uz/uploads/9/2026/04/16/0060a29a-9c89-17b0-5b72-0bee24038bc0_media_.pdf : спецификация итоговой аттестации 11 кл., математика, 2025/26 (основной уровень; текст в переводе, читал).
-- https://api-portal.gov.uz/uploads/9/2026/04/16/0eab73c9-3574-7923-0919-59a96117dbe9_media_.pdf : то же, углублённый уровень.
-- https://infoedu.uz/9-sinf-matematika-fanidan-imtihon-o%CA%BBtkazish-tartibi : порядок экзамена по математике в 9 кл. (20 заданий, 180 минут).
-- https://infoedu.uz/matematika-fanidan-milliy-sertifikat-imtihoni-spetsifikatsiyasi : спецификация национального сертификата по математике (45 заданий, 150 минут, 7 разделов).
-- https://oliygoh.uz/post/milliy-sertifikat-savollari-qaysi-mavzulardan-tuziladi : список разделов (статья 2023, совпадает с современной спецификацией).
-- https://api-portal.gov.uz/uploads/9/2025/06/16/d78f3af9-a0a7-fbc1-2884-2539e85aa5b4_media_.pdf : спецификация вступительного экзамена в школы «Жасорат» (5 кл. 2025/26), даёт разделы начальной школы (числа, алгебра, геометрия и измерения, статистика и вероятность) и ссылается на учебники Репьёвой 3-4 кл. как на источник тем. Использован для сверки структуры стандарта.
-
-## Не найдено
-- Текст предметного ГОС по математике и поурочная программа (темы по классам с часами, пункты стандарта).
-- Оглавление 6 кл. ч.2 (если выпущена), новый учебник 7 кл. на сингапурской основе.
-- Содержание Национальной учебной рамки 2026 по математике и сроки введения по классам.
-- Часы в неделю по классам.
-
----
-
-## Источники: Англия (UK)
+# Источники: Англия (UK)
 
 ## Государственные документы (gov.uk, DfE)
 - https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study : National Curriculum, математика KS1–KS3 (обновлено 28.09.2021), основной источник для uk_nc.
@@ -112,7 +66,7 @@
 
 ---
 
-## Источники: Cambridge International
+# Источники: Cambridge International
 
 Проверено 16.12.2026.
 
@@ -141,7 +95,7 @@
 
 ---
 
-## Источники: International Baccalaureate
+# Источники: International Baccalaureate
 
 Официальные (первоисточник IB, получено через копии)
 - https://blogs.ubc.ca/constructivistlessonetec560/files/2014/08/Math-Scope-and-Sequence.pdf : PYP Mathematics scope and sequence (PYP110, 2009), копия официального PDF, прочитан полностью.
@@ -169,7 +123,7 @@
 
 ---
 
-## Источники: США
+# Источники: США
 
 Дата проверки: 16.12.2026.
 
@@ -190,3 +144,99 @@
 ## Digital SAT Math
 - https://satsuite.collegeboard.org/media/pdf/digital-sat-test-spec-overview.pdf : The Digital SAT Suite of Assessments Specifications Overview (© 2022); формат раздела Math, четыре домена, 19 skill/knowledge testing points, доли вопросов.
 - https://satsuite.collegeboard.org/media/pdf/digital-sat-test-specifications.pdf : полный Assessment Framework; адрес вернул 404, детальных skills из него в работе нет.
+
+---
+
+# Источники: Израиль
+
+Прочитанные страницы (содержание реально использовано):
+- https://www.trump.org.il/wp-content/uploads/2024/04/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%94%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94-%D7%91%D7%97%D7%98%D7%99%D7%91%D7%AA-%D7%94%D7%91%D7%99%D7%A0%D7%99%D7%99%D7%9D-%D7%93%D7%95%D7%97-%D7%A7%D7%A8%D7%9F-%D7%98%D7%A8%D7%90%D7%9E%D7%A4-1.pdf : отчёт Н. Шаион (24.03.2024): главы и часы программы 7-9 классов, мיקוד למידה, עמ"ט. Основа для строк 7-9.
+- https://dapey-avoda.info/curriculum/math-curriculum/ : заголовки разделов программы по классам 1-6 со ссылками на документы министерства. Основа заголовков 1-6.
+- https://he.wikipedia.org/wiki/%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94 : таблица вопросников 3/4/5 יח"ל, старая и новая серии, история реформ.
+- https://openbook.co.il/OnlineCourse/85 : главы курса 35572 и список «тем не будет» 2026 (репетиторский сайт).
+- https://www.geva.co.il/bagrut/math-2/ : структура 35371, 35471, 35472, 35571, 35572: время, вес, разделы.
+- https://www.more-math-ai.co.il/bagrut-questionnaire/35482 : темы 35482, соответствие 805/35472.
+- https://newhighmath.haifa.ac.il/index.php/2017-08-14-09-30-32 : национальный центр учителей, материалы к новой программе старшей школы (индукция, скорость изменения, регрессия, векторы).
+- https://sites.google.com/tzfonet.org.il/matyahamakim/Pedagog/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%9E%D7%AA%D7%9E%D7%98%D7%99/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA-%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94 : каталог ссылок региональных методистов (прочитан список ссылок).
+
+Первоисточники министерства (открыть не удалось, 403 по гео-блоку; сведения о них из поисковых выдержек):
+- https://pop.education.gov.il/tchumey_daat/matmatika/yesodi/oraat-math/new-curriculum/ : новая программа начальной школы (график введения с תשפ"ה).
+- https://pop.education.gov.il/tchumey_daat/matmatika/yesodi/oraat-math/tohnit-limudim/ : программа начальной школы по классам.
+- https://meyda.education.gov.il/files/Curriculum/math_7_9.pdf : официальная программа 7-9 (ссылка на неё в отчёте Шаион).
+- https://pop.education.gov.il/tchumey_daat/matmatika/chativat-beynayim/teaching-mathematics/tohnit-limudim/ : страница программы 7-9.
+- https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativat-Beynayim/tashpaz/prisa_7.pdf : пересвёртка 7 класса на תשפ"ז.
+- https://pop.education.gov.il/tchumey_daat/matmatika/chativa-elyona/teaching-mathematics/new-curriculum/ : новая программа старшей школы.
+- https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/new-curriculum/newcurriculum.pdf : подготовка к новой программе (תשפ"ה).
+- https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/lions-roar.pdf : обновление от 20.04.2026 по багруту лета תשפ"ו.
+- https://meyda.education.gov.il/files/portal_talmidim/mikud/2026/math.pdf : мיקוד по математике 2026.
+- https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativa-Elyona/3-MATH-Formula_RU.pdf и 4-MATH-Formula_RU.pdf : листы формул 3 и 4 יח"ל на русском.
+
+---
+
+# Источники: Латвия (lv)
+
+Прочитано полностью или частично (в source_url указаны именно эти адреса):
+
+- https://likumi.lv/ta/id/303768-noteikumi-par-valsts-pamatizglitibas-standartu-un-pamatizglitibas-programmu-paraugiem : MK Nr. 747 (2018), стандарт основного образования, приложение 6 «Математика» с результатами по ступеням 3, 6, 9 кл.; редакция с изменениями до 03.03.2026.
+- https://likumi.lv/ta/id/309597 : MK Nr. 416 (2019), стандарт среднего образования; приложение 6 (результаты по общему, оптимальному и высшему уровням) и приложение 9 (курсы, часы).
+- https://www.viaa.gov.lv/lv/media/48143/download : программа централизованного экзамена по математике 9 кл. 2025/26 (баллы, модули, уровни SOLO, пороги).
+- https://www.viaa.gov.lv/lv/media/48308/download : разбор экзамена 9 кл. 2024/25 (17 330 учеников), типы заданий.
+- https://www.viaa.gov.lv/lv/media/48173/download : справочник формул для экзамена 9 кл.
+- https://www.viaa.gov.lv/lv/media/48146/download : программа экзамена 12 кл., оптимальный уровень (OL), 2025/26 (копия: https://www.viaa.gov.lv/lv/media/47996/download).
+- https://www.viaa.gov.lv/lv/media/48017/download : программа экзамена 12 кл., высший уровень (AL), 2025/26 (копия: https://www.viaa.gov.lv/lv/media/47612/download).
+- https://www.viaa.gov.lv/lv/media/47999/download : программа экзамена 12 кл., общий уровень (VL), 2025/26.
+- https://www.uzdevumi.lv/p/matematika-pec-skola2030-paraugprogrammas : вторичный источник, список тем образца программы Skola2030 по классам и для Mat I и Mat II.
+- https://www.uzdevumi.lv/p/matematika/1-klase (и далее 2-12-klase): темы по классам на платформе uzdevumi.lv, вспомогательно.
+- https://maciunmacies.valoda.lv/wp-content/uploads/2024/10/matematika_5_klase.pdf : материал CLIL по математике 5 кл., 8 тем образца.
+- https://maciunmacies.valoda.lv/wp-content/uploads/2025/08/Matem_6.kl_.pdf : материал CLIL по математике 6 кл., 8 тем образца.
+- https://www.apgads.lu.lv/fileadmin/user_upload/lu_portal/apgads/izdevumi/2025/Matematikas_metodika_1-6.pdf : методика математики 1-6 кл., Латвийский университет, 2025; сверка по темам начальной школы.
+
+Недоступно или не прочитано:
+
+- https://mape.skola2030.lv/materials/446 (перенаправляет на mape.gov.lv): образец программы «Matemātika» на платформе MAPE, требует входа.
+- https://www.viaa.gov.lv/lv/programmu-paraugi-specialaja-izglitiba : страница с перечнем образцов (обновлена 11.02.2026), относится к специальному образованию, не к общему.
+- https://viaa.gov.lv/lv/media/37238/download : «Matemātika 1.-9. klasei» для специального образования (2008), не общий образец и не использован.
+- visc.gov.lv, skola2030.lv: с этого компьютера не открывались; старые номера медиафайлов visc перенаправляют на другие файлы VIAA.
+- Материалы LU SIIC «Matemātika 7/8/9» (siic.lu.lv): относятся к программе до реформы Skola2030, как источник текущего содержания отклонены.
+
+---
+
+# Источники: Германия
+
+Все ссылки открыты и прочитаны (если не указано иное).
+
+## KMK
+- https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bildungsstandards-Primarbereich-Mathematik.pdf : Bildungsstandards Mathematik, Primarbereich (Beschluss 2004, in der Fassung vom 23.06.2022).
+- https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf : Bildungsstandards Mathematik, Erster (ESA) und Mittlerer Schulabschluss (MSA), Fassung 23.06.2022, Leitideen und Kompetenzen.
+- https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf : Bildungsstandards Mathematik für die Allgemeine Hochschulreife, Beschluss 18.10.2012, Leitideen L1-L5 für gA und eA.
+- https://www.kmk.org/themen/qualitaetssicherung-in-schulen/bildungsstandards.html : страница KMK со списком действующих стандартов (подтверждает версии 2022 для Primar и Sek I, 2012 для Abitur).
+
+## LehrplanPLUS Bayern (ISB)
+- https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1/mathematik : Grundschule Mathematik 1/2.
+- https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/mathematik : Grundschule Mathematik 3/4.
+- https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/mathematik : Gymnasium Mathematik 5 (аналогично .../6, .../7, .../8, .../9, .../10, .../11 для соответствующих классов).
+- https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/regulaer : Gymnasium Mathematik 12 (regulär).
+- https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/mathematik : Gymnasium Mathematik 13.
+- https://www.lehrplanplus.bayern.de/fachprofil/gymnasium/mathematik : профиль предмета (найден в поиске, не использовался для строк).
+
+## Не использованы
+- iqb.hu-berlin.de, schulentwicklung.nrw.de : не читались, баварского плана и стандартов KMK достаточно для всех классов.
+
+---
+
+# Источники по Испании
+
+Прочитаны целиком или нужные разделы:
+- https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296 : Real Decreto 157/2022, Primaria (я читал консолидированный PDF https://www.boe.es/buscar/pdf/2022/BOE-A-2022-3296-consolidado.pdf, раздел Matemáticas, три цикла).
+- https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975 : Real Decreto 217/2022, ESO (PDF consolidado, Matemáticas 1º–3º, Matemáticas A, Matemáticas B).
+- https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521 : Real Decreto 243/2022, Bachillerato (PDF consolidado, Matemáticas I, II, Aplicadas CCSS I, II, Generales).
+- https://www.boe.es/buscar/act.php?id=BOE-A-2024-11858 : Real Decreto 534/2024, acceso a la universidad (PDF consolidado, artículos 12 y 13: estructura y características de los ejercicios).
+- https://vrestudiantes.unex.es/wp-content/uploads/sites/23/2025/11/AnexoI_MatematicasII_28_10_2025.pdf : презентация комиссии PAU Extremadura по Matemáticas II 2025/26 (4 раздела по 2,5 балла, матрица спецификаций на основе RD 243/2022).
+- https://colegiohipatia.fuhem.es/phocadownload/Curso2025-26/PROGRAMACIONES/Dpto%20MATEMÁTICAS/Programación%202º%20ESO%20Matemáticas.pdf : школьная программация 2º ESO в Мадриде (только для ориентира порядка тем, не источник пунктов CSV).
+- https://www.comunidad.madrid/docs/assets/2025/10/31/20251028_plan_rescate_matematicas_guia_dgeipe_002.pdf : «Plan de Rescate de las Matemáticas» Мадрида (контекст, 2025/26, в CSV не использован).
+
+Найдены, но НЕ прочитаны (недоступны из рабочей среды или файл не открылся):
+- https://www.bocm.es/boletin/CM_Orden_BOCM/2022/07/26/BOCM-20220726-2.PDF : Decreto 65/2022 Мадрид, ESO (нет доступа к хосту).
+- BOCM n.º 169 от 18.07.2022 : Decreto 61/2022 Мадрид, Primaria (нет доступа к хосту). Изменён Decreto 59/2024.
+- https://www.uam.es/uam/media/doc/1606943033578/presentacion-matematicasii-pau2026.pdf : презентация UAM по PAU 2026 (при загрузке 404; сведения о модели CRUE взяты из резюме поиска, не проверены).
+- https://www.boe.es/eli/es/rd/2025/06/17/482 : RD 482/2025, изменение переходных положений RD 534/2024 (только заголовок в выдаче).
