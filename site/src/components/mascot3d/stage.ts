@@ -15,6 +15,7 @@
 
 import { play } from '../anim/sound';
 import { initProps } from './props';
+import { sideOf, steady, steadyX } from './steady';
 
 interface Clip { file: string; file1x?: string; frames: number; cols: number; loop: boolean; penTip: number[][] | null; penDown?: [number, number]; bodyDx?: number; release?: number }
 interface Manifest { fps: number; frameW: number; frameH: number; clips: Record<string, Clip> }
@@ -86,6 +87,7 @@ export function initStage(root: HTMLElement): void {
   // работа на месте: reach = клип и кадр, у которого кончик руки должен лечь ровно на aim (по нему ставится тело)
   let reach: { name: string; f: number } | null = null, penFlip = false, wasPin = false, wasPen = false, drawT = 0;
   let hop: { x: number; y: number; t: number; dur: number } | null = null, hopFor: object | null = null; // перелёт: откуда (окно)
+  let toSide = false; const sx = steady(); // решение «у рисунка» прошлого кадра и цель по x без дрожи (steady.ts)
   const applyFlip = () => { tiltShown = tilt; flipEl.style.transform = `${Math.abs(tilt) > 0.3 ? `rotate(${tilt.toFixed(1)}deg) ` : ''}${flipped ? 'scaleX(-1)' : ''}`; };
 
   const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
@@ -230,13 +232,13 @@ export function initStage(root: HTMLElement): void {
   const inColumn = () => { const o = bodyAt(pos.x, pos.y); return o.l < vw - gap && o.r > gap; };
   const target = (): Pt => {
     const h = home();
-    if (min || !panel.hidden || !rest || !roomy) return h;
+    if (min || !panel.hidden || !rest || !roomy) return (toSide = false), h;
     const hh = H0 * S * zoom, sp = side(aim ? aim.y - sy - tipDrop() : null);
-    const onScreen = sp.y - hh / 2 >= 56 && sp.y + hh / 2 <= vh - 4;
+    // широкий экран: в колонку текста входим и выходим только на высоте рисунка; решение с гистерезисом
+    const { onScreen, side: at } = sideOf(toSide, sp.y, hh, vh, wide ? { py: pos.y, top: sp.top, bot: sp.bot } : undefined);
+    toSide = at;
     if (!wide) return onScreen ? sp : h;
-    // широкий экран: в колонку текста входим и выходим только на высоте рисунка
-    const level = pos.y >= sp.top - 3 && pos.y <= sp.bot + 3;
-    if (onScreen) return { x: level ? sp.x : h.x, y: sp.y };
+    if (onScreen) return { x: at ? sp.x : h.x, y: sp.y };
     return inColumn() ? { x: h.x, y: clamp(pos.y, sp.top, sp.bot) } : h;
   };
 
@@ -730,6 +732,7 @@ export function initStage(root: HTMLElement): void {
     }
     if (!held) clear(tg);
     if (!held && !min) tg = inView(tg);
+    if (!held) tg.x = steadyX(sx, tg.x, now);
     if (working !== wasBusy) root.classList.toggle('is-busy', (wasBusy = working));
     const zt = min ? 0.8 : pin ? PEN_ZOOM : 1;
     if (calm) { pos.x = tg.x; pos.y = tg.y; zoom = zt; place(); return; }
@@ -750,7 +753,7 @@ export function initStage(root: HTMLElement): void {
       } else { pos.x = to.x; pos.y = to.y; vel.x = vel.y = 0; }
     } else {
       if (dy && !held) pos.y -= inCol ? dy : clamp(dy, -60, 60) * 0.5; // у рисунка едет вместе со страницей, на поле мягко догоняет
-      const k = held ? 110 : rest ? 120 : 42, c = held ? 12 : rest ? 22 : 8.4;
+      const k = held ? 110 : rest ? 120 : 42, c = held ? 12 : rest ? 22 : 12; // без рисунка почти критическое демпфирование: не раскачивается
       vel.x += ((tg.x - pos.x) * k - vel.x * c) * dt;
       vel.y += ((tg.y - pos.y) * k - vel.y * c) * dt;
       pos.x += vel.x * dt;
