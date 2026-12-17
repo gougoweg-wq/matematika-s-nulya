@@ -13,7 +13,7 @@
       "Покажу на деле!"
     ],
     "guide": {
-      "hello": "Привет! Лечу с тобой. Вопрос? Жми на меня",
+      "hello": "Привет! Лечу с тобой. Вопрос? Жми на «?»",
       "half": "Полпути! Мозг прокачан",
       "tasks": "Задачи! Ошибаться можно",
       "games": "О, игры! Люблю",
@@ -23,9 +23,32 @@
       "faqTitle": "Что непонятно?",
       "faqEmpty": "Тут пока нет готовых ответов. Спроси педагога, он точно знает",
       "back": "Другие вопросы",
-      "open": "Помощник RTS: открыть вопросы по теме",
+      "open": "Помощник RTS: тыкни или перетащи меня",
       "min": "Свернуть помощника",
-      "close": "Закрыть"
+      "close": "Закрыть",
+      "ask": "Вопросы по теме",
+      "we": "Давай вместе: я начну, ты продолжи",
+      "you": "Теперь ты сам. Я рядом",
+      "miss": "Упс, не сюда.",
+      "praise": [
+        "Точно!",
+        "Вот это да, сам!",
+        "Красота!",
+        "Мозг включён!"
+      ],
+      "poke": [
+        "Ой, щекотно!",
+        "Я тут, я тут!",
+        "Хи-хи! Ещё раз?"
+      ],
+      "why": {
+        "make-ten": "Десяток считать легко. Поэтому сначала собираем 10",
+        "ten-bundle": "Связка из 10 не разбегается. Её удобно считать",
+        "split-number": "Разложил на части, а всего столько же",
+        "finger-pairs": "Загни своё число. Что торчит, то и пара до 10",
+        "staircase": "На 10 делаем остановку. Так не собьёшься",
+        "equal-scales": "Равно значит: чаши на одном уровне"
+      }
     }
   },
   "en": {
@@ -42,7 +65,7 @@
       "Let me show you!"
     ],
     "guide": {
-      "hello": "Hi! I fly with you. Question? Tap me",
+      "hello": "Hi! I fly with you. Question? Tap the «?»",
       "half": "Halfway! Brain upgraded",
       "tasks": "Tasks! Mistakes are fine",
       "games": "Oh, games! Love them",
@@ -52,9 +75,32 @@
       "faqTitle": "What is unclear?",
       "faqEmpty": "No ready answers here yet. Ask your teacher, they know for sure",
       "back": "Other questions",
-      "open": "RTS helper: open questions about this topic",
+      "open": "RTS helper: poke me or drag me",
       "min": "Hide the helper",
-      "close": "Close"
+      "close": "Close",
+      "ask": "Questions about this topic",
+      "we": "Let us do it together: I start, you go on",
+      "you": "Now you. I am right here",
+      "miss": "Oops, not there.",
+      "praise": [
+        "Exactly!",
+        "Wow, all by yourself!",
+        "Beautiful!",
+        "Brain is on!"
+      ],
+      "poke": [
+        "Hey, that tickles!",
+        "I am here, I am here!",
+        "Hee hee! Again?"
+      ],
+      "why": {
+        "make-ten": "A ten is easy to count. So first we make 10",
+        "ten-bundle": "A bundle of 10 stays together. Easy to count",
+        "split-number": "Split into parts, and the total is the same",
+        "finger-pairs": "Fold your number. What sticks up is its pair to 10",
+        "staircase": "We stop at 10. That way you do not get lost",
+        "equal-scales": "Equals means the pans are level"
+      }
     }
   }
 }

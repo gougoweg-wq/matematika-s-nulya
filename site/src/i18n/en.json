@@ -50,6 +50,8 @@
   "task.timer": "Timer",
   "task.score": "Solved: {n}",
   "anim.prev": "Back",
+  "anim.again": "Show me again",
+  "anim.sound": "Sound",
   "anim.next": "Next",
   "anim.reset": "Start over",
   "methods.other": "Other methods",

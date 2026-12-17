@@ -37,6 +37,10 @@ locals.anDefs = true;
       <button type="button" class="btn lime" data-act="next">{t(lang, 'anim.next')}</button>
       <button type="button" class="btn ghost" data-act="reset" disabled>{t(lang, 'anim.reset')}</button>
     </div>
+    <div class="an-more">
+      <button type="button" class="an-link" data-act="again">{t(lang, 'anim.again')}</button>
+      <button type="button" class="an-link an-snd" data-act="sound" aria-pressed="false">{t(lang, 'anim.sound')}</button>
+    </div>
     <p class="an-stepno" aria-hidden="true">{fill(strings.stepOf, { n: 1, total: frames.length })}</p>
     <slot />
   </div>

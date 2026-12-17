@@ -2,6 +2,8 @@
    Кадр = список элементов с одинаковыми ключами во всех кадрах: так CSS-переходы плавно двигают их от кадра к кадру.
    Всё чистое и тестируемое; DOM нужен только в mount(). Слова берутся из i18n, в коде их нет. */
 
+import { play, setSound, soundOn } from './sound';
+
 export type Kind = 'c' | 't' | 'p' | 'g'; // круг, текст, контур, готовая картинка (html)
 
 export interface Item {
@@ -165,27 +167,80 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     for (const k of pend) svg.querySelector(`[data-k="${k}"]`)?.classList.add('an-tap');
     if (doEl) doEl.textContent = pend.length ? t!.hint : '';
   };
-  const tap = (e: MouseEvent) => {
-    const t = task();
-    const pend = t ? t.keys.filter((k) => !done.includes(k)) : [];
-    if (!pend.length) return;
+  const pending = () => { const t = task(); return t ? t.keys.filter((k) => !done.includes(k)) : []; };
+  /** Что ребёнок задел: сам предмет или ближайший из тех, что можно нажать (маленьким пальцам). */
+  const pick = (e: MouseEvent): string => {
+    const pend = pending();
     let key = (e.target as Element).closest?.('[data-k]')?.getAttribute('data-k') ?? '';
-    if (!pend.includes(key)) {
-      // маленьким пальцам: берём ближайший из тех, что можно нажать
-      let best = 44;
-      key = '';
-      for (const k of pend) {
-        const r = svg.querySelector(`[data-k="${k}"]`)!.getBoundingClientRect();
-        const d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
-        if (d < best) { best = d; key = k; }
-      }
+    if (pend.includes(key)) return key;
+    let best = 44;
+    key = '';
+    for (const k of pend) {
+      const r = svg.querySelector(`[data-k="${k}"]`)!.getBoundingClientRect();
+      const d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+      if (d < best) { best = d; key = k; }
     }
-    if (!key) return;
-    done.push(key);
-    if (done.length >= (t!.need ?? t!.keys.length)) { show(step + 1); return; }
+    return key;
+  };
+  /** Кадр, когда нажата часть предметов. */
+  const partial = (dn: string[]): Item[] => {
+    if (!dn.length) return frames[step].items;
+    if (anim.tapFrame) return anim.tapFrame(p, S, step, dn);
     const nextItems = frames[step + 1].items;
-    applyItems(svg, anim.tapFrame ? anim.tapFrame(p, S, step, done) : frames[step].items.map((i) => (done.includes(i.k) ? nextItems.find((n) => n.k === i.k) ?? i : i)));
-    markTaps();
+    return frames[step].items.map((i) => (dn.includes(i.k) ? nextItems.find((n) => n.k === i.k) ?? i : i));
+  };
+  const say = (name: string, detail: Record<string, unknown> = {}) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+  /** Предмет нажат или донесён до места (ребёнком или маскотом). */
+  const doTap = (key: string) => {
+    const t = task();
+    if (!t || !pending().includes(key)) return;
+    done.push(key);
+    play('pop');
+    say('an:tap', { key });
+    if (done.length >= (t.need ?? t.keys.length)) { show(step + 1, 'tap'); play('ding'); }
+    else { applyItems(svg, partial(done)); markTaps(); }
+    // приземление: предмет сплющивается и распрямляется
+    const fx = svg.querySelector(`[data-k="${key}"] > .an-fx`);
+    if (fx && fx.getAttribute('class') === 'an-fx') fx.classList.add('an-land');
+  };
+  let skipClick = false;
+  const tap = (e: MouseEvent) => {
+    if (skipClick) { skipClick = false; return; }
+    if (!pending().length) return;
+    const key = pick(e);
+    if (key) doTap(key);
+    else say('an:miss');
+  };
+  // перетаскивание пальцем или мышью: донёс ближе к месту, чем было, значит положил
+  let drag: { key: string; el: SVGElement; x0: number; y0: number; moved: boolean; x: number; y: number } | null = null;
+  const down = (e: PointerEvent) => {
+    const key = pending().length ? pick(e) : '';
+    if (key) drag = { key, el: svg.querySelector<SVGElement>(`[data-k="${key}"]`)!, x0: e.clientX, y0: e.clientY, moved: false, x: 0, y: 0 };
+  };
+  const move = (e: PointerEvent) => {
+    if (!drag) return;
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
+      drag.moved = true;
+      svg.setPointerCapture(e.pointerId);
+      drag.el.classList.add('an-drag');
+    }
+    const m = svg.getScreenCTM()!;
+    drag.x = (e.clientX - m.e) / m.a;
+    drag.y = (e.clientY - m.f) / m.d;
+    drag.el.style.transform = `translate(${drag.x}px,${drag.y}px) scale(1.15)`;
+  };
+  const up = (e: PointerEvent) => {
+    const d = drag;
+    drag = null;
+    if (!d || !d.moved) return;
+    skipClick = true;
+    setTimeout(() => (skipClick = false), 60);
+    d.el.classList.remove('an-drag');
+    const from = partial(done).find((i) => i.k === d.key), to = partial([...done, d.key]).find((i) => i.k === d.key) ?? (step < frames.length - 1 ? frames[step + 1].items.find((i) => i.k === d.key) : undefined);
+    const same = !from || !to || Math.hypot(to.x - from.x, to.y - from.y) < 12;
+    if (e.type === 'pointerup' && (same || Math.hypot(d.x - to!.x, d.y - to!.y) < Math.hypot(d.x - from!.x, d.y - from!.y))) doTap(d.key);
+    else { applyItems(svg, partial(done)); if (e.type === 'pointerup') say('an:miss'); } // не донёс: предмет пружинит обратно
   };
 
   const rebuild = () => {
@@ -195,7 +250,7 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     svg.setAttribute('aria-label', svgLabel);
     if (print) print.innerHTML = printHtml(frames, labels, svgLabel, anim.viewBox);
   };
-  const show = (n: number) => {
+  const show = (n: number, by: 'nav' | 'tap' | 'again' = 'nav') => {
     step = Math.min(frames.length - 1, Math.max(0, n));
     if (step > 0) root.classList.add('an-seen', 'an-go');
     done = [];
@@ -210,7 +265,7 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     reset.disabled = step === 0;
     next.disabled = step === frames.length - 1;
     // объёмный маскот (mascot3d/stage.ts) слушает шаги: показывает, радуется, дорисовывает
-    root.dispatchEvent(new CustomEvent('an:step', { bubbles: true, detail: { step, items: frames[step].items } }));
+    say('an:step', { step, items: frames[step].items, by, task: task(), tap: doTap });
   };
   const syncInputs = () => {
     const rg = anim.ranges?.(p) ?? {};
@@ -243,7 +298,7 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
     root.classList.add('an-seen');
     const intro = root.dataset.intro;
     // если на странице есть объёмный маскот, он сам подлетит, скажет реплику и нарисует кадр (вызовет go)
-    if (!root.dispatchEvent(new CustomEvent('an:seen', { bubbles: true, cancelable: true, detail: { go, intro: intro ?? '', items: () => frames[step].items } }))) return;
+    if (!root.dispatchEvent(new CustomEvent('an:seen', { bubbles: true, cancelable: true, detail: { go, intro: intro ?? '', items: () => frames[step].items, info: () => ({ step, items: frames[step].items, task: task(), tap: doTap }) } }))) return;
     if (!intro || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
     caption.textContent = intro;
     setTimeout(go, 1400);
@@ -253,6 +308,22 @@ export function mount<P extends Record<string, any>>(root: HTMLElement, anim: An
   next.addEventListener('click', () => show(step + 1));
   reset.addEventListener('click', () => show(0));
   svg.addEventListener('click', tap);
+  svg.addEventListener('pointerdown', down);
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerup', up);
+  svg.addEventListener('pointercancel', up);
+  // «Покажи ещё раз»: шаг проигрывается заново (маскот снова рисует и приносит)
+  root.querySelector('[data-act="again"]')?.addEventListener('click', () => {
+    if (step === 0) { show(0, 'again'); return; }
+    const n = step;
+    show(n - 1, 'again');
+    setTimeout(() => { if (step === n - 1) show(n, 'again'); }, 450);
+  });
+  const snd = root.querySelector<HTMLButtonElement>('[data-act="sound"]');
+  const syncSound = () => snd?.setAttribute('aria-pressed', String(soundOn()));
+  snd?.addEventListener('click', () => setSound(!soundOn()));
+  document.addEventListener('an:sound', syncSound);
+  syncSound();
   for (const el of inputs) el.addEventListener('input', () => setParams({ ...p, [el.dataset.in!]: Number(el.value) }));
   root.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement) return;

@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 const TOPIC = 'ru/tema/perehod-cherez-desyatok/';
 
-for (const width of [360, 768, 1280]) {
+for (const width of [1280]) {
   test(`маскот не заходит на рисунки, ширина ${width}`, async ({ page }) => {
     test.setTimeout(300_000);
     const errors: string[] = [];

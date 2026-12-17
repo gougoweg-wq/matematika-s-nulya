@@ -41,8 +41,9 @@ const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<strin
     <span class="m3-2d" aria-hidden="true">
       {(['idle', 'points', 'cheer', 'think'] as const).map((p) => <span class={`m3-pose m3-${p}`}><Mascot pose={p} size={96} lang={lang} /></span>)}
     </span>
-    <button type="button" class="m3-me" data-m3-me aria-label={L.open} aria-expanded="false"></button>
+    <button type="button" class="m3-me" data-m3-me aria-label={L.open}></button>
     <button type="button" class="m3-min" data-m3-min aria-label={L.min}>×</button>
+    <button type="button" class="m3-ask" data-m3-ask aria-label={L.ask} aria-expanded="false">?</button>
   </div>
 </aside>
 
@@ -72,6 +73,13 @@ const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<strin
   .m3-fly:hover .m3-min, .m3-min:focus-visible { opacity: 1; }
   @media (hover: none) { .m3-min { opacity: .85; } }
   .m3.is-min .m3-min, .m3.is-busy .m3-min { display: none; }
+  .m3-flip { transform-origin: 50% 12%; }
+  .m3-me { touch-action: none; cursor: grab; }
+  .m3.is-grab .m3-me { cursor: grabbing; }
+  .m3-ask { all: unset; position: absolute; right: 12%; top: 2%; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); border: 2px solid var(--ink); font: 800 16px/26px var(--font-head); text-align: center; cursor: pointer; pointer-events: auto; }
+  .m3-ask::after { content: ""; position: absolute; inset: -8px; }
+  .m3-ask:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+  .m3.is-min .m3-ask, .m3.is-grab .m3-ask { display: none; }
   .m3-say { position: absolute; left: 0; top: 0; max-width: min(250px, calc(100vw - 110px)); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 18px 18px 18px 5px; padding: 9px 13px; font: 600 15px/1.3 var(--font-text); box-shadow: 4px 5px 0 rgba(4, 7, 37, .14); pointer-events: auto; cursor: pointer; }
   .m3-say.is-left { border-radius: 18px 18px 5px 18px; }
   .m3-hush { all: unset; position: absolute; right: -9px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/22px var(--font-text); text-align: center; cursor: pointer; }
@@ -95,10 +103,23 @@ const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<strin
   .m3-ans .btn { padding: 8px 14px; font-size: 14px; }
   @keyframes m3-in { from { transform: translateY(6px) scale(.94); opacity: 0; } }
   /* узкий экран: вопросы открываются листом над маскотом */
-  @media (max-width: 699px) { .m3-min { display: none; } .m3-say { font-size: 14px; padding: 7px 11px; } }
+  @media (max-width: 699px) { .m3-ask { right: auto; left: -4%; top: 8%; width: 22px; height: 22px; font-size: 14px; line-height: 22px; } .m3-min { display: none; } .m3-say { font-size: 14px; padding: 7px 11px; } }
   @media (max-width: 1179px) { .m3-panel { left: auto; top: auto; right: 8px; bottom: 96px; transform-origin: 100% 100%; } }
   @media (prefers-reduced-motion: reduce) { .m3-say > span, .m3-panel { animation: none; } }
   @media print { .m3 { display: none !important; } }
+  /* объёмные предметы (props.ts): плоский SVG остаётся для печати и reduced-motion */
+  .m3-3d { display: none; }
+  html.m3-props .m3-3d { display: inline; }
+  html.m3-props .an-live [data-m3] > .an-fx > .an-s { visibility: hidden; }
+  html.m3-props .an-live [data-k="stairs"][data-m3] > .an-fx > .an-s { visibility: visible; }
+  html.m3-props .an-live [data-k="stairs"][data-m3] > .an-fx > .an-s > path + path { display: none; }
+  html.m3-props .an .fx-draw > .m3-3d { animation: an-fade .45s ease-out backwards; animation-delay: calc(var(--d, 0ms) + .45s); }
+  html.m3-props .an.an-pen .an-live .fx-draw > .m3-3d { animation: none; opacity: 0; }
+  /* контур дорисован: вспышка (an-alive), и штрих сменяется объёмным предметом */
+  html.m3-props .an.an-pen .an-live .inked .fx-draw > .m3-3d { opacity: 1; animation: an-alive .5s cubic-bezier(.34, 1.56, .64, 1) backwards; transform-box: fill-box; transform-origin: center; }
+  html.m3-props .an-live .card-res ~ .m3-3d { filter: drop-shadow(0 0 4px #bbff2c) drop-shadow(0 0 1px #bbff2c); }
+  html.m3-props .an-live .card-bad ~ .m3-3d { filter: hue-rotate(-75deg) saturate(1.6); }
+  @media print { .m3-3d { display: none !important; } .an-live [data-m3] > .an-fx > .an-s { visibility: visible !important; } }
 </style>
 
 <script>

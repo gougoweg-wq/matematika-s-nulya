@@ -32,7 +32,7 @@ describe('маскот RTS', () => {
   it('реплики: есть на ru и en, без длинного тире', () => {
     for (const l of ['ru', 'en'] as const) {
       expect(i18n[l].intro.length).toBeGreaterThan(1);
-      for (const k of ['hello', 'half', 'tasks', 'games', 'done', 'doneNoGames', 'toGames', 'faqTitle', 'faqEmpty', 'back', 'open', 'min', 'close'] as const) expect(i18n[l].guide[k]).toBeTruthy();
+      for (const k of ['hello', 'half', 'tasks', 'games', 'done', 'doneNoGames', 'toGames', 'faqTitle', 'faqEmpty', 'back', 'open', 'min', 'close', 'ask', 'we', 'you', 'miss'] as const) expect(i18n[l].guide[k]).toBeTruthy();
     }
     expect(JSON.stringify(i18n)).not.toContain('—');
   });

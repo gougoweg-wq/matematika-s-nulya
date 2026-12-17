@@ -50,6 +50,8 @@
   "task.timer": "Таймер",
   "task.score": "Решено: {n}",
   "anim.prev": "Назад",
+  "anim.again": "Покажи ещё раз",
+  "anim.sound": "Звук",
   "anim.next": "Дальше",
   "anim.reset": "Сначала",
   "methods.other": "Другие способы",
