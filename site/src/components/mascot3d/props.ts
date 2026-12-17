@@ -6,11 +6,13 @@
 
 interface Prop { file: string; file2x: string; w: number; h: number; [p: string]: any }
 
+import { coinPhysics } from './coins';
+
 const NS = 'http://www.w3.org/2000/svg';
 /** Ладошки (спрайты hand_l_*, px 1x): рамка поднятого пальца для тыка и кончик [поднятый, загнутый]; f0 большой палец, кончик сбоку. */
-const FINGER_BOX = [[105, 115, 94, 50], [114, 36, 44, 64], [97, 26, 32, 69], [80, 32, 23, 71], [58, 56, 28, 55]];
-// загнутые f1..f4: x по середине загнутого пальца (замер спрайтов hand_l_f*_down), иначе номера 2 и 3 сливаются
-const FINGER_TIP = [[[198, 129], [154, 177]], [[152, 36], [126, 84]], [[121, 26], [110, 84]], [[87, 32], [92, 86]], [[60, 56], [76, 95]]];
+const FINGER_BOX = [[137, 161, 82, 64], [140, 75, 46, 51], [112, 59, 38, 55], [77, 70, 40, 51], [46, 97, 44, 42]];
+// замер спрайтов мультяшной ладошки (props.py, HANDKEY): кончик поднятого пальца и верх загнутого, у большого пальца край справа
+const FINGER_TIP = [[[219, 177], [143, 175]], [[173, 75], [158, 124]], [[133, 59], [128, 115]], [[93, 70], [97, 121]], [[62, 97], [73, 135]]];
 /** Где стоит элемент anim (x, y, поворот) по его style. */
 const at = (el: Element | null | undefined): [number, number, number] => {
   const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el?.getAttribute('style') ?? '');
@@ -41,7 +43,7 @@ const COIN: Record<string, string> = { 'an-ca': 'navy', 'an-cv': 'purple', 'an-c
 export let tossCoin: (fx: SVGElement, x: number, y: number, land: () => void) => boolean = () => false;
 
 export function initProps(base: string): void {
-  let items: Record<string, Prop> | null = null, loading: Promise<void> | null = null;
+  let items: Record<string, Prop> | null = null, loading: Promise<void> | null = null, phys: ReturnType<typeof coinPhysics> | null = null;
   const hi = innerWidth >= 700 && devicePixelRatio > 1;
   const src = (n: string) => `${base}${hi ? items![n].file2x : items![n].file}`;
   /** Картинка предмета n: точка (ax, ay) спрайта (в px 1x) встаёт в (x, y), масштаб sx, sy. */
@@ -128,7 +130,7 @@ export function initProps(base: string): void {
     } else if (kind === 'finger-pairs') {
       // ладошки: ладонь и пальцы на общем холсте 240×330, якорь (108 | 132, 165). Левая рука: f0 большой … f4 мизинец,
       // правая зеркальна. Спрайт пальца лежит в своём элементе f0..f9 (туда же тык), обратный сдвиг/поворот ставит его на место.
-      const S = 0.78, X0 = 74.3, Y0 = 161;
+      const S = 0.6, X0 = 80, Y0 = 150; // мультяшная ладошка крупнее в холсте: меньше масштаб, манжета кончается у низа рисунка
       const hx = (u: number, r: boolean) => (r ? 420 - X0 - S * (u - 108) : X0 + S * (u - 108)), hy = (v: number) => Y0 + S * (v - 165);
       const hand = (r: boolean, n: string) => img(`hand_${r ? 'r' : 'l'}_${n}`, r ? 132 : 108, 165, r ? 420 - X0 : X0, Y0, S, S, ' pointer-events="none"');
       put('palmL', `<g transform="translate(-89 -144)">${hand(false, 'palm')}</g>`);
@@ -159,6 +161,7 @@ export function initProps(base: string): void {
         (s?.firstElementChild as SVGElement | null)?.style.setProperty('--m3-dx', `${(cx - at(s)[0]).toFixed(1)}px`);
       }
     }
+    phys?.sync(an); // монеты в физике: весы, лоток, тарелка (coins.ts)
   };
 
   let over: SVGSVGElement | null = null;
@@ -171,6 +174,7 @@ export function initProps(base: string): void {
     return over;
   };
   tossCoin = (fx, x0, y0, land) => {
+    if (phys?.side(fx)) return phys.tossSide(fx, land); // весы: монета сразу тело в чаше
     const u = fx.querySelector<SVGUseElement>('use[href^="#an-c"]'), c = COIN[u?.getAttribute('href')?.slice(1) ?? ''], n = `coin_${c}_spin`, p = items?.[n];
     if (!u || !p) return false;
     fx.style.transition = '';
@@ -187,13 +191,18 @@ export function initProps(base: string): void {
     sky().appendChild(fly);
     u.style.visibility = 'hidden'; // статичная фишка (и её тень) ждёт остановки
     const shG = layer.firstElementChild as SVGGElement, box = fly.firstElementChild as SVGSVGElement;
-    const { ys, hit } = coinPath(y0), end = ys.length - 1, t0 = performance.now();
+    const { ys, hit } = coinPath(y0), end = ys.length - 1, t0 = performance.now(), plane = !!phys?.plane(fx), fin = plane ? Math.max(1, hit) : end;
     let landed = false;
     const tick = (now: number) => {
       const i = Math.min(end, Math.floor((now - t0) * 0.06)), x = x0 * Math.max(0, 1 - i / Math.max(1, hit)), y = ys[i], up = Math.min(1, -y / 30);
-      if (!landed && i >= hit) { landed = true; land(); }
+      if (!landed && i >= hit) {
+        landed = true;
+        land();
+        // лоток и тарелка: коснулась клетки, дальше отскок, сдвиг и наклон в физике (coins.ts)
+        if (plane) { layer.remove(); fly.remove(); u.style.visibility = ''; phys!.landPlane(fx, (-x0 / Math.max(1, hit)) * 60); return; }
+      }
       // вращение тормозит к остановке (скорость падает линейно до нуля) и кончается ровно на целом обороте: кадр 0, лицом
-      const f = Math.floor(p.frames * (1 - (1 - i / end) ** 2)) % p.frames, m = (fx as SVGGraphicsElement).getScreenCTM();
+      const f = Math.floor(p.frames * (1 - (1 - Math.min(1, i / fin)) ** 2)) % p.frames, m = (fx as SVGGraphicsElement).getScreenCTM();
       if (m) fly.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e.toFixed(1)} ${m.f.toFixed(1)})`); // клетка на экране (прокрутка)
       box.setAttribute('x', (x - ax * k).toFixed(2));
       box.setAttribute('y', (y - ay * k).toFixed(2));
@@ -215,6 +224,7 @@ export function initProps(base: string): void {
   const near = new Set<HTMLElement>();
   const load = () => (loading ??= fetch(`${base}manifest.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then((m: { items: Record<string, Prop> }) => {
     items = m.items;
+    phys = coinPhysics({ items, src, img, sky });
     defs();
     for (const c of Object.values(COIN)) new Image().src = src(`coin_${c}_spin`); // лист вращения нужен в момент броска
     document.documentElement.classList.add('m3-props');

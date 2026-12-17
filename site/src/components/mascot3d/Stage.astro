@@ -121,6 +121,8 @@ const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<strin
   html.m3-props .an-live .card-bad ~ .m3-3d { filter: hue-rotate(-75deg) saturate(1.6); }
   /* ладошки: загнутый палец (класс fold, в anim сжат по высоте до 0,3) показывает спрайт «вниз» без сжатия и пружинит */
   html.m3-props .an[data-an="finger-pairs"] .an-live .an-i[data-m3] { transition: opacity .35s ease; }
+  html.m3-props .an .an-live .an-i.m3-js { transition: opacity .35s ease !important; } /* весы в физике: двигает coins.ts */
+  html.m3-props .an .an-live .an-i.m3-js .an-sk { display: none; }
   html.m3-props .an-live .m3-fdn { display: none; }
   html.m3-props .an-live .fold ~ .m3-3d .m3-fc { transform: scale(1, 3.3333); }
   html.m3-props .an-live .fold ~ .m3-3d .m3-fup { display: none; }
