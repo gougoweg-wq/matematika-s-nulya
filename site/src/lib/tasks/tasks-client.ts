@@ -29,6 +29,7 @@ function initCard(card: HTMLElement, root: HTMLElement) {
       if (input.readOnly || !input.value.trim()) return;
       const res = checkAnswer(input.value, answer, final ? mistakes : []);
       if (res.ok) {
+        window.dispatchEvent(new CustomEvent('rts:answer', { detail: { ok: true, el: input } }));
         input.readOnly = true;
         btn.disabled = true;
         row.classList.add('ok');
@@ -46,6 +47,7 @@ function initCard(card: HTMLElement, root: HTMLElement) {
         return;
       }
       tries++;
+      window.dispatchEvent(new CustomEvent('rts:answer', { detail: { ok: false, el: input } }));
       let html = nohint ?? '';
       const tag = res.mistakeTag;
       if (tag && mistakeText.has(tag)) html = mistakeText.get(tag)!;

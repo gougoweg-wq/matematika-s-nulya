@@ -523,6 +523,19 @@ export function initStage(root: HTMLElement): void {
     window.setTimeout(() => { if (task === t && pendingKey()) pointAt(pendingKey(), 2200, true); }, 1000);
   });
 
+  /* задачи и вопросы с выбором: неверно, маскот подлетает и подбадривает; верно, хвалит */
+  let wrongN = 0;
+  window.addEventListener('rts:answer', (e) => {
+    const { ok, el } = (e as CustomEvent).detail as { ok: boolean; el: Element };
+    if (busy() || !el) return;
+    const r = el.getBoundingClientRect();
+    aim = { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY };
+    pointTo = true;
+    nearUntil = performance.now() + 2500;
+    if (ok) { cheer(); speak(L.praise[praiseN++ % L.praise.length], 2200); }
+    else { setPose('oops', 1100); speak(L.wrong[wrongN++ % L.wrong.length], 3000); }
+  });
+
   const poseOf = (an: HTMLElement, items: Item[]) => {
     const svg = an.querySelector<SVGSVGElement>('.an-live .an-svg')!;
     const ms = items.find((i) => i.k === '_ms' || i.k === 'man');

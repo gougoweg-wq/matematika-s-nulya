@@ -30,6 +30,7 @@
       "we": "Давай вместе: я начну, ты продолжи",
       "you": "Теперь ты сам. Я рядом",
       "miss": "Упс, не сюда.",
+      "wrong": ["Ой, не то. Попробуй ещё раз!", "Почти! Посчитай ещё разок.", "Не страшно, ошибки помогают учиться. Ещё раз?"],
       "praise": [
         "Точно!",
         "Вот это да, сам!",
@@ -82,6 +83,7 @@
       "we": "Let us do it together: I start, you go on",
       "you": "Now you. I am right here",
       "miss": "Oops, not there.",
+      "wrong": ["Oops, not quite. Try again!", "Almost! Count once more.", "No worries, mistakes help us learn. Again?"],
       "praise": [
         "Exactly!",
         "Wow, all by yourself!",

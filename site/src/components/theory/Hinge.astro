@@ -25,6 +25,7 @@ const lang = (Astro.params.lang ?? 'ru') as Lang;
     box.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => {
       box.querySelectorAll<HTMLElement>('[data-why]').forEach((p) => (p.hidden = p.dataset.why !== b.dataset.i));
       b.classList.add(b.dataset.ok === '1' ? 'ok' : 'bad');
+      window.dispatchEvent(new CustomEvent('rts:answer', { detail: { ok: b.dataset.ok === '1', el: b } }));
     }));
   }
 </script>
