@@ -14,12 +14,12 @@
    Нет спрайтов: плоский маскот. prefers-reduced-motion: маскот стоит (poster.webp), клипы не грузятся. */
 
 import { play } from '../anim/sound';
-import { initProps } from './props';
+import { initProps, tossCoin } from './props';
 import { sideOf, steady, steadyX } from './steady';
 
-interface Clip { file: string; file1x?: string; frames: number; cols: number; loop: boolean; penTip: number[][] | null; penDown?: [number, number]; bodyDx?: number; release?: number }
+interface Clip { file: string; file1x?: string; frames: number; cols: number; loop: boolean; penTip: number[][] | null; penDown?: [number, number]; bodyDx?: number; release?: number; grab?: number }
 interface Manifest { fps: number; frameW: number; frameH: number; clips: Record<string, Clip> }
-interface Item { k: string; kind?: string; o?: number; s?: number; sk?: string; fx?: string; delay?: number; cls: string; x: number; y: number; to?: [number, number] }
+interface Item { k: string; kind?: string; html?: string; o?: number; s?: number; sk?: string; fx?: string; delay?: number; cls: string; x: number; y: number; to?: [number, number] }
 interface Pt { x: number; y: number }
 interface Box { l: number; t: number; r: number; b: number }
 /** Штрих: pts = точки линии в координатах страницы; with = соседние предметы, которые проявляются вместе с ним. */
@@ -28,7 +28,7 @@ interface Seg { g: Element; paths: SVGGeometryElement[]; lens: number[]; total: 
 interface Job { root: HTMLElement; segs: Seg[]; i: number; t: number; inking: boolean; lift: boolean; after: () => void }
 type Pose = 'idle' | 'wave' | 'points' | 'cheer' | 'think' | 'oops' | 'hint' | 'place' | 'explain' | 'grab' | 'land' | 'poke' | 'poke2';
 interface StepInfo { step: number; items: Item[]; by?: string; task?: { keys: string[]; hint: string; need?: number } | null; tap?: (k: string) => void }
-interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number; held: boolean }
+interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number; held: boolean; pouch: number; pt: number }
 interface Task { an: HTMLElement; keys: string[]; hint: string; tap: (k: string) => void; done: Set<string>; idleAt: number }
 
 // поза → клип из manifest
@@ -37,7 +37,7 @@ const CLIPS: Record<Pose, string> = {
   explain: 'explain', grab: 'grabbed', land: 'land', poke: 'poke', poke2: 'poke2',
 };
 const HOLD = ['point', 'hint', 'place']; // эти клипы в конце держат позу
-const NEAR = ['point', 'cheer', 'think', 'oops', 'hint', 'place', 'carry', 'explain', 'draw']; // клипы для анимаций: грузим, когда рисунок близко
+const NEAR = ['point', 'cheer', 'think', 'oops', 'hint', 'place', 'carry', 'explain', 'draw', 'pouch_take']; // клипы для анимаций: грузим, когда рисунок близко
 const BODY = { l: 84 / 320, r: 252 / 320, t: 20 / 320, b: 314 / 320 }; // тело в кадре без руки с маркером (доли кадра)
 const MAX_LEAD = 12; // столько штрихов ведёт кончик маркера, остальные проявляются рядом сами
 /* темп, чтобы ребёнок успевал следить глазами: контур лотка 1,5–2 с, число 0,6–0,8 с */
@@ -45,6 +45,9 @@ const PEN_PX = 400; // штрих маркера, px экрана в секун�
 const PEN_MAX = 1.8, PEN_SUM = 6; // самый длинный штрих и весь рисунок, с
 const WRITE_PX = 140; // надпись, px ширины в секунду
 const HOP_MAX = 0.5; // самый долгий перелёт к месту работы, с
+/* мешочек (pouch_take): первая монета шага с начала клипа, следующие с кадра grab; клип быстрее обычного, чтобы монета
+   укладывалась в ~1,2 с; монета вынута через POUCH_OUT кадров после grab, дальше полёт (carry) и place */
+const POUCH_SPEED = 1.5, POUCH_OUT = 6;
 const PEN_ZOOM = 0.75; // за работой маскот чуть меньше: меньше закрывает рисунок
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const spring = (k: number) => 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; // 0 → 1 с лёгким перелётом в конце
@@ -373,20 +376,25 @@ export function initStage(root: HTMLElement): void {
 
   /* маскот приносит и пишет: ничего не возникает само */
   const visible = (i: Item) => (i.o ?? 1) > 0 && !i.k.startsWith('_') && i.k !== 'man' && i.fx !== 'spark';
-  const penned = (i: Item) => i.fx === 'draw' && !!i.sk;
+  const coin = (i: Item) => !!i.html?.includes('"#an-c'); // фишка: её не рисует, а достаёт из мешочка и бросает в клетку
+  const penned = (i: Item) => i.fx === 'draw' && !!i.sk && !coin(i);
   /** Прячет новые предметы и ставит их в очередь: мелкие он приносит рукой, надписи и крупные контуры выводит маркером. */
   const queueDrops = (an: HTMLElement, fresh: Item[]) => {
     const svg = an.querySelector<SVGSVGElement>('.an-live .an-svg')!;
     const m = svg.getScreenCTM()!;
     ctm = { a: m.a, d: m.d, e: m.e, f: m.f, sy: scrollY };
+    const pk = man?.clips.pouch_take;
+    let first = true;
     for (const it of fresh) {
       const el = svg.querySelector<SVGElement>(`[data-k="${it.k}"]`);
       if (!el) continue;
       const w = el.getBoundingClientRect().width;
       el.classList.add('an-wait');
       const tie = el.hasAttribute('data-m3-tie'); // пучок: рука подходит и завязывает, предмет появляется в момент отпускания (props.ts)
-      const d: Drop = { el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false };
+      const d: Drop = { el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false, pouch: -1, pt: 0 };
       if (d.write) d.w = lineOf(d).w;
+      if (coin(it)) el.classList.add('inked'); // контур фишки не рисуется: она видна, как только снят an-wait
+      if (coin(it) && pk) { d.pouch = first ? 0 : pk.grab ?? 0; first = false; } // монету достаёт из мешочка
       drops.push(d);
     }
     for (const d of drops) d.dur = d.write ? clamp(d.w / WRITE_PX, 0.65, 1.3) : clamp(4 / drops.length, 0.28, 0.65);
@@ -431,23 +439,34 @@ export function initStage(root: HTMLElement): void {
     // что в кадре отпускания рука ровно над клеткой
     aim = d.at;
     tip.hidden = true;
-    if (!d.on) { d.on = true; if (!d.tie) d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
-    const carry = man!.clips.carry, place = man!.clips.place, rel = place?.release ?? 12;
+    if (!d.on) { d.on = true; if (!d.tie && d.pouch < 0) d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
+    const carry = man!.clips.carry, place = man!.clips.place, rel = place?.release ?? 12, pk = man!.clips.pouch_take;
     reach = place ? { name: 'place', f: rel } : null;
     d.held = !d.tie; // фишку за рукой ведёт кадр (loop), после того как встало тело
+    // мешочек: по дороге к клетке достаёт монету, она появляется в пальцах на кадре grab
+    let pf = -1;
+    if (pk && d.pouch >= 0) {
+      d.pt += dt;
+      pf = d.pouch + Math.floor(d.pt * man!.fps * POUCH_SPEED);
+      if (pf >= (pk.grab ?? 0)) d.el.classList.remove('an-wait');
+      if (pf >= (pk.grab ?? 0) + POUCH_OUT) pf = d.pouch = -1;
+    }
     if (place && flying(d, d.at)) {
       d.carry += dt;
-      drive = d.tie ? { name: 'place', f: 0 } : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
+      drive = d.tie ? { name: 'place', f: 0 } : pf >= 0 ? { name: 'pouch_take', f: pf } : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
       return;
     }
+    if (pf >= 0) { drive = { name: 'pouch_take', f: pf }; return; } // долетел раньше, чем вынул монету
     d.t += dt;
     const k = d.t / d.dur;
     drive = place ? { name: 'place', f: Math.min(rel, Math.floor(k * rel)) } : null;
     if (k < 1) return;
     d.held = false;
     if (d.tie) d.el.classList.remove('an-wait');
-    // отпустил: фишка долетает до своей клетки и приземляется
+    // отпустил: монета вылетает из руки, падает в клетку, отскакивает и крутится (props.ts); остальное просто долетает
     const fx = d.el.firstElementChild as SVGElement;
+    const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(fx.style.transform);
+    if (!d.tie && m && tossCoin(fx, +m[1], +m[2], () => play('pop'))) { next(); return; }
     fx.style.transition = 'transform .36s cubic-bezier(.3,.6,.4,1)';
     fx.style.transform = '';
     window.setTimeout(() => { fx.style.transition = ''; if (fx.getAttribute('class') === 'an-fx') fx.classList.add('an-land'); play('pop'); }, 360);

@@ -37,3 +37,20 @@ describe('маскот RTS', () => {
     expect(JSON.stringify(i18n)).not.toContain('—');
   });
 });
+
+describe('монета из руки', () => {
+  it('подлетает, падает, отскакивает 1–2 раза с затуханием и встаёт в клетку быстрее секунды', async () => {
+    const { coinPath } = await import('../src/components/mascot3d/props');
+    for (const y0 of [0, -20, 15]) {
+      const { ys, hit } = coinPath(y0);
+      expect(ys.at(-1)).toBe(0);
+      expect(Math.min(...ys)).toBeLessThan(Math.min(0, y0)); // сначала вверх
+      expect(ys.length / 60).toBeLessThan(1);
+      const peaks: number[] = [];
+      for (let i = hit, top = 0; i < ys.length; i++) { if (ys[i] === 0 && top < 0) { peaks.push(top); top = 0; } else top = Math.min(top, ys[i]); }
+      expect(peaks.length).toBeGreaterThanOrEqual(1);
+      expect(peaks.length).toBeLessThanOrEqual(2);
+      if (peaks[1] !== undefined) expect(peaks[1]).toBeGreaterThan(peaks[0]); // второй отскок ниже
+    }
+  });
+});

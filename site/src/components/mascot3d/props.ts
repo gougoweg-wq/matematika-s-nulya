@@ -8,13 +8,37 @@ interface Prop { file: string; file2x: string; w: number; h: number; [p: string]
 
 const NS = 'http://www.w3.org/2000/svg';
 /** Ладошки (спрайты hand_l_*, px 1x): рамка поднятого пальца для тыка и кончик [поднятый, загнутый]; f0 большой палец, кончик сбоку. */
-const FINGER_BOX = [[135, 117, 66, 60], [133, 38, 33, 81], [108, 29, 27, 90], [80, 34, 27, 85], [49, 50, 34, 69]];
-const FINGER_TIP = [[[201, 129], [160, 168]], [[154, 38], [143, 98]], [[123, 29], [119, 98]], [[91, 34], [96, 98]], [[60, 50], [71, 98]]];
+const FINGER_BOX = [[105, 115, 94, 50], [114, 36, 44, 64], [97, 26, 32, 69], [80, 32, 23, 71], [58, 56, 28, 55]];
+// загнутые f1..f4: x по середине загнутого пальца (замер спрайтов hand_l_f*_down), иначе номера 2 и 3 сливаются
+const FINGER_TIP = [[[198, 129], [154, 177]], [[152, 36], [126, 84]], [[121, 26], [110, 84]], [[87, 32], [92, 86]], [[60, 56], [76, 95]]];
 /** Где стоит элемент anim (x, y, поворот) по его style. */
 const at = (el: Element | null | undefined): [number, number, number] => {
   const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el?.getAttribute('style') ?? '');
   return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
 };
+
+/** Высота монеты над клеткой по кадрам 60 fps (вниз плюс, пол 0, единицы фишки радиуса 13): бросок из руки вверх,
+    падение с гравитацией, 1–2 отскока с затуханием. hit: кадр первого касания. */
+export function coinPath(y0: number): { ys: number[]; hit: number } {
+  const G = 1500, dt = 1 / 60, ys: number[] = [];
+  let y = y0, v = -Math.max(260, Math.sqrt(2 * G * Math.max(0, y0 + 12))), hits = 0, hit = 0; // из руки ниже клетки: подбросить выше пола
+  for (let i = 0; i < 120; i++) {
+    v += G * dt;
+    y += v * dt;
+    if (v > 0 && y >= 0) {
+      y = 0;
+      if (!hits++) hit = ys.length;
+      v *= -0.5;
+      if (hits > 2 || -v < 35) { ys.push(0); break; }
+    }
+    ys.push(y);
+  }
+  return { ys, hit };
+}
+const COIN: Record<string, string> = { 'an-ca': 'navy', 'an-cv': 'purple', 'an-cn': 'lime' };
+/** Монета из руки маскота (stage.ts): fx уже сдвинут в руку на (x, y), монета летит в клетку, крутится (coin_*_spin)
+    и встаёт статичной фишкой. land: первое касание. false: это не фишка или объёмных предметов нет. */
+export let tossCoin: (fx: SVGElement, x: number, y: number, land: () => void) => boolean = () => false;
 
 export function initProps(base: string): void {
   let items: Record<string, Prop> | null = null, loading: Promise<void> | null = null;
@@ -88,11 +112,12 @@ export function initProps(base: string): void {
       const b = items!.scale_base;
       put('post', withShadow('scale_base', b.pivot[0], b.pivot[1], 210, 70, 0.5, 152 / (457 - b.pivot[1])));
       // коромысло вращается вокруг pivot, концы на расстоянии 150 от центра (как в equal-scales.ts)
-      const m = items!.scale_beam;
-      put('beam', img('scale_beam', m.pivot[0], m.pivot[1], 0, 0, 150 / (m.pivot[0] - m.left[0])));
-      // чаша висит точкой hang на конце коромысла, дно (plate) на 85 ниже
-      const n = items!.scale_pan, sy = 85 / (n.plate[1] - n.hang[1]);
-      for (const k of ['panL', 'panR']) put(k, img('scale_pan', n.hang[0], n.hang[1], 0, 0, sy * 1.2, sy));
+      const m = items!.scale_beam, mk = 150 / (m.pivot[0] - m.left[0]);
+      put('beam', img('scale_beam', m.pivot[0], m.pivot[1], 0, 0, mk));
+      // чаша висит точкой hang на крючке коромысла (left/right: чуть ниже линии через ось, куда ставит чашу anim),
+      // дно (plate) на 85 ниже этой линии, как в equal-scales.ts: фишки лежат на дне
+      const n = items!.scale_pan, dy = (m.left[1] - m.pivot[1]) * mk, sy = (85 - dy) / (n.plate[1] - n.hang[1]);
+      for (const k of ['panL', 'panR']) put(k, img('scale_pan', n.hang[0], n.hang[1], 0, dy, sy * 1.2, sy));
       put('pivot', '');
     } else if (kind === 'staircase') {
       // ступенька-кубик на каждой колонне: верх (top) на уровне площадки, ширина 20
@@ -136,6 +161,52 @@ export function initProps(base: string): void {
     }
   };
 
+  let over: SVGSVGElement | null = null;
+  const sky = () => {
+    if (over) return over;
+    over = document.createElementNS(NS, 'svg');
+    over.setAttribute('aria-hidden', 'true');
+    over.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:31;pointer-events:none;overflow:visible'; // над маскотом (.m3: 30)
+    document.body.appendChild(over);
+    return over;
+  };
+  tossCoin = (fx, x0, y0, land) => {
+    const u = fx.querySelector<SVGUseElement>('use[href^="#an-c"]'), c = COIN[u?.getAttribute('href')?.slice(1) ?? ''], n = `coin_${c}_spin`, p = items?.[n];
+    if (!u || !p) return false;
+    fx.style.transition = '';
+    fx.style.transform = '';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return true; // без движения: просто встаёт на место
+    const k = 26 / 90, sh = items![`chip_${c}`].shadow as string | undefined, [ax, ay] = p.anchor;
+    // тень фишки: свой файл на холсте фишки (128 px), отдельного предмета в manifest у неё нет
+    const shImg = sh ? `<image href="${base}${hi ? sh.replace('.webp', '@2x.webp') : sh}" x="${(-64 * k).toFixed(2)}" y="${(-64 * k).toFixed(2)}" width="${(128 * k).toFixed(2)}" height="${(128 * k).toFixed(2)}"/>` : '';
+    // тень лежит в клетке (под маскотом), сама монета летит в слое над маскотом: иначе её закрывает его рука
+    const layer = g(`<g>${shImg}</g>`, 'm3-coin'), fly = g(`<svg width="${(p.w * k).toFixed(2)}" height="${(p.h * k).toFixed(2)}" viewBox="0 0 ${p.w} ${p.h}" overflow="hidden">` +
+      `<image href="${src(n)}" width="${p.w * p.cols}" height="${p.h * Math.ceil(p.frames / p.cols)}"/></svg>`, 'm3-coin');
+    layer.setAttribute('pointer-events', 'none');
+    fx.appendChild(layer);
+    sky().appendChild(fly);
+    u.style.visibility = 'hidden'; // статичная фишка (и её тень) ждёт остановки
+    const shG = layer.firstElementChild as SVGGElement, box = fly.firstElementChild as SVGSVGElement;
+    const { ys, hit } = coinPath(y0), end = ys.length - 1, t0 = performance.now();
+    let landed = false;
+    const tick = (now: number) => {
+      const i = Math.min(end, Math.floor((now - t0) * 0.06)), x = x0 * Math.max(0, 1 - i / Math.max(1, hit)), y = ys[i], up = Math.min(1, -y / 30);
+      if (!landed && i >= hit) { landed = true; land(); }
+      // вращение тормозит к остановке (скорость падает линейно до нуля) и кончается ровно на целом обороте: кадр 0, лицом
+      const f = Math.floor(p.frames * (1 - (1 - i / end) ** 2)) % p.frames, m = (fx as SVGGraphicsElement).getScreenCTM();
+      if (m) fly.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e.toFixed(1)} ${m.f.toFixed(1)})`); // клетка на экране (прокрутка)
+      box.setAttribute('x', (x - ax * k).toFixed(2));
+      box.setAttribute('y', (y - ay * k).toFixed(2));
+      box.setAttribute('viewBox', `${(f % p.cols) * p.w} ${Math.floor(f / p.cols) * p.h} ${p.w} ${p.h}`);
+      shG.setAttribute('transform', `translate(${x.toFixed(2)} 0) scale(${(1 - 0.45 * up).toFixed(3)})`); // тень на полу: выше монета, меньше и бледнее
+      shG.setAttribute('opacity', (1 - 0.6 * up).toFixed(2));
+      if (i < end && fx.isConnected) requestAnimationFrame(tick);
+      else { layer.remove(); fly.remove(); u.style.visibility = ''; }
+    };
+    tick(t0); // сразу на месте руки, без кадра в углу экрана
+    return true;
+  };
+
   // печать: в общих спрайтах снова плоский SVG
   const print = (flat: boolean) => document.querySelectorAll('.an-defs .m3-flat, .an-defs .m3-def3d').forEach((e) => e.setAttribute('display', e.classList.contains('m3-flat') === flat ? 'inline' : 'none'));
   addEventListener('beforeprint', () => print(true));
@@ -145,6 +216,7 @@ export function initProps(base: string): void {
   const load = () => (loading ??= fetch(`${base}manifest.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then((m: { items: Record<string, Prop> }) => {
     items = m.items;
     defs();
+    for (const c of Object.values(COIN)) new Image().src = src(`coin_${c}_spin`); // лист вращения нужен в момент броска
     document.documentElement.classList.add('m3-props');
   }));
   const io = new IntersectionObserver((es) => {

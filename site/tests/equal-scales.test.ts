@@ -21,6 +21,10 @@ describe('equal-scales: 8 + 5', () => {
     expect(f.map(beam)).toEqual([-TILT, 0, 0, TILT, TILT]);
     expect(visible(f[0], 'r')).toHaveLength(0);
   });
+  it('сумма слева не видна раньше вопроса: появляется, когда правая чаша загружена', () => {
+    const cl = (fr: (typeof f)[number]) => fr.items.find((i) => i.k === 'cl')!.o ?? 1;
+    expect(f.map(cl)).toEqual([0, 1, 1, 1, 1]);
+  });
   it('убрана ровно одна фишка слева', () => {
     expect(visible(f[2], 'l')).toHaveLength(13);
     expect(visible(f[3], 'l')).toHaveLength(12);
