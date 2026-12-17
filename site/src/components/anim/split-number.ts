@@ -1,6 +1,6 @@
 /* Анимация «Фишки не пропадают»: маскот рисует n фишек на тарелке, они разъезжаются на две тарелки a и b, потом съезжаются обратно.
    Цель: ученик видит, что n = a + b не меняет количество, фишки только лежат по-другому. */
-import { clampInt, fill, grid, mountAll, plural, roundRect, type Anim, type Frame, type Item } from './anim-core';
+import { clampInt, fill, grid, mountAll, plural, type Anim, type Frame, type Item } from './anim-core';
 import { CHIP_SK, drawn, guide, scene, sparks, use } from './anim-art';
 
 export interface P { n: number; a: number }
@@ -53,13 +53,12 @@ export function build(p: P, S: any): Frame[] {
         { k: 'pc', kind: 'g', x: 210, y: CY, html: plate(196), cls: '', o: split ? 0 : 1, sx: split ? 0.6 : 1, ...drawn(first) },
         { k: 'pl', kind: 'g', x: 112, y: CY, html: plate(150), cls: '', o: split ? 1 : 0, sx: split ? 1 : 0.6 },
         { k: 'pr', kind: 'g', x: 312, y: CY, html: plate(150), cls: '', o: split ? 1 : 0, sx: split ? 1 : 0.6 },
-        { k: 'res', kind: 'p', x: 210, y: CY, d: roundRect(210, 100, 50), cls: 'f-none s-lime sw10', o: last ? 0.9 : 0, fx: last ? 'flash' : '' },
         ...chips,
         ...sparks('_sp', 210, CY, 120, 58, last),
-        { k: 'top', kind: 't', x: 210, y: 36, text: top, cls: last ? 't-res' : 't-num t-ink', o: top ? 1 : 0, fx: step === 2 ? 'draw' : last ? 'pop' : '' },
-        { k: 'la', kind: 't', x: 112, y: 166, text: String(a), cls: 't-num t-ink', o: split ? 1 : 0, fx: step === 1 ? 'pop' : '' },
-        { k: 'lb', kind: 't', x: 312, y: 166, text: String(b), cls: 't-num t-violet', o: split ? 1 : 0, fx: step === 1 ? 'pop' : '', delay: step === 1 ? 150 : 0 },
-        { k: 'cnt', kind: 't', x: 240, y: 204, text: last ? `${S.was} ${n}, ${S.now} ${n}: ${S.same}` : was, cls: last ? 't-md t-violet' : 't-md t-muted', ...drawn(first, 900) },
+        { k: 'top', kind: 't', x: 210, y: 28, text: top, cls: last ? 't-res' : 't-num t-ink', o: top ? 1 : 0, fx: step === 2 ? 'draw' : last ? 'pop' : '' },
+        { k: 'la', kind: 't', x: 112, y: 158, text: String(a), cls: 't-num t-ink', o: split ? 1 : 0, fx: step === 1 ? 'pop' : '' },
+        { k: 'lb', kind: 't', x: 312, y: 158, text: String(b), cls: 't-num t-violet', o: split ? 1 : 0, fx: step === 1 ? 'pop' : '', delay: step === 1 ? 150 : 0 },
+        { k: 'cnt', kind: 't', x: 210, y: 197, text: was, cls: 't-md t-muted', o: last ? 0 : 1, ...drawn(first, 900) }, // в конце «было, стало» говорит подпись под рисунком
         mascot,
       ],
     };

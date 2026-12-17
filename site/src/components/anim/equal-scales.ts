@@ -1,7 +1,7 @@
 /* Анимация «Равно как весы»: маскот рисует настоящие весы с чашами на цепочках. Слева выражение a + b (две группы цветов), справа a + b фишек, весы ровно.
    Убрали одну фишку слева: весы наклонились, «теперь не равно». */
-import { clampInt, fill, mountAll, roundRect, type Anim, type Frame, type Item } from './anim-core';
-import { CHIP_SK, drawn, guide, scene, sparks, use } from './anim-art';
+import { clampInt, fill, mountAll, type Anim, type Frame, type Item } from './anim-core';
+import { CHIP_SK, drawn, guide, plateD, scene, sparks, use } from './anim-art';
 
 export interface P { a: number; b: number }
 
@@ -79,10 +79,10 @@ export function build(p: P, _S?: any): Frame[] {
     items.push(
       { k: 'pivot', kind: 'g', x: PIVOT[0], y: PIVOT[1], html: PIVOT_HTML, cls: '', ...drawn(first, 200) },
       ...sparks('_sp', 210, 60, 150, 26, s === 1 || s === 2),
-      { k: 'topb', kind: 'p', x: 210, y: 26, d: roundRect(200, 38, 14), cls: s === 2 ? 'card card-res' : s === 4 ? 'card card-bad' : 'card', ...drawn(first, 900) },
-      { k: 'top', kind: 't', x: 210, y: 34, text: top[s], cls: topCls[s], fx: first ? 'draw' : s % 2 ? 'pop' : 'hop2', delay: first ? 1000 : 0 },
-      { k: 'cl', kind: 't', x: 62, y: 240, text: String(removed[s] ? sum - 1 : sum), cls: 't-num t-ink', fx: s === 3 ? 'pop' : '' },
-      { k: 'cr', kind: 't', x: 358, y: 240, text: rightOn[s] ? String(sum) : '0', cls: 't-num t-ink', fx: s === 1 ? 'pop' : '' },
+      { k: 'topb', kind: 'p', x: 210, y: 26, d: plateD(top[s]), cls: s === 2 ? 'card card-res' : s === 4 ? 'card card-bad' : 'card', ...drawn(first, 900) },
+      { k: 'top', kind: 't', x: 210, y: 26, text: top[s], cls: topCls[s], fx: first ? 'draw' : s % 2 ? 'pop' : 'hop2', delay: first ? 1000 : 0 },
+      { k: 'cl', kind: 't', x: PIVOT[0] - HALF, y: 232, text: String(removed[s] ? sum - 1 : sum), cls: 't-num t-ink', fx: s === 3 ? 'pop' : '' },
+      { k: 'cr', kind: 't', x: PIVOT[0] + HALF, y: 232, text: rightOn[s] ? String(sum) : '0', cls: 't-num t-ink', fx: s === 1 ? 'pop' : '' },
       s === 0 ? guide(MX, MY, 'draws', [150, 120], 0.8) : s === 1 ? guide(MX, MY, 'cheer', undefined, 0.8) : s === 2 ? guide(MX, MY, 'points', [220, 40], 0.8) : s === 3 ? guide(MX, MY, 'oops', undefined, 0.8) : guide(MX, MY, 'think', undefined, 0.8),
     );
     frames.push({ items });

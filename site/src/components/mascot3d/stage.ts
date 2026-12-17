@@ -225,6 +225,8 @@ export function initStage(root: HTMLElement): void {
     const x = spot?.s === 'l' ? rest!.l - 6 - w * (BODY.r - 0.5) : rest!.r + 6 + w * (BODY.r - 0.5); // с той стороны, где он живёт
     return { x, y: clamp(y ?? (top + bot) / 2, top, bot), top, bot };
   };
+  /** Сдвигает точку по x так, чтобы тело целиком было в окне (не обрезалось краем экрана). */
+  const inView = (p: Pt): Pt => { const o = bodyAt(p.x, p.y); return { x: p.x + Math.max(0, 6 - o.l) - Math.max(0, o.r - (vw - 6)), y: p.y }; };
   const inColumn = () => { const o = bodyAt(pos.x, pos.y); return o.l < vw - gap && o.r > gap; };
   const target = (): Pt => {
     const h = home();
@@ -303,7 +305,7 @@ export function initStage(root: HTMLElement): void {
     const svg = an.querySelector<SVGSVGElement>('.an-live .an-svg')!;
     const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     const all: Seg[] = [];
-    for (const it of items.filter((i) => i.fx === 'draw').sort((a, b) => (a.delay ?? 0) - (b.delay ?? 0))) {
+    for (const it of items.filter(penned).sort((a, b) => (a.delay ?? 0) - (b.delay ?? 0))) { // без контура (надписи) пишет stepDrops
       const g = svg.querySelector(`[data-k="${it.k}"]`);
       if (!g) continue;
       g.classList.remove('inked', 'inking');
@@ -381,9 +383,18 @@ export function initStage(root: HTMLElement): void {
       const w = el.getBoundingClientRect().width;
       el.classList.add('an-wait');
       const tie = el.hasAttribute('data-m3-tie'); // пучок: рука подходит и завязывает, предмет появляется в момент отпускания (props.ts)
-      drops.push({ el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false });
+      const d: Drop = { el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false };
+      if (d.write) d.w = lineOf(d).w;
+      drops.push(d);
     }
     for (const d of drops) d.dur = d.write ? clamp(d.w / WRITE_PX, 0.65, 1.3) : clamp(4 / drops.length, 0.28, 0.65);
+  };
+  /** Строка надписи на странице: от левого края до правого по средней линии. getBBox не видит эффектов pop и hop,
+   *  поэтому кончик идёт ровно там, где надпись встанет в конце (и где её поставил props.ts). */
+  const lineOf = (d: Drop) => {
+    const sh = d.el.querySelector<SVGGraphicsElement>('.an-s')!, b = sh.getBBox(), svg = sh.ownerSVGElement!, y = d.iy + (b.y + b.height / 2) * d.s;
+    const l = svgPt(svg, d.ix + b.x * d.s, y), r = svgPt(svg, d.ix + (b.x + b.width) * d.s, y);
+    return { l, w: r.x - l.x };
   };
   /** Фишка в руке: её внутренняя группа сдвинута так, что центр лежит на penTip (координаты сцены). */
   const inHand = (d: Drop) => {
@@ -393,7 +404,7 @@ export function initStage(root: HTMLElement): void {
   };
   const stepDrops = (dt: number) => {
     const d = drops[0];
-    const line = () => ({ x: d.at.x - d.w / 2 + d.w * clamp(d.t / d.dur, 0, 1), y: d.at.y });
+    const line = () => { const n = lineOf(d); return { x: n.l.x + n.w * clamp(d.t / d.dur, 0, 1), y: n.l.y }; };
     if (d.write) { // надпись: подлетает к началу строки и пишет слева направо, кончик маркера на конце надписи
       if (!d.on) {
         aim = line();
@@ -718,19 +729,20 @@ export function initStage(root: HTMLElement): void {
       }
     }
     if (!held) clear(tg);
+    if (!held && !min) tg = inView(tg);
     if (working !== wasBusy) root.classList.toggle('is-busy', (wasBusy = working));
     const zt = min ? 0.8 : pin ? PEN_ZOOM : 1;
     if (calm) { pos.x = tg.x; pos.y = tg.y; zoom = zt; place(); return; }
     zoom += (zt - zoom) * (1 - Math.exp(-8 * dt));
     if (pen) {
-      const to = pin ? reachAt() : tg;
+      const to = pin ? inView(reachAt()) : tg;
       if (hop) { // дуга вверх с пружиной в конце, наклон по направлению полёта; к концу наклон уходит в ноль
         hop.y -= dy;
         hop.t += dt;
         const dx = to.x - hop.x, d = Math.hypot(dx, to.y - hop.y);
         if (!hop.dur) hop.dur = clamp(0.1 + d / 1600, 0.12, HOP_MAX);
         const k = clamp(hop.t / hop.dur, 0, 1), e = spring(k), arc = Math.sin(Math.PI * k);
-        const x = hop.x + dx * e, y = hop.y + (to.y - hop.y) * e - arc * Math.min(d * 0.25, 60 * S);
+        const y = hop.y + (to.y - hop.y) * e - arc * Math.min(d * 0.25, 60 * S), x = inView({ x: hop.x + dx * e, y }).x; // пружина не выносит тело за край
         vel.x = (x - pos.x) / Math.max(dt, 0.004); vel.y = (y - pos.y) / Math.max(dt, 0.004);
         pos.x = x; pos.y = y;
         tilt = clamp(dx * 0.04, -14, 14) * arc;

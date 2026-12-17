@@ -1,7 +1,7 @@
 /* Анимация «Переход через десяток»: маскот шагает по лестнице 0..20 по одной ступеньке за шаг,
    на десятке остановка. Если десяток не пройден насквозь, анимация так и говорит. */
 import { clampInt, fill, mountAll, roundRect, type Anim, type Frame, type Item, plural } from './anim-core';
-import { drawn, guide, scene, sparks } from './anim-art';
+import { drawn, guide, plateD, scene, sparks } from './anim-art';
 
 export type Op = '+' | '-';
 export interface P { a: number; b: number; op: Op }
@@ -69,7 +69,7 @@ const SUN = '<circle r="15" fill="#ffe27a" stroke="#f2b73f" stroke-width="2"/><c
 /** Ракета-фишка: шагает по ступенькам вместо плоского маскота, когда на странице летает объёмный (класс m3-on). */
 const ROCKET = '<g class="ms-alt" transform="translate(0 -4)"><path d="M-5-6Q-12-2-10 6L-4 1ZM5-6Q12-2 10 6L4 1Z" fill="#8239ff" stroke="#040725" stroke-width="1.4" stroke-linejoin="round"/><path d="M-3.4 2 0 12 3.4 2Z" fill="#ffb02e" stroke="#040725" stroke-width="1.2" stroke-linejoin="round"/><path d="M0-30Q9-19 6.4 2H-6.4Q-9-19 0-30Z" fill="#fff" stroke="#040725" stroke-width="1.6" stroke-linejoin="round"/><path d="M0-30Q5-24 6.3-18H-6.3Q-5-24 0-30Z" fill="#ff5a6e" stroke="#040725" stroke-width="1.4" stroke-linejoin="round"/><circle cy="-10.5" r="3.4" fill="#bbff2c" stroke="#040725" stroke-width="1.4"/></g>';
 /** Флажок на ступеньке 10: здесь остановка. */
-const FLAG = '<path d="M0 0V-44" stroke="#040725" stroke-width="2.4" stroke-linecap="round"/><path d="M1-44H25L19-36 25-28H1Z" fill="#bbff2c" stroke="#040725" stroke-width="1.8" stroke-linejoin="round"/><text x="11.5" y="-31.5" text-anchor="middle" style="font:700 10px var(--font-head)" fill="#040725">10</text>';
+const FLAG = '<path d="M0 0V-44" stroke="#040725" stroke-width="2.4" stroke-linecap="round"/><path d="M1-44H25L19-36 25-28H1Z" fill="#bbff2c" stroke="#040725" stroke-width="1.8" stroke-linejoin="round"/><text x="10.5" y="-36" text-anchor="middle" dominant-baseline="central" style="font:700 10px var(--font-head)" fill="#040725">10</text>';
 
 export function build(p: P, S: any): Frame[] {
   if (!isValid(p)) throw new Error(`staircase: недопустимо ${p.a} ${p.op} ${p.b}`);
@@ -85,6 +85,7 @@ export function build(p: P, S: any): Frame[] {
     const on10 = pos === 10, nx = posAt(p, Math.min(s + 1, b));
     const pose = first ? 'points' : last ? 'cheer' : on10 && kind === 'cross' && f === s ? 'cheer' : 'idle';
     const man = guide(X(pos), TY(pos), pose, [X(pos) + dir * 40, TY(pos) - 24 - dir * 12], 0.52, 'man');
+    const eqText = first ? `${a} ${sign} ${b} = ?` : last ? `${a} ${sign} ${b} = ${end}` : `${a} ${sign} ${s} = ${pos}`;
     const items: Item[] = [
       scene(420, 250, 'an-gsky'),
       { k: 'sun', kind: 'g', x: 46, y: 46, html: SUN, cls: '', ...drawn(first) },
@@ -93,9 +94,9 @@ export function build(p: P, S: any): Frame[] {
       { k: 'stairs', kind: 'g', x: 0, y: 0, html: STAIRS, sk: STAIRS_SK, cls: '', ...drawn(first) },
       { k: 'hl10', kind: 'p', x: X(10), y: TY(10), d: `M-10 0 H10 V${BASE - TY(10) - 1} H-10 Z`, cls: on10 ? 'f-lime s-none' : 'f-lilac s-none', o: on10 ? 1 : 0.75, fx: on10 ? 'flash' : '' },
       { k: 'flag', kind: 'g', x: X(10) + 9, y: TY(10), html: FLAG, cls: '', ...drawn(first, 500), ...(on10 && !first ? { fx: 'shake' } : {}) },
-      ...tickVals.map((v): Item => ({ k: `tk${v}`, kind: 't', x: X(v), y: 235, text: String(v), cls: v === 10 ? 't-tick t-ink' : 't-tick t-white' })),
-      { k: 'tkA', kind: 't', x: X(a), y: 235, text: String(a), cls: a === 10 ? 't-tick t-ink' : 't-tick t-white' },
-      { k: 'tkE', kind: 't', x: X(end), y: 235, text: String(end), cls: end === 10 ? 't-tick t-ink' : 't-tick t-lime', o: last ? 1 : 0, fx: last ? 'pop' : '' },
+      ...tickVals.map((v): Item => ({ k: `tk${v}`, kind: 't', x: X(v), y: 229, text: String(v), cls: v === 10 ? 't-tick t-ink' : 't-tick t-white' })),
+      { k: 'tkA', kind: 't', x: X(a), y: 229, text: String(a), cls: a === 10 ? 't-tick t-ink' : 't-tick t-white' },
+      { k: 'tkE', kind: 't', x: X(end), y: 229, text: String(end), cls: end === 10 ? 't-tick t-ink' : 't-tick t-lime', o: last ? 1 : 0, fx: last ? 'pop' : '' },
       { k: 'fs0', kind: 'c', x: X(a), y: TY(a) - 4, r: 4, cls: 'f-ink s-none', o: s > 0 ? 1 : 0 },
       ...Array.from({ length: b }, (_, i): Item => {
         const v = posAt(p, i + 1);
@@ -104,9 +105,9 @@ export function build(p: P, S: any): Frame[] {
       { k: 'nx', kind: 'c', x: X(nx), y: TY(nx) - 12, r: 9, cls: 'f-paper s-violet sw3 dash np', o: s < b ? 0.95 : 0 },
       { ...man, html: `<g class="ms-2d">${man.html}</g>${ROCKET}`, fx: first ? man.fx : f <= b ? (f % 2 ? 'hop' : 'hop2') : 'jump' },
       ...sparks('_sp', X(end), TY(end) - 22, 30, 24, last, 5),
-      { k: 'tag', kind: 't', x: 210, y: 64, text: on10 ? (kind === 'cross' ? S.stopSvg : S.exactSvg) : '', cls: 't-md t-violet', o: on10 ? 1 : 0, fx: on10 ? 'pop' : '' },
-      { k: 'eqb', kind: 'p', x: 210, y: 28, d: roundRect(190, 38, 14), cls: last ? 'card card-res' : 'card', ...drawn(first, 700) },
-      { k: 'eq', kind: 't', x: 210, y: 36, text: first ? `${a} ${sign} ${b} = ?` : last ? `${a} ${sign} ${b} = ${end}` : `${a} ${sign} ${s} = ${pos}`, cls: last ? 't-res' : 't-num t-ink', ...drawn(first, 800) },
+      { k: 'tag', kind: 't', x: 210, y: 57, text: on10 ? (kind === 'cross' ? S.stopSvg : S.exactSvg) : '', cls: 't-md t-violet', o: on10 ? 1 : 0, fx: on10 ? 'pop' : '' },
+      { k: 'eqb', kind: 'p', x: 210, y: 28, d: plateD(eqText), cls: last ? 'card card-res' : 'card', ...drawn(first, 700) },
+      { k: 'eq', kind: 't', x: 210, y: 28, text: eqText, cls: last ? 't-res' : 't-num t-ink', ...drawn(first, 800) },
     ];
     frames.push({ items });
   }

@@ -3,8 +3,6 @@
     "stepOf": "Шаг {n} из {total}",
     "hint": "Выбери число, и пальцы покажут его пару до 10.",
     "pickLabel": "Число",
-    "folded": "загнуто",
-    "left": "осталось",
     "forms": {
       "finger": [
         "палец",
@@ -26,8 +24,6 @@
     "stepOf": "Step {n} of {total}",
     "hint": "Pick a number and the fingers show its pair to 10.",
     "pickLabel": "Number",
-    "folded": "folded",
-    "left": "left",
     "forms": {
       "finger": [
         "finger",

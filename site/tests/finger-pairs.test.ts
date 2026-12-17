@@ -23,8 +23,8 @@ describe('finger-pairs: k=7', () => {
     expect(text(f[2], 'n6')).toBe('7');
     expect(text(f[3], 'n7')).toBe('1');
     expect(text(f[3], 'n9')).toBe('3');
-    expect(text(f[2], 'cap')).toBe('загнуто: 7');
-    expect(text(f[3], 'cap')).toBe('загнуто: 7, осталось: 3');
+    expect(text(f[2], 'cap')).toBe('');
+    expect(text(f[3], 'cap')).toBe('');
     expect(text(f[4], 'cap')).toBe('7 + 3 = 10');
     expect(labels({ k: 7 }, S('ru'))).toEqual(['Ищем пару для 7. Сколько не хватает до 10?', 'Загибаем 7 пальцев', 'Считаем загнутые: их 7', 'А торчат 3. Это пара для 7!', '7 + 3 = 10. Дай пять! И ещё пять']);
   });

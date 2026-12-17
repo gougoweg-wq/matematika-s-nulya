@@ -18,7 +18,8 @@ describe('split-number: n=5, a=2', () => {
   it('над кучками a + b, в конце счётчик «было 5, стало 5»', () => {
     expect(text(f[2], 'top')).toBe('2 + 3');
     expect(text(f[4], 'top')).toBe('5 = 2 + 3');
-    expect(text(f[4], 'cnt')).toBe('Было 5, стало 5: столько же');
+    expect(text(f[0], 'cnt')).toBe('Было 5');
+    expect(f[4].items.find((i) => i.k === 'cnt')!.o).toBe(0); // в конце «было, стало» только в подписи под рисунком
     expect(text(f[1], 'la')).toBe('2');
     expect(text(f[1], 'lb')).toBe('3');
   });
@@ -41,7 +42,7 @@ describe('split-number: n=5, a=2', () => {
     expect(f[0].items.find((i) => i.k === '_ms')!.cls).toBe('ms-draws');
     expect(f[4].items.find((i) => i.k === '_ms')!.cls).toBe('ms-cheer');
   });
-  it('en: счётчик', () => expect(text(build({ n: 5, a: 2 }, S('en'))[4], 'cnt')).toBe('Was 5, now 5: the same amount'));
+  it('en: счётчик', () => expect(text(build({ n: 5, a: 2 }, S('en'))[0], 'cnt')).toBe('Was 5'));
 });
 
 describe('split-number: все допустимые входы', () => {

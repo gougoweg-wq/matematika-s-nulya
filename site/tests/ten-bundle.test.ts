@@ -12,7 +12,7 @@ describe('ten-bundle: units=3', () => {
     expect(f).toHaveLength(STEPS);
     expect(sameKeys(f)).toBe(true);
     for (const fr of f) expect(visible(fr, 's')).toHaveLength(10);
-    expect(labels({ units: 3 }, S('ru'))).toEqual(['10 палочек разбежались. Считать неудобно!', 'Соберём их в ровный пучок', 'Щёлк резинкой! Это 1 десяток', 'А рядом отдельные: 3 единицы', '1 десяток и 3 единицы: это 13']);
+    expect(labels({ units: 3 }, S('ru'))).toEqual(['10 палочек разбежались. Считать неудобно!', 'Соберём их в ровный пучок', 'Щёлк резинкой! Это 1 десяток', 'А рядом отдельные: 3 единицы', 'Пишем 13: сначала десятки, потом единицы']);
     expect(visible(f[2], 'u')).toHaveLength(0);
     expect(visible(f[3], 'u')).toHaveLength(3);
   });
@@ -61,7 +61,8 @@ describe('ten-bundle: все допустимые входы', () => {
         expect(noBraces(fill(S(lang).svgLabel, vars({ units: u }, S(lang))))).toBe(true);
         expect(noBraces(renderItems(f[4].items))).toBe(true);
         const xs = f[3].items.filter((i) => /^u\d/.test(i.k)).map((i) => i.x);
-        expect(xs.every((x) => x > 230 && x < 400)).toBe(true);
+        const glow = f[3].items.find((i) => i.k === 'glow')!.x;
+        expect(xs.every((x) => x > glow + 60 && x < 400)).toBe(true); // справа от пучка
       }
     }
   });

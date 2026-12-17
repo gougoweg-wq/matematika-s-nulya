@@ -8,7 +8,7 @@
       "Соберём их в ровный пучок",
       "Щёлк резинкой! Это 1 {tens}",
       "А рядом отдельные: {u} {onesWord}",
-      "1 {tens} и {u} {onesWord}: это {number}"
+      "Пишем {number}: сначала десятки, потом единицы"
     ],
     "tap": ["Нажимай на палочки: собери 10", "Нажми на пучок: надень резинку"]
   },
@@ -21,7 +21,7 @@
       "Let us gather them into a neat bunch",
       "Snap goes the band! This is 1 {tens}",
       "And the loose ones: {u} {onesWord}",
-      "1 {tens} and {u} {onesWord} make {number}"
+      "We write {number}: tens first, then ones"
     ],
     "tap": ["Tap the sticks: gather 10", "Tap the bunch: put the band on"]
   }

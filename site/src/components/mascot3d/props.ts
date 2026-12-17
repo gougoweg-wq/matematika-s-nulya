@@ -117,7 +117,7 @@ export function initProps(base: string): void {
         const n = svg.querySelector(`[data-k="n${i}"]`), t = n?.querySelector('text');
         if (!n || !t) continue;
         const [u, v] = FINGER_TIP[j][el?.querySelector('.an-s.fold') ? 1 : 0], [nx, ny] = at(n);
-        const dx = j ? 0 : r ? -9 : 9, dy = j ? -6 : 5;
+        const dx = j ? 0 : r ? -9 : 9, dy = j ? -12 : -1; // центр надписи (dominant-baseline: central) над кончиком
         t.setAttribute('x', (hx(u, r) + dx - nx).toFixed(1));
         t.setAttribute('y', (hy(v) + dy - ny).toFixed(1));
       }

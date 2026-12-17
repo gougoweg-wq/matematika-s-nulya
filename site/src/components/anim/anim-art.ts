@@ -1,6 +1,6 @@
 /* Картинки для анимаций: общие градиенты и спрайты (один блок <defs> на страницу), маскот RTS в роли ведущего, облачко.
    Спрайты рисуются через <use href="#...">, поэтому кадры остаются лёгкими. Слов здесь нет. */
-import type { Item } from './anim-core';
+import { roundRect, type Item } from './anim-core';
 import { BODY, HEAD, parts, type Pose } from '../mascot/mascot';
 
 const N = '#040725';
@@ -85,3 +85,9 @@ export function sparks(k: string, cx: number, cy: number, rx: number, ry: number
 /** Первый кадр маскот рисует: предмет получает эффект draw с задержкой по очереди. */
 export const drawn = (on: boolean, delay = 0): Partial<Item> => (on ? { fx: 'draw', delay } : {});
 export const CHIP_SK = '<circle r="13" pathLength="1"/>';
+
+/** Ширина символов Unbounded 600 в долях кегля (замер в браузере): по ней табличка подстраивается под надпись. */
+const UW: Record<string, number> = { '0': 0.92, '1': 0.51, '2': 0.82, '3': 0.83, '4': 0.85, '5': 0.8, '6': 0.85, '7': 0.74, '8': 0.88, '9': 0.85, ' ': 0.25, '+': 0.62, '−': 0.62, '-': 0.37, '=': 0.62, '?': 0.69, '≠': 0.55 };
+export const textW = (s: string, px = 22) => [...s].reduce((w, ch) => w + (UW[ch] ?? 0.8) * px, 0);
+/** Табличка под надписью: центр в (x, y) как у надписи, поля слева и справа по pad. */
+export const plateD = (text: string, h = 38, pad = 22, px = 22) => roundRect(Math.round(textW(text, px) + 2 * pad), h, 14);

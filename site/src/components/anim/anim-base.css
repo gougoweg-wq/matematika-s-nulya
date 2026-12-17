@@ -7,13 +7,12 @@
 .an .an-i { transition: transform .62s cubic-bezier(.34, 1.42, .64, 1), opacity .35s ease; transition-delay: var(--d, 0ms); }
 .an .an-s { transition: fill .4s ease, stroke .4s ease; }
 .an .an-fx { animation-delay: var(--d, 0ms); }
-.an .an-t { text-anchor: middle; font: 600 18px var(--font-text); fill: var(--ink); }
-.an .t-tick { font: 600 15px var(--font-head); }
-.an .t-sm { font: 600 13px var(--font-text); }
-.an .t-md { font: 600 19px var(--font-text); }
+/* Надписи в рисунках: один шрифт, три размера (16 подписи, 22 числа и примеры, 44 итоговое число), центр по x и y в точке (x, y) */
+.an .an-t { text-anchor: middle; dominant-baseline: central; font: 600 22px var(--font-head); fill: var(--ink); }
+.an .t-tick, .an .t-sm, .an .t-md { font: 600 16px var(--font-head); }
 .an .t-num { font: 600 22px var(--font-head); }
 .an .t-big { font: 700 44px var(--font-head); }
-.an .t-res { font: 800 25px var(--font-head); fill: var(--anim-result-light); }
+.an .t-res { font: 800 22px var(--font-head); fill: var(--anim-result-light); }
 .an .t-ink { fill: var(--ink); }
 .an .t-violet { fill: var(--violet); }
 .an .t-bad { fill: var(--bad); }
@@ -124,7 +123,9 @@
 html.m3-on .an .an-live .ms-2d { display: none; }
 html.m3-on .an .an-live .ms-alt { display: block; }
 /* Маркер маскота (класс an-pen ставит stage.ts): сплошной фиолетовый штрих идёт под кончиком, потом предмет «оживает» */
-.an.an-pen .an-live .fx-draw > .an-s { animation: none; opacity: 0; }
+/* прячется до штриха только то, у чего есть контур; надписи и предметы без контура появляются там, где он их пишет или кладёт (an-wait) */
+.an.an-pen .an-live .fx-draw > .an-s { animation: none; }
+.an.an-pen .an-live .fx-draw:has(> .an-sk) > .an-s { opacity: 0; }
 .an.an-pen .an-live .fx-draw > .an-sk { animation: none; opacity: 0; stroke: var(--violet); stroke-width: 3.4; filter: url(#an-wob); }
 .an.an-pen .an-live .inking .fx-draw > .an-sk { opacity: 1; }
 .an.an-pen .an-live .inked .fx-draw > .an-s { opacity: 1; animation: an-alive .5s cubic-bezier(.34, 1.56, .64, 1) backwards; transform-box: fill-box; transform-origin: center; }

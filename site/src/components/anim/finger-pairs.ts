@@ -1,6 +1,6 @@
 /* Анимация «Пары до 10 на пальцах»: маскот рисует две детские ладошки, ребёнок загибает k пальцев, остаётся 10 − k. Пара для k это 10 − k. */
-import { clampInt, fill, mountAll, plural, roundRect, type Anim, type Frame, type Item } from './anim-core';
-import { drawn, guide, scene, sparks } from './anim-art';
+import { clampInt, fill, mountAll, plural, type Anim, type Frame, type Item } from './anim-core';
+import { drawn, guide, plateD, scene, sparks } from './anim-art';
 
 export interface P { k: number }
 
@@ -54,16 +54,16 @@ export function build(p: P, S: any): Frame[] {
     }
     for (let i = 0; i < 10; i++) {
       const isFolded = folded && i < k;
-      const [x, y, rot] = POS[i], t = (rot * Math.PI) / 180, len = LEN[i] * (isFolded ? FOLD : 1) + 9;
+      const [x, y, rot] = POS[i], t = (rot * Math.PI) / 180, len = LEN[i] * (isFolded ? FOLD : 1) + 13; // центр номера на оси пальца над кончиком
       let text = '', o = 0, cls = 't-tick t-ink', on = false;
       if (i < k && step >= 2) { text = String(i + 1); o = 1; on = step === 2; }
       if (i >= k && step >= 3) { text = String(i - k + 1); o = 1; cls = 't-tick t-violet'; on = step === 3; }
-      items.push({ k: `n${i}`, kind: 't', x: x + Math.sin(t) * len, y: y - Math.cos(t) * len + 2, text, cls, o, fx: on ? 'pop' : '', delay: on ? (i < k ? i : i - k) * 160 : 0 });
+      items.push({ k: `n${i}`, kind: 't', x: x + Math.sin(t) * len, y: y - Math.cos(t) * len, text, cls, o, fx: on ? 'pop' : '', delay: on ? (i < k ? i : i - k) * 160 : 0 });
     }
-    const cap = step === 2 ? `${S.folded}: ${k}` : step === 3 ? `${S.folded}: ${k}, ${S.left}: ${left}` : step === 4 ? `${k} + ${left} = 10` : '';
+    const cap = step === 4 ? `${k} + ${left} = 10` : ''; // сколько загнуто и сколько торчит, видно по номерам пальцев и подписи под рисунком
     items.push(
-      { k: 'capb', kind: 'p', x: 210, y: 224, d: roundRect(step === 3 ? 290 : 200, 30, 14), cls: step === 4 ? 'card card-res' : 'card', o: cap ? 1 : 0 },
-      { k: 'cap', kind: 't', x: 210, y: 231, text: cap, cls: step === 4 ? 't-res' : 't-md t-ink', o: cap ? 1 : 0, fx: cap ? (step % 2 ? 'pop' : 'hop2') : '' },
+      { k: 'capb', kind: 'p', x: 210, y: 224, d: plateD(cap || '0 + 0 = 10'), cls: 'card card-res', o: cap ? 1 : 0 },
+      { k: 'cap', kind: 't', x: 210, y: 224, text: cap, cls: 't-res', o: cap ? 1 : 0, fx: cap ? 'hop2' : '' },
       ...sparks('_sp', 210, 150, 60, 46, step === 4),
       first ? guide(MX, MY, 'draws', [120, 130], 0.85) : step === 1 || step === 2 ? guide(MX, MY, 'points', [POS[Math.min(k, 4) - 1][0], 110], 0.85) : step === 3 ? guide(MX, MY, 'points', [POS[Math.max(k, 5)][0], 110], 0.85) : guide(MX, MY, 'cheer', undefined, 0.85),
     );

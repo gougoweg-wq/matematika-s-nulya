@@ -2,7 +2,7 @@
    Цель: ученик видит, что 8 + 5 удобно считать так: сначала добиваем до 10 (8 + 2), потом прибавляем остаток (10 + 3).
    buildFrames даёт смысл кадров (где какая фишка), items превращает его в картинку для anim-core. */
 import { fill, mountAll, roundRect, type Anim, type Frame as CoreFrame, type Item } from './anim-core';
-import { CHIP_SK, guide, scene, sparks, use } from './anim-art';
+import { CHIP_SK, guide, plateD, scene, sparks, use } from './anim-art';
 export { fill };
 
 export type Op = '+' | '-';
@@ -134,8 +134,8 @@ export function items(f: Frame, op: Op, step: number, prev?: Frame): Item[] {
     const [x, y] = cellXY(1, c), on = f.hlCells.includes(c);
     out.push({ k: `hl${c}`, kind: 'p', x, y, d: roundRect(28, 28, 9), cls: 'f-soft s-violet sw2 dash', o: on ? 1 : 0, fx: on ? 'wig' : '' });
   }
-  out.push({ k: 'n1', kind: 't', x: FX[0] + 90, y: 38, text: String(n1), cls: 't-num t-ink', fx: first ? 'draw' : n1 !== was[0] ? 'pop' : '', delay: first ? 300 : 0 });
-  out.push({ k: 'n2', kind: 't', x: FX[1] + 90, y: 38, text: String(n2), cls: `t-num ${op === '+' ? 't-violet' : 't-ink'}`, fx: first ? 'draw' : n2 !== was[1] ? 'pop' : '', delay: first ? 500 : 0 });
+  out.push({ k: 'n1', kind: 't', x: FX[0] + 90, y: 30, text: String(n1), cls: 't-num t-ink', fx: first ? 'draw' : n1 !== was[0] ? 'pop' : '', delay: first ? 300 : 0 });
+  out.push({ k: 'n2', kind: 't', x: FX[1] + 90, y: 30, text: String(n2), cls: `t-num ${op === '+' ? 't-violet' : 't-ink'}`, fx: first ? 'draw' : n2 !== was[1] ? 'pop' : '', delay: first ? 500 : 0 });
   f.chips.forEach((c, i) => {
     const [x, y] = cellXY(c.frame, c.cell), b = before.get(c.id);
     const moved = !!b && !c.gone && (b.frame !== c.frame || b.cell !== c.cell);
@@ -146,8 +146,8 @@ export function items(f: Frame, op: Op, step: number, prev?: Frame): Item[] {
     });
   });
   out.push(...sparks('_sp', FX[0] + 90, FY + 36, 112, 58, celebrate));
-  out.push({ k: 'eqb', kind: 'p', x: 252, y: 196, d: roundRect(250, 46, 16), cls: f.result ? 'card card-res' : 'card', ...draw(900) });
-  out.push({ k: 'eq', kind: 't', x: 252, y: 204, text: f.eq, cls: f.result ? 't-res' : 't-num t-ink', fx: first ? 'draw' : prev && prev.eq !== f.eq ? 'pop' : '', delay: first ? 1000 : 0 });
+  out.push({ k: 'eqb', kind: 'p', x: 210, y: 196, d: plateD(f.eq, 46), cls: f.result ? 'card card-res' : 'card', ...draw(900) });
+  out.push({ k: 'eq', kind: 't', x: 210, y: 196, text: f.eq, cls: f.result ? 't-res' : 't-num t-ink', fx: first ? 'draw' : prev && prev.eq !== f.eq ? 'pop' : '', delay: first ? 1000 : 0 });
   // маскот: рисует, показывает на важное, радуется десятку
   const hlChip = f.chips.find((c) => c.hl);
   const to: [number, number] | undefined = f.hlCells.length ? cellXY(1, f.hlCells[0]) : hlChip ? cellXY(hlChip.frame, hlChip.cell) : f.hlFrame2 ? [FX[1] + 30, FY + 70] : undefined;
