@@ -2,13 +2,15 @@
    вопросы по теме, финал. Сам маскот: клипы-спрайты из public/mascot (manifest.json + листы WebP), проигрываются
    сдвигом background-position, между клипами кроссфейд двух слоёв. В кадре анимации (rAF) нет чтений вёрстки,
    кроме scrollY: все прямоугольники и точки линий считаются заранее в координатах страницы.
-   Правило сцены: тело маскота никогда не заходит на рисунок (.an-svg). Он встаёт сбоку от рисунка и показывает
-   маркером, а линия бежит под светящимся кончиком. На широком экране он не залетает и на текст: в колонку входит
-   только на высоте рисунка. Проверка правила: tests/e2e/mascot.spec.ts считает пересечения на каждом кадре.
+   Правило сцены: рисует и кладёт он прямо на месте. Перед каждым штрихом, надписью, фишкой подлетает туда (дуга
+   с пружиной, не дольше HOP_MAX), чуть уменьшается (PEN_ZOOM) и ведёт маркер обычной рукой: тело движется так, что
+   кончик маркера (penTip кадра) всё время на конце линии. Рисунок готов: отлетает в сторону, и дальше тело на рисунок
+   (.an-svg) не заходит. На широком экране он не залетает и на текст: в колонку входит только на высоте рисунка.
+   Проверка правила: tests/e2e/mascot.spec.ts считает пересечения на каждом кадре, кроме работы (класс is-pen).
    Интерактивы: всё, что появляется на шаге, появляется от руки маскота (рисует контур, приносит фишки, пишет числа);
    он ведёт по схеме «я показываю, вместе, ты сам»: подсказывает после паузы, объясняет ошибку, хвалит.
-   Его можно тыкнуть и перетащить в другой угол. Контуры он рисует длинной рукой (draw_line / draw_circle / draw_scribble
-   по форме контура, кадр клипа идёт вместе со штрихом), фишки несёт в руке (carry) и кладёт (place). Предметы объёмные: props.ts.
+   Его можно тыкнуть и перетащить в другой угол. Контуры, числа и стрелки он рисует клипом draw (клипы с длинной рукой
+   draw_line / draw_circle / draw_scribble не используются), фишки несёт в руке (carry) и кладёт (place). Предметы объёмные: props.ts.
    Нет спрайтов: плоский маскот. prefers-reduced-motion: маскот стоит (poster.webp), клипы не грузятся. */
 
 import { play } from '../anim/sound';
@@ -20,11 +22,12 @@ interface Item { k: string; kind?: string; o?: number; s?: number; sk?: string; 
 interface Pt { x: number; y: number }
 interface Box { l: number; t: number; r: number; b: number }
 /** Штрих: pts = точки линии в координатах страницы; with = соседние предметы, которые проявляются вместе с ним. */
-interface Seg { g: Element; paths: SVGGeometryElement[]; lens: number[]; total: number; pts: number[]; dur: number; hop: number; with: Seg[]; on: boolean; clip: string }
-interface Job { root: HTMLElement; segs: Seg[]; i: number; t: number; move: number; from: Pt | null; wait: number; inking: boolean; after: () => void }
+interface Seg { g: Element; paths: SVGGeometryElement[]; lens: number[]; total: number; pts: number[]; dur: number; with: Seg[]; on: boolean }
+/** lift: к следующему штриху далеко, летит клипом fly (близко скользит с маркером в руке). */
+interface Job { root: HTMLElement; segs: Seg[]; i: number; t: number; inking: boolean; lift: boolean; after: () => void }
 type Pose = 'idle' | 'wave' | 'points' | 'cheer' | 'think' | 'oops' | 'hint' | 'place' | 'explain' | 'grab' | 'land' | 'poke' | 'poke2';
 interface StepInfo { step: number; items: Item[]; by?: string; task?: { keys: string[]; hint: string; need?: number } | null; tap?: (k: string) => void }
-interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number }
+interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number; held: boolean }
 interface Task { an: HTMLElement; keys: string[]; hint: string; tap: (k: string) => void; done: Set<string>; idleAt: number }
 
 // поза → клип из manifest
@@ -33,16 +36,17 @@ const CLIPS: Record<Pose, string> = {
   explain: 'explain', grab: 'grabbed', land: 'land', poke: 'poke', poke2: 'poke2',
 };
 const HOLD = ['point', 'hint', 'place']; // эти клипы в конце держат позу
-const DRAW = ['draw_line', 'draw_circle', 'draw_scribble'];
-const NEAR = ['point', 'cheer', 'think', 'oops', 'hint', 'place', 'carry', 'explain', ...DRAW]; // клипы для анимаций: грузим, когда рисунок близко
+const NEAR = ['point', 'cheer', 'think', 'oops', 'hint', 'place', 'carry', 'explain', 'draw']; // клипы для анимаций: грузим, когда рисунок близко
 const BODY = { l: 84 / 320, r: 252 / 320, t: 20 / 320, b: 314 / 320 }; // тело в кадре без руки с маркером (доли кадра)
 const MAX_LEAD = 12; // столько штрихов ведёт кончик маркера, остальные проявляются рядом сами
 /* темп, чтобы ребёнок успевал следить глазами: контур лотка 1,5–2 с, число 0,6–0,8 с */
 const PEN_PX = 400; // штрих маркера, px экрана в секунду
 const PEN_MAX = 1.8, PEN_SUM = 6; // самый длинный штрих и весь рисунок, с
 const WRITE_PX = 140; // надпись, px ширины в секунду
+const HOP_MAX = 0.5; // самый долгий перелёт к месту работы, с
+const PEN_ZOOM = 0.75; // за работой маскот чуть меньше: меньше закрывает рисунок
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+const spring = (k: number) => 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; // 0 → 1 с лёгким перелётом в конце
 
 export function initStage(root: HTMLElement): void {
   const L: Record<string, any> = JSON.parse(root.dataset.say || '{}');
@@ -71,7 +75,7 @@ export function initStage(root: HTMLElement): void {
   let focus: Box | null = null;
   let min = false, sayUntil = 0, sayW = 0, sayH = 0, sayScroll = 0, intro = true;
   let last = 0, wasBusy = false;
-  let drops: Drop[] = [], dropWait = 0, then: (() => void) | null = null; // очередь «принести и написать» и что сделать после
+  let drops: Drop[] = [], then: (() => void) | null = null; // очередь «принести и написать» и что сделать после
   let ctm = { a: 1, d: 1, e: 0, f: 0, sy: 0 };
   let task: Task | null = null, hotEl: Element | null = null, hotUntil = 0, praiseN = 0;
   let grab: { x: number; y: number; x0: number; y0: number; on: boolean } | null = null, dragged = false, tilt = 0, tiltShown = 0, pokeN = 0;
@@ -79,6 +83,9 @@ export function initStage(root: HTMLElement): void {
   const seenKeys = new WeakMap<HTMLElement, Set<string>>(), lastStep = new WeakMap<HTMLElement, StepInfo>(), taskNo = new WeakMap<HTMLElement, number>();
   const clipOf = (p: Pose) => (man?.clips[CLIPS[p]] ? CLIPS[p] : 'idle');
   let drive: { name: string; f: number } | null = null; // клип и кадр задаёт работа (штрих, фишка в руке), а не время
+  // работа на месте: reach = клип и кадр, у которого кончик руки должен лечь ровно на aim (по нему ставится тело)
+  let reach: { name: string; f: number } | null = null, penFlip = false, wasPin = false, wasPen = false, drawT = 0;
+  let hop: { x: number; y: number; t: number; dur: number } | null = null, hopFor: object | null = null; // перелёт: откуда (окно)
   const applyFlip = () => { tiltShown = tilt; flipEl.style.transform = `${Math.abs(tilt) > 0.3 ? `rotate(${tilt.toFixed(1)}deg) ` : ''}${flipped ? 'scaleX(-1)' : ''}`; };
 
   const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
@@ -175,21 +182,28 @@ export function initStage(root: HTMLElement): void {
     const c = man?.clips[clip], p = c?.penTip?.[Math.max(0, frame)];
     if (!c || !p) return null;
     const w = W0 * S * zoom, h = H0 * S * zoom, fx = (p[0] - (c.bodyDx ?? 0)) / man!.frameW;
-    return { x: pos.x - w / 2 + (flipped ? 1 - fx : fx) * w, y: pos.y - h / 2 + (p[1] / man!.frameH) * h };
+    const x = pos.x - w / 2 + (flipped ? 1 - fx : fx) * w, y = pos.y - h / 2 + (p[1] / man!.frameH) * h;
+    if (Math.abs(tiltShown) <= 0.3) return { x, y };
+    const a = (tiltShown * Math.PI) / 180, ox = pos.x, oy = pos.y - h * 0.38; // наклон в полёте: поворот вокруг .m3-flip (50% 12%)
+    return { x: ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), y: oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a) };
   };
-  /** Клип рисования по форме штриха: замкнутый круглый контур, прямая линия или всё остальное. */
-  const drawClip = (pts: number[]): string => {
-    let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
-    for (let i = 0; i < pts.length; i += 2) { l = Math.min(l, pts[i]); r = Math.max(r, pts[i]); t = Math.min(t, pts[i + 1]); b = Math.max(b, pts[i + 1]); }
-    const w = r - l, h = b - t, n = pts.length;
-    const closed = n > 4 && Math.hypot(pts[0] - pts[n - 2], pts[1] - pts[n - 1]) < Math.max(w, h) * 0.2;
-    const name = Math.min(w, h) < Math.max(w, h) * 0.18 ? 'draw_line' : closed && w < h * 2.2 && h < w * 2.2 ? 'draw_circle' : 'draw_scribble';
-    return man?.clips[name] ? name : 'draw';
+  /** Кадр клипа draw: рука с маркером ходит по кругу своего клипа, тело следует за ней. */
+  const penF = () => Math.floor(drawT * man!.fps) % (man!.clips.draw?.frames ?? 1);
+  /** Центр кадра (окно), при котором кончик руки кадра reach ложится ровно на aim. */
+  const reachAt = (): Pt => {
+    const c = man!.clips[reach!.name], p = c.penTip![Math.min(reach!.f, c.penTip!.length - 1)];
+    const w = W0 * S * zoom, h = H0 * S * zoom, fx = p[0] / man!.frameW - 0.5;
+    return { x: aim!.x - (penFlip ? -fx : fx) * w, y: aim!.y - sy - (p[1] / man!.frameH - 0.5) * h };
   };
-  /** Кадр клипа рисования: до штриха рука подходит (кадры до penDown), во время штриха идёт вместе с ним. */
-  const drawFrame = (name: string, k: number, down: boolean) => {
-    const c = man?.clips[name], pd = c?.penDown ?? [0, (c?.frames ?? 1) - 1];
-    return Math.round(down ? pd[0] + clamp(k, 0, 1) * (pd[1] - pd[0]) : clamp(k, 0, 1) * Math.max(0, pd[0] - 1));
+  /** Перелёт к новому месту работы (штрих, надпись, клетка): true, пока летит. mid: по нему выбирается, с какой
+      стороны встанет тело (снаружи рисунка); null: сторона прежняя. */
+  const flying = (to: object, mid: Pt | null): boolean => {
+    if (hopFor !== to) {
+      hopFor = to;
+      hop = { x: pos.x, y: pos.y, t: 0, dur: 0 };
+      if (mid) penFlip = mid.x > (rest ? (rest.l + rest.r) / 2 : vw / 2);
+    }
+    return !!hop;
   };
 
   /* куда лететь (всё в координатах окна) */
@@ -259,7 +273,7 @@ export function initStage(root: HTMLElement): void {
     if (!calm && !rest) vel.y -= big ? 420 : 300;
   };
 
-  /* рисование: линия появляется под светящимся кончиком, маскот с края рисунка ведёт за ним маркером */
+  /* рисование: маскот подлетает к началу штриха, линия появляется под светящимся кончиком его маркера */
   const svgPt = (el: SVGGraphicsElement, x: number, y: number): Pt => { const m = el.getScreenCTM()!; return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f + scrollY }; };
   const at = (s: Seg, k: number): Pt => {
     const n = s.pts.length / 2 - 1, f = clamp(k, 0, 1) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
@@ -273,9 +287,9 @@ export function initStage(root: HTMLElement): void {
     for (const w of s.with) ink(w, k);
   };
   const inked = (s: Seg) => { ink(s, 1); s.g.classList.remove('inking'); s.g.classList.add('inked'); for (const w of s.with) inked(w); };
-  const endJob = () => { tip.hidden = true; aim = null; drive = null; };
+  const endJob = () => { tip.hidden = true; aim = null; drive = null; reach = null; };
   const letGo = (d: Drop) => { const fx = d.el.firstElementChild as SVGElement | null; if (fx) { fx.style.transform = ''; fx.style.transition = ''; } };
-  const flushDrops = () => { for (const d of drops) { d.el.classList.remove('an-wait'); letGo(d); } drops = []; then = null; if (!job) drive = null; };
+  const flushDrops = () => { for (const d of drops) { d.el.classList.remove('an-wait'); letGo(d); } drops = []; then = null; if (!job) drive = reach = null; };
   const finishJob = () => {
     flushDrops();
     if (!job) return;
@@ -303,7 +317,7 @@ export function initStage(root: HTMLElement): void {
         for (let q = 0; q <= n; q++) { const pt = p.getPointAtLength((lens[i] * q) / n), w = svgPt(p, pt.x, pt.y); pts.push(w.x, w.y); }
       });
       if (!pts.length) { const r = g.getBoundingClientRect(); pts.push(r.left + r.width / 2, r.top + r.height / 2 + scrollY); }
-      all.push({ g, paths, lens, total, pts, dur: 0, hop: 0, with: [], on: false, clip: drawClip(pts) });
+      all.push({ g, paths, lens, total, pts, dur: 0, with: [], on: false });
     }
     if (!all.length) { after(); return; }
     // кончик ведёт не больше MAX_LEAD штрихов: остальные проявляются рядом вместе с ведущим
@@ -311,42 +325,39 @@ export function initStage(root: HTMLElement): void {
     const segs: Seg[] = [];
     all.forEach((s, i) => (i % step ? segs[segs.length - 1].with.push(s) : segs.push(s)));
     let sum = 0;
-    segs.forEach((s, i) => {
+    for (const s of segs) {
       s.dur = s.paths.length ? clamp((s.total * scale) / PEN_PX, 0.25, PEN_MAX) : 0.2;
-      const a = i ? at(segs[i - 1], 1) : null, b = at(s, 0);
-      s.hop = a ? clamp(Math.hypot(b.x - a.x, b.y - a.y) / 1000, 0.1, 0.35) : 0;
-      sum += s.dur + s.hop;
-    });
-    if (sum > PEN_SUM) for (const s of segs) { s.dur *= PEN_SUM / sum; s.hop *= PEN_SUM / sum; }
+      sum += s.dur;
+    }
+    if (sum > PEN_SUM) for (const s of segs) s.dur *= PEN_SUM / sum; // перелёты сверх этого времени
     an.classList.add('an-pen');
-    job = { root: an, segs, i: 0, t: 0, move: 0.2, from: null, wait: 0, inking: false, after };
+    job = { root: an, segs, i: 0, t: 0, inking: false, lift: true, after };
     aim = at(segs[0], 0);
     setPose('points');
   };
-  const stepJob = (dt: number, far: number) => {
+  const stepJob = (dt: number) => {
     const j = job!;
     const s = j.segs[j.i];
-    if (j.move > 0 || (!j.from && roomy && far > 40 && j.wait < 1.2)) { // первый штрих ждёт, пока маскот встанет у рисунка
-      j.move -= dt;
-      j.wait += dt;
-      const to = at(s, 0);
-      const k = j.from && s.hop ? ease(clamp(1 - j.move / s.hop, 0, 1)) : 1;
-      aim = j.from ? { x: j.from.x + (to.x - j.from.x) * k, y: j.from.y + (to.y - j.from.y) * k } : to;
-      drive = { name: s.clip, f: drawFrame(s.clip, j.from ? k : clamp(j.wait / 0.4, 0, 1), false) }; // рука подходит к началу штриха
-      return;
+    if (!j.inking) { // перелёт к началу штриха
+      aim = at(s, 0);
+      reach = { name: 'draw', f: penF() };
+      drive = j.lift ? null : reach;
+      if (flying(s, j.lift ? at(s, 0.5) : null)) return;
+      j.inking = true;
     }
-    j.inking = true;
     j.t += dt;
+    drawT += dt;
     const k = clamp(j.t / s.dur, 0, 1);
-    drive = { name: s.clip, f: drawFrame(s.clip, k, true) };
     ink(s, k);
     aim = at(s, k);
+    reach = drive = { name: 'draw', f: penF() };
     if (k >= 1) {
       inked(s);
-      j.from = aim;
       j.t = 0;
+      j.inking = false;
       if (++j.i >= j.segs.length) { job = null; endJob(); j.after(); return; }
-      j.move = j.segs[j.i].hop;
+      const b = at(j.segs[j.i], 0);
+      j.lift = Math.hypot(b.x - aim.x, b.y - aim.y) > 60 * S;
     }
   };
 
@@ -370,10 +381,9 @@ export function initStage(root: HTMLElement): void {
       const w = el.getBoundingClientRect().width;
       el.classList.add('an-wait');
       const tie = el.hasAttribute('data-m3-tie'); // пучок: рука подходит и завязывает, предмет появляется в момент отпускания (props.ts)
-      drops.push({ el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0 });
+      drops.push({ el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false });
     }
     for (const d of drops) d.dur = d.write ? clamp(d.w / WRITE_PX, 0.65, 1.3) : clamp(4 / drops.length, 0.28, 0.65);
-    dropWait = 0;
   };
   /** Фишка в руке: её внутренняя группа сдвинута так, что центр лежит на penTip (координаты сцены). */
   const inHand = (d: Drop) => {
@@ -381,42 +391,47 @@ export function initStage(root: HTMLElement): void {
     const x = (h.x - ctm.e) / ctm.a, y = (h.y - (ctm.f - (sy - ctm.sy))) / ctm.d;
     (d.el.firstElementChild as SVGElement).style.transform = `translate(${((x - d.ix) / d.s).toFixed(1)}px,${((y - d.iy) / d.s).toFixed(1)}px)`;
   };
-  const stepDrops = (dt: number, far: number) => {
+  const stepDrops = (dt: number) => {
     const d = drops[0];
-    const waiting = roomy && far > 60 && dropWait < 1; // ждёт, пока маскот встанет у рисунка
-    if (waiting) dropWait += dt;
-    if (d.write) { // надпись: маркер идёт слева направо, рука ведёт линию
-      aim = { x: d.at.x - d.w / 2 + d.w * clamp(d.t / d.dur, 0, 1), y: d.at.y };
+    const line = () => ({ x: d.at.x - d.w / 2 + d.w * clamp(d.t / d.dur, 0, 1), y: d.at.y });
+    if (d.write) { // надпись: подлетает к началу строки и пишет слева направо, кончик маркера на конце надписи
       if (!d.on) {
-        drive = { name: 'draw_line', f: drawFrame('draw_line', dropWait / 0.4, false) };
-        if (waiting) return;
+        aim = line();
+        reach = { name: 'draw', f: penF() };
+        drive = null;
+        if (flying(d, d.at)) return;
         d.on = true;
         d.el.classList.remove('an-wait');
         setPose('points');
         d.el.firstElementChild!.animate([{ clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -10% -40% -10%)' }], { duration: d.dur * 1000, easing: 'linear' });
       }
       d.t += dt;
-      drive = { name: 'draw_line', f: drawFrame('draw_line', d.t / d.dur, true) };
+      drawT += dt;
+      aim = line();
+      reach = drive = { name: 'draw', f: penF() };
       tip.hidden = false;
       tip.style.transform = `translate3d(${aim.x.toFixed(1)}px,${(aim.y - sy).toFixed(1)}px,0)`;
       if (d.t >= d.dur) next();
       return;
     }
-    // фишка или палочка: появляется в руке, маскот несёт её (carry) и кладёт (place) в клетку
+    // фишка или палочка: появляется в руке, маскот летит с ней (carry) к клетке и кладёт (place). Тело встаёт так,
+    // что в кадре отпускания рука ровно над клеткой
     aim = d.at;
     tip.hidden = true;
     if (!d.on) { d.on = true; if (!d.tie) d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
     const carry = man!.clips.carry, place = man!.clips.place, rel = place?.release ?? 12;
-    if (waiting || d.carry < 0.22) {
+    reach = place ? { name: 'place', f: rel } : null;
+    d.held = !d.tie; // фишку за рукой ведёт кадр (loop), после того как встало тело
+    if (place && flying(d, d.at)) {
       d.carry += dt;
-      drive = d.tie ? (place ? { name: 'place', f: 0 } : null) : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
-      if (!d.tie) inHand(d);
+      drive = d.tie ? { name: 'place', f: 0 } : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
       return;
     }
     d.t += dt;
     const k = d.t / d.dur;
     drive = place ? { name: 'place', f: Math.min(rel, Math.floor(k * rel)) } : null;
-    if (k < 1) { if (!d.tie) inHand(d); return; }
+    if (k < 1) return;
+    d.held = false;
     if (d.tie) d.el.classList.remove('an-wait');
     // отпустил: фишка долетает до своей клетки и приземляется
     const fx = d.el.firstElementChild as SVGElement;
@@ -427,7 +442,7 @@ export function initStage(root: HTMLElement): void {
   };
   const next = () => {
     drops.shift();
-    if (!drops.length) { tip.hidden = true; aim = null; drive = null; }
+    if (!drops.length) { tip.hidden = true; aim = null; drive = null; reach = null; }
   };
 
   /* помощь: я показываю, вместе, ты сам */
@@ -679,15 +694,20 @@ export function initStage(root: HTMLElement): void {
     if (dy) intro = false;
     if (hotEl && now > hotUntil) clearHot();
     if (task && now > task.idleAt && !job && !drops.length && !grab) hint(); // ребёнок задумался: показываем, куда нажать
-    if (rest && (rest.b - sy < 40 || rest.t - sy > vh - 40) && !(wide && inColumn())) { finishJob(); drop(); if (pose !== 'cheer') setPose('idle'); }
+    if (rest && (rest.b - sy < 40 || rest.t - sy > vh - 40) && (!!reach || !(wide && inColumn()))) { finishJob(); drop(); if (pose !== 'cheer') setPose('idle'); }
     let tg = target();
-    if (job) { stepJob(dt, Math.hypot(pos.x - tg.x, pos.y - tg.y)); tg = target(); }
-    else if (drops.length) { stepDrops(dt, Math.hypot(pos.x - tg.x, pos.y - tg.y)); tg = target(); }
+    if (job) { stepJob(dt); tg = target(); }
+    else if (drops.length) { stepDrops(dt); tg = target(); }
     else if (then) { const f = then; then = null; f(); }
     else if (pointTo && now >= nearUntil) { pointTo = false; aim = null; }
     const working = !!job || pointTo || drops.length > 0;
     const held = !!grab?.on;
-    if (held) tg = { x: grab!.x, y: grab!.y + H0 * S * zoom * 0.3 }; // висит под пальцем
+    if (held) { tg = { x: grab!.x, y: grab!.y + H0 * S * zoom * 0.3 }; hop = null; } // висит под пальцем
+    const pin = !held && !calm && !!aim && !!reach && !!man?.clips[reach.name]?.penTip; // работа на месте: тело держит руку на aim
+    if (!pin && wasPin && !held) hop = { x: pos.x, y: pos.y, t: 0, dur: 0 }; // работа кончилась: отлетает в сторону
+    wasPin = pin;
+    const pen = pin || !!hop; // за работой и в перелётах тело может быть на рисунке
+    if (pen !== wasPen) root.classList.toggle('is-pen', (wasPen = pen));
     const inCol = wide && !!rest && inColumn(); // тело в колонке текста, рядом с рисунком
     if (!inCol && !min) {
       tg.x = clamp(tg.x, 24 * S, vw - 24 * S);
@@ -699,30 +719,45 @@ export function initStage(root: HTMLElement): void {
     }
     if (!held) clear(tg);
     if (working !== wasBusy) root.classList.toggle('is-busy', (wasBusy = working));
-    const zt = min ? 0.8 : 1;
+    const zt = min ? 0.8 : pin ? PEN_ZOOM : 1;
     if (calm) { pos.x = tg.x; pos.y = tg.y; zoom = zt; place(); return; }
-    if (dy && !held) pos.y -= inCol ? dy : clamp(dy, -60, 60) * 0.5; // у рисунка едет вместе со страницей, на поле мягко догоняет
-    const carrying = !!drops[0] && !drops[0].write; // с фишкой в руке летит чуть медленнее
-    const k = held ? 110 : carrying ? 70 : rest ? 120 : 42, c = held ? 12 : carrying ? 17 : rest ? 22 : 8.4;
-    vel.x += ((tg.x - pos.x) * k - vel.x * c) * dt;
-    vel.y += ((tg.y - pos.y) * k - vel.y * c) * dt;
-    pos.x += vel.x * dt;
-    pos.y += vel.y * dt;
-    if (inCol) { const sp = side(null); pos.y = clamp(pos.y, sp.top, sp.bot); } // в колонке держимся строго на высоте рисунка
-    const hit = held ? '' : clear(pos); // жёсткое правило: тело не на рисунке (пока его не несёт ученик)
-    if (hit === 'r' || hit === 'l') vel.x = 0; else if (hit) vel.y = 0;
     zoom += (zt - zoom) * (1 - Math.exp(-8 * dt));
+    if (pen) {
+      const to = pin ? reachAt() : tg;
+      if (hop) { // дуга вверх с пружиной в конце, наклон по направлению полёта; к концу наклон уходит в ноль
+        hop.y -= dy;
+        hop.t += dt;
+        const dx = to.x - hop.x, d = Math.hypot(dx, to.y - hop.y);
+        if (!hop.dur) hop.dur = clamp(0.1 + d / 1600, 0.12, HOP_MAX);
+        const k = clamp(hop.t / hop.dur, 0, 1), e = spring(k), arc = Math.sin(Math.PI * k);
+        const x = hop.x + dx * e, y = hop.y + (to.y - hop.y) * e - arc * Math.min(d * 0.25, 60 * S);
+        vel.x = (x - pos.x) / Math.max(dt, 0.004); vel.y = (y - pos.y) / Math.max(dt, 0.004);
+        pos.x = x; pos.y = y;
+        tilt = clamp(dx * 0.04, -14, 14) * arc;
+        if (k >= 1) hop = null;
+      } else { pos.x = to.x; pos.y = to.y; vel.x = vel.y = 0; }
+    } else {
+      if (dy && !held) pos.y -= inCol ? dy : clamp(dy, -60, 60) * 0.5; // у рисунка едет вместе со страницей, на поле мягко догоняет
+      const k = held ? 110 : rest ? 120 : 42, c = held ? 12 : rest ? 22 : 8.4;
+      vel.x += ((tg.x - pos.x) * k - vel.x * c) * dt;
+      vel.y += ((tg.y - pos.y) * k - vel.y * c) * dt;
+      pos.x += vel.x * dt;
+      pos.y += vel.y * dt;
+      if (inCol) { const sp = side(null); pos.y = clamp(pos.y, sp.top, sp.bot); } // в колонке держимся строго на высоте рисунка
+      const hit = held ? '' : clear(pos); // жёсткое правило: тело не на рисунке (пока его не несёт ученик)
+      if (hit === 'r' || hit === 'l') vel.x = 0; else if (hit) vel.y = 0;
+    }
     // клип и кадр
     const speed = Math.hypot(vel.x, vel.y);
     const calmHere = !!rest && (inCol || !wide); // у рисунка не летаем: поза полёта шире тела
     const driven = !!drive && !held && !!man?.clips[drive.name] && need(drive.name);
-    const name = driven ? drive!.name : pose === 'idle' && !calmHere && (speed > 240 || (clip === 'fly' && speed > 90)) ? 'fly' : clipOf(pose);
+    const name = driven ? drive!.name : hop ? 'fly' : pose === 'idle' && !calmHere && (speed > 240 || (clip === 'fly' && speed > 90)) ? 'fly' : clipOf(pose);
     if (man) setClip(name);
     if (man && clip) {
-      // клипы смотрят вправо: у рисунка (он слева) и в полёте влево отражаем
-      const flip = clip === 'fly' ? vel.x < -40 || (flipped && vel.x < 40) : HOLD.includes(clip) || driven ? (rest ? pos.x > (rest.l + rest.r) / 2 : pos.x > vw / 2) : false;
-      if (flip !== flipped) { flipped = flip; applyFlip(); placeMe(); if (!held) clear(pos); }
-      tilt += ((held ? clamp(vel.x * 0.035, -24, 24) : 0) - tilt) * (1 - Math.exp(-10 * dt)); // покачивается, пока его несут
+      // клипы смотрят вправо: у рисунка (он слева) и в полёте влево отражаем; за работой сторона руки задана заранее
+      const flip = pin && clip !== 'fly' ? penFlip : clip === 'fly' ? vel.x < -40 || (flipped && vel.x < 40) : HOLD.includes(clip) || driven ? (rest ? pos.x > (rest.l + rest.r) / 2 : pos.x > vw / 2) : false;
+      if (flip !== flipped) { flipped = flip; applyFlip(); placeMe(); if (!held && !pen) clear(pos); }
+      if (!hop) tilt += ((held ? clamp(vel.x * 0.035, -24, 24) : 0) - tilt) * (1 - Math.exp(-10 * dt)); // покачивается, пока его несут
       if (Math.abs(tilt - tiltShown) > 0.3) applyFlip();
       const c = man.clips[clip];
       clipT += dt;
@@ -731,7 +766,8 @@ export function initStage(root: HTMLElement): void {
       if (!driven && !c.loop && f >= c.frames && !HOLD.includes(clip) && pose !== 'idle' && clip === clipOf(pose)) setPose('idle'); // wave, cheer, oops кончаются позой idle
     }
     place();
-    if (job && job.inking && aim) { tip.hidden = false; tip.style.transform = `translate3d(${aim.x.toFixed(1)}px,${(aim.y - sy).toFixed(1)}px,0)`; }
+    if (drops[0]?.held) inHand(drops[0]); // фишка в руке: по кадру, который уже на экране
+    if (job && aim) { tip.hidden = !job.inking; if (job.inking) tip.style.transform = `translate3d(${aim.x.toFixed(1)}px,${(aim.y - sy).toFixed(1)}px,0)`; }
   };
 
   /* запуск */

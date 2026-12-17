@@ -1,10 +1,11 @@
-// Маскот не закрывает рисунки: на каждом кадре сценария тело маскота (кнопка [data-m3-me] лежит ровно на теле,
-// без руки с маркером) не пересекает ни один рисунок анимации, а на широком экране ещё и текст страницы.
+// Маскот не закрывает рисунки, когда не рисует: тело маскота (кнопка [data-m3-me] лежит ровно на теле, без руки
+// с маркером) не пересекает ни один рисунок анимации, а на широком экране ещё и текст страницы. Пока он рисует,
+// кладёт фишки и отлетает после работы (класс .m3.is-pen), тело на рисунке разрешено.
 import { test, expect } from '@playwright/test';
 const TOPIC = 'ru/tema/perehod-cherez-desyatok/';
 
 for (const width of [1280]) {
-  test(`маскот не заходит на рисунки, ширина ${width}`, async ({ page }) => {
+  test(`маскот не заходит на рисунки после рисования, ширина ${width}`, async ({ page }) => {
     test.setTimeout(300_000);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -19,7 +20,7 @@ for (const width of [1280]) {
       const words = text ? Array.from(document.querySelectorAll('main :is(p, li, h1, h2, h3, td, th, input, button, summary)')).filter((e) => !e.closest('.m3')) : [];
       const tick = () => {
         requestAnimationFrame(tick);
-        if (document.querySelector('.m3.is-min')) return;
+        if (document.querySelector('.m3.is-min, .m3.is-pen')) return;
         const b = me.getBoundingClientRect();
         out.frames++;
         for (const el of [...svgs, ...words]) {
