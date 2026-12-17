@@ -7,6 +7,14 @@
 interface Prop { file: string; file2x: string; w: number; h: number; [p: string]: any }
 
 const NS = 'http://www.w3.org/2000/svg';
+/** Ладошки (спрайты hand_l_*, px 1x): рамка поднятого пальца для тыка и кончик [поднятый, загнутый]; f0 большой палец, кончик сбоку. */
+const FINGER_BOX = [[135, 117, 66, 60], [133, 38, 33, 81], [108, 29, 27, 90], [80, 34, 27, 85], [49, 50, 34, 69]];
+const FINGER_TIP = [[[201, 129], [160, 168]], [[154, 38], [143, 98]], [[123, 29], [119, 98]], [[91, 34], [96, 98]], [[60, 50], [71, 98]]];
+/** Где стоит элемент anim (x, y, поворот) по его style. */
+const at = (el: Element | null | undefined): [number, number, number] => {
+  const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/.exec(el?.getAttribute('style') ?? '');
+  return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+};
 
 export function initProps(base: string): void {
   let items: Record<string, Prop> | null = null, loading: Promise<void> | null = null;
@@ -92,6 +100,39 @@ export function initProps(base: string): void {
       let html = '';
       for (let v = 0; v <= 20; v++) html += img(v === 10 ? 'step_lime' : v % 2 ? 'step_purple' : 'step_navy', s.top[0], s.top[1], 10 + 20 * v, 222 - 6 * v, k);
       put('stairs', html);
+    } else if (kind === 'finger-pairs') {
+      // ладошки: ладонь и пальцы на общем холсте 240×330, якорь (108 | 132, 165). Левая рука: f0 большой … f4 мизинец,
+      // правая зеркальна. Спрайт пальца лежит в своём элементе f0..f9 (туда же тык), обратный сдвиг/поворот ставит его на место.
+      const S = 0.78, X0 = 74.3, Y0 = 161;
+      const hx = (u: number, r: boolean) => (r ? 420 - X0 - S * (u - 108) : X0 + S * (u - 108)), hy = (v: number) => Y0 + S * (v - 165);
+      const hand = (r: boolean, n: string) => img(`hand_${r ? 'r' : 'l'}_${n}`, r ? 132 : 108, 165, r ? 420 - X0 : X0, Y0, S, S, ' pointer-events="none"');
+      put('palmL', `<g transform="translate(-89 -144)">${hand(false, 'palm')}</g>`);
+      put('palmR', `<g transform="scale(-1 1) translate(-331 -144)">${hand(true, 'palm')}</g>`);
+      for (let i = 0; i < 10; i++) {
+        const r = i >= 5, j = r ? i - 5 : 4 - i, el = svg.querySelector(`[data-k="f${i}"]`), [x, y, rot] = at(el);
+        const [bx, by, bw, bh] = FINGER_BOX[j], L = hx(r ? bx + bw : bx, r);
+        put(`f${i}`, `<g class="m3-fc"><g transform="rotate(${-rot}) translate(${-x} ${-y})"><rect x="${L.toFixed(1)}" y="${hy(by).toFixed(1)}" width="${(bw * S).toFixed(1)}" height="${(bh * S).toFixed(1)}" fill="none" pointer-events="all"/>` +
+          `<g class="m3-fup">${hand(r, `f${j}_up`)}</g><g class="m3-fdn">${hand(r, `f${j}_down`)}</g></g></g>`);
+        // номер пальца над кончиком объёмного пальца (поднятого или загнутого)
+        const n = svg.querySelector(`[data-k="n${i}"]`), t = n?.querySelector('text');
+        if (!n || !t) continue;
+        const [u, v] = FINGER_TIP[j][el?.querySelector('.an-s.fold') ? 1 : 0], [nx, ny] = at(n);
+        const dx = j ? 0 : r ? -9 : 9, dy = j ? -6 : 5;
+        t.setAttribute('x', (hx(u, r) + dx - nx).toFixed(1));
+        t.setAttribute('y', (hy(v) + dy - ny).toFixed(1));
+      }
+    } else if (kind === 'ten-bundle') {
+      // пучок из Blender (вертикально, как палочки в <defs>) стоит в резинке; маскот его «завязывает» (stage.ts, data-m3-tie),
+      // в этот момент 10 палочек съезжаются к центру и тают (CSS: .m3-tied)
+      const b = items!.bundle, band = svg.querySelector('[data-k="band"]');
+      put('band', withShadow('bundle', b.anchor[0], b.anchor[1], 0, 0, 84 / 306, 84 / 306, ' transform="rotate(90)"')); // чуть крупнее палочки: пучок заметнее
+      band?.setAttribute('data-m3-tie', '');
+      svg.classList.toggle('m3-tied', /opacity:1/.test(band?.getAttribute('style') ?? ''));
+      const [cx] = at(band);
+      for (let i = 0; i < 10; i++) {
+        const s = svg.querySelector<SVGGElement>(`[data-k="s${i}"]`);
+        (s?.firstElementChild as SVGElement | null)?.style.setProperty('--m3-dx', `${(cx - at(s)[0]).toFixed(1)}px`);
+      }
     }
   };
 

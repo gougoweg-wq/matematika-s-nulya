@@ -196,7 +196,7 @@ def grab_pose(f, N=48):
     setv(P['R'], t=(-0.58, -0.10, 0.74 + 0.04 * s(2 * ph + 2)), pole=(-0.3, 0.7, -0.6))
     P['flame'] = 0.0; P['blink'] = M.blink_at(f, 30)
     return P
-def c_grabbed(f, N=48): return grab_pose(f), 'open'
+def c_grabbed(f, N=48): return grab_pose(f), 'open', {'tool': 'open'}
 def c_land(f, N=36):
     V = M.V; A = grab_pose(0); B = M.base_pose()
     w = M.keys(f, [(0, 0), (9, 0.35, 'in'), (16, 1.0), (36, 1.0)])
@@ -210,7 +210,7 @@ def c_land(f, N=36):
     P['fk']['head']['rot'][2] += 8 * env * math.sin(2 * pi * (f - 21) / 4)
     P['fk']['hood']['rot'][0] += 10 * env * math.sin(2 * pi * (f - 21.5) / 4)
     P['blink'] = 0.1 if 21 <= f <= 30 else P['blink']
-    return M.hover(P, 2 * pi * f / N, float(M.ss(22, 36, f))), ('open' if f < 12 else 'grin')
+    return M.hover(P, 2 * pi * f / N, float(M.ss(22, 36, f))), ('open' if f < 12 else 'grin'), {'tool': 'open'}
 def c_poke(f, N=24):
     V = M.V; P = M.base_pose()
     P['fk']['root']['loc'][2] += M.keys(f, [(0, 0), (3, -0.03), (8, 0.08, 'out'), (13, -0.015, 'in'), (17, 0)])

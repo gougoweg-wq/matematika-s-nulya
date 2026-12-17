@@ -119,6 +119,18 @@ const L = ((i18n as Record<string, any>)[lang] ?? i18n.ru).guide as Record<strin
   html.m3-props .an.an-pen .an-live .inked .fx-draw > .m3-3d { opacity: 1; animation: an-alive .5s cubic-bezier(.34, 1.56, .64, 1) backwards; transform-box: fill-box; transform-origin: center; }
   html.m3-props .an-live .card-res ~ .m3-3d { filter: drop-shadow(0 0 4px #bbff2c) drop-shadow(0 0 1px #bbff2c); }
   html.m3-props .an-live .card-bad ~ .m3-3d { filter: hue-rotate(-75deg) saturate(1.6); }
+  /* ладошки: загнутый палец (класс fold, в anim сжат по высоте до 0,3) показывает спрайт «вниз» без сжатия и пружинит */
+  html.m3-props .an[data-an="finger-pairs"] .an-live .an-i[data-m3] { transition: opacity .35s ease; }
+  html.m3-props .an-live .m3-fdn { display: none; }
+  html.m3-props .an-live .fold ~ .m3-3d .m3-fc { transform: scale(1, 3.3333); }
+  html.m3-props .an-live .fold ~ .m3-3d .m3-fup { display: none; }
+  html.m3-props .an-live .fold ~ .m3-3d .m3-fdn { display: inline; animation: m3-fold .5s cubic-bezier(.34, 1.8, .64, 1); }
+  html.m3-props .an-live .an-s:not(.fold) ~ .m3-3d .m3-fup { animation: m3-unfold .5s cubic-bezier(.34, 1.8, .64, 1); }
+  html.m3-props .an-live .hl ~ .m3-3d image { filter: drop-shadow(0 0 3px #8239ff) drop-shadow(0 0 1px #8239ff); }
+  @keyframes m3-fold { from { transform: translateY(-9px); } }
+  @keyframes m3-unfold { from { transform: translateY(7px); } }
+  /* пучок: резинку надели (stage.ts убрал an-wait), 10 палочек съезжаются к ней и тают */
+  html.m3-props .an-live .m3-tied:not(:has(.an-wait[data-k="band"])) [data-k^="s"] > .an-fx { translate: var(--m3-dx, 0) 0; opacity: 0; transition: translate .4s ease-in, opacity .2s linear .25s; }
   @media print { .m3-3d { display: none !important; } .an-live [data-m3] > .an-fx > .an-s { visibility: visible !important; } }
 </style>
 

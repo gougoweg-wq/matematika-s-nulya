@@ -50,7 +50,7 @@ export function build(p: P, S: any): Frame[] {
     for (let i = 0; i < 10; i++) {
       const isFolded = folded && i < k;
       const [x, y, rot] = POS[i];
-      items.push({ k: `f${i}`, kind: 'g', x, y, rot, html: fingerHtml(LEN[i], isFolded), cls: step >= 3 && i >= k ? 'hl' : '', sy: isFolded ? FOLD : 1, ...(first ? drawn(true, 300 + i * 90) : { delay: step === 1 && i < k ? i * 70 : 0 }) });
+      items.push({ k: `f${i}`, kind: 'g', x, y, rot, html: fingerHtml(LEN[i], isFolded), cls: isFolded ? 'fold' : step >= 3 && i >= k ? 'hl' : '', sy: isFolded ? FOLD : 1, ...(first ? drawn(true, 300 + i * 90) : { delay: step === 1 && i < k ? i * 70 : 0 }) });
     }
     for (let i = 0; i < 10; i++) {
       const isFolded = folded && i < k;

@@ -1,13 +1,13 @@
 ## In 30 seconds
 
-You can already <Term id="pribavit">add</Term> within ten. But how do you work out $8 + 5$ when the answer is bigger than 10? First make exactly 10, then add what is left. Watch 2 counters hop from the 5 over to the 8: you get a <Term id="desyatok">ten</Term> and 3 more.
+You can already <Term id="pribavit">add</Term> within ten. But how do you work out $9 + 4$ when the answer is bigger than 10? First make exactly 10, then add what is left. Watch 1 counter hop from the 4 over to the 9: you get a <Term id="desyatok">ten</Term> and 3 more.
 
-<MakeTen lang="en" a={8} b={5} />
+<MakeTen lang="en" a={9} b={4} />
 
 <Callout title="The big idea">
 
-First <Term id="dopolnit-do-10">make the first number up to 10</Term>, then add <Term id="ostavshayasya-chast">the part that is left</Term>: $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
-Subtraction is the same, going down: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$.
+First <Term id="dopolnit-do-10">make the first number up to 10</Term>, then add <Term id="ostavshayasya-chast">the part that is left</Term>: $9 + 4 = 9 + 1 + 3 = 10 + 3 = 13$.
+Subtraction is the same, going down: $13 - 4 = 13 - 3 - 1 = 10 - 1 = 9$.
 
 </Callout>
 
@@ -23,7 +23,7 @@ You have 8 sweets and a friend gives you 5 more. Counting them one by one takes 
 
 <TenBundle lang="en" units={3} />
 
-The number 13 is written with two <Term id="cifra">digits</Term>: the left one says how many bundles of ten, the right one how many loose sticks. So $13 = 10 + 3$, not 31. A frame of 10 squares is a <Term id="desyatiramka">ten frame</Term> and the dots in it are <Term id="fishka">counters</Term>. A full frame is one ten.
+The number 13 is written with two <Term id="cifra">digits</Term>: the left one says how many bundles of ten, the right one how many loose sticks. So $13 = 10 + 3$, not 31. From now on we use dots instead of sticks, called <Term id="fishka">counters</Term>.
 
 <Hinge q="In the number 16 there is one ten and how many ones?" options={[
   { text: '6', ok: true, why: 'Yes. The right digit, 6, is the loose sticks: 10 + 6 = 16.' },
@@ -51,14 +51,6 @@ This is "<Term id="dopolnit-do-10">making up to 10</Term>". The whole trick rest
   { text: '17', why: 'We want what to add to 7 to get 10. The answer is 3.' }
 ]} />
 
-### What does "crossing ten" mean?
-
-Think of a staircase. Step 10 is special: you can stop there. You stand on 8 and go up 5 steps: 9, 10 (stop), 11, 12, 13. You went past ten and kept going. That is <Term id="perekhod">crossing ten</Term>. If you stop exactly on 10 ($8 + 2$), you did not cross. Going down works the same way.
-
-<Staircase lang="en" a={8} b={5} />
-
-Fingers run out here, there are only 10. So we stop at ten on purpose. On a <Term id="chislovaya-pryamaya">number line</Term> it is two hops: from 8 to 10 and from 10 to 13.
-
 ### Start with real objects
 
 You need a box with 10 spaces, 8 red buttons and 5 blue ones.
@@ -68,17 +60,27 @@ You need a box with 10 spaces, 8 red buttons and 5 blue ones.
 3. The box is full: that is 10. 3 blue buttons are left: there were 5, we moved 2.
 4. So you have a ten and 3 ones, that is 13.
 
-No buttons were added, we only moved them, so the answer is right.
+No buttons were added, we only moved them, so the answer is right. On screen the box is drawn as a <Term id="desyatiramka">ten frame</Term>: a frame of 10 squares with counters. A full frame is one ten.
 
 <MakeTen lang="en" a={8} b={5} />
 
-Now the numbers. The sign <Term id="plyus">plus</Term> means "put more" and "=" means "the same amount", like scales: the pans balance.
+### What does "crossing ten" mean?
+
+With the buttons we went past ten. A staircase shows it even better. Step 10 is special: you can stop there. You stand on 7 and go up 6 steps: 8, 9, 10 (stop), 11, 12, 13. You went past ten and kept going. That is <Term id="perekhod">crossing ten</Term>. If you stop exactly on 10 ($7 + 3$), you did not cross. Going down works the same way.
+
+<Staircase lang="en" a={7} b={6} />
+
+Fingers run out here, there are only 10. So we stop at ten on purpose. On a <Term id="chislovaya-pryamaya">number line</Term> it is two hops: from 7 to 10 and from 10 to 13.
+
+### Now write it down
+
+Let's write the button example in numbers. The sign <Term id="plyus">plus</Term> means "put more". The scales check it: 8 and 5 on the left, 13 on the right, the pans balance.
 
 <EqualScales lang="en" a={8} b={5} />
 
 $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$. The numbers 8 and 5 are the <Term id="slagaemoe">addends</Term>, the answer 13 is the <Term id="summa">sum</Term>.
 
-Now <Term id="vychitanie">subtraction</Term>. The box has 10 and 3 more beside it, 13 in all. We need to <Term id="otnyat">take away</Term> 5 (the sign <Term id="minus">minus</Term> means "remove"). First remove the 3 loose ones to reach ten. We took 3 of the 5, so 2 more to go: the ten becomes 8.
+Now <Term id="vychitanie">subtraction</Term>: we remove a part and see how many are left. The box has 10 and 3 more beside it, 13 in all. We need to <Term id="otnyat">take away</Term> 5 (the sign <Term id="minus">minus</Term> means "remove"). First remove the 3 loose ones to reach ten. We took 3 of the 5, so 2 more to go: the ten becomes 8.
 
 <MakeTen lang="en" a={13} b={5} op="-" />
 
@@ -113,20 +115,20 @@ Example: $13 - 5 = 13 - 3 - 2 = 10 - 2 = 8$. Why it works: we take the parts awa
 
 ### Watch me solve it
 
-<Steps title="Example 1: 8 + 5">
-<Step why="How many does 8 need to reach ten? Two.">$8 + 2 = 10$</Step>
-<Step why="Those 2 came from the 5, so 3 are left (5 = 2 + 3).">$5 = 2 + 3$</Step>
-<Step why="Add what is left to the ten.">$10 + 3 = 13$</Step>
+<Steps title="Example 1: 7 + 5">
+<Step why="How many does 7 need to reach ten? Three.">$7 + 3 = 10$</Step>
+<Step why="Those 3 came from the 5, so 2 are left (5 = 3 + 2).">$5 = 3 + 2$</Step>
+<Step why="Add what is left to the ten.">$10 + 2 = 12$</Step>
 </Steps>
 
 <Steps title="Example 2: 13 - 5">
-<Step why="Split 5 into 3 and 2: take the 3 first to reach ten.">$5 = 3 + 2$</Step>
+<Step why="13 has 3 loose ones. Take them first to reach ten. So split 5 into 3 and 2.">$5 = 3 + 2$</Step>
 <Step why="We took the 3 loose ones and have a ten.">$13 - 3 = 10$</Step>
 <Step why="2 more to take away. Check: 8 + 5 = 13.">$10 - 2 = 8$</Step>
 </Steps>
 
 <Steps title="Example 3: 16 - 7, a sweets problem">
-<Step why="There were 16, Dad ate 7. Fewer now, so we subtract. Split 7 into 6 and 1.">$7 = 6 + 1$</Step>
+<Step why="There were 16, Dad ate 7. Fewer now, so we subtract. 16 has 6 loose ones, so split 7 into 6 and 1.">$7 = 6 + 1$</Step>
 <Step why="Took away 6 and reached ten.">$16 - 6 = 10$</Step>
 <Step why="1 more to take away. Dad is still hungry, of course.">$10 - 1 = 9$</Step>
 </Steps>
@@ -169,7 +171,7 @@ Ask: "How many do I add?" $13 - 5$: 5 to 10 is 5, 10 to 13 is 3, so 8. Check: $5
 
 <Method id="number-line" title="Jumps on a number line" also="uk,cambridge">
 
-Draw a line and stop at ten: $8 + 5$ is a hop of 2 to ten and a hop of 3 to 13.
+Draw a line and stop at ten: $9 + 6$ is a hop of 1 to ten and a hop of 5 to 15.
 
 </Method>
 
@@ -195,9 +197,9 @@ You can use buttons and the box. Hints appear after a wrong answer.
 
 Lots of people slip here, and that is normal.
 
-<Mistake wrong="8 + 5 = 8 + 2 = 10" why="We worked so hard to reach ten that it feels like the answer." right="Ten is only a stop. 3 are still left: 10 + 3 = 13." />
+<Mistake wrong="7 + 6 = 7 + 3 = 10" why="We worked so hard to reach ten that it feels like the answer." right="Ten is only a stop. 3 are still left: 10 + 3 = 13." />
 
-<Mistake wrong="8 + 5 = 8 + 2 + 5 = 15" why="We took 2 from the 5, forgot, and added the whole 5." right="2 of the 5 are used, 3 are left. Otherwise buttons appear from thin air." />
+<Mistake wrong="7 + 6 = 7 + 3 + 6 = 16" why="We took 3 from the 6, forgot, and added the whole 6." right="3 of the 6 are used, 3 are left. Otherwise buttons appear from thin air." />
 
 <Mistake wrong="13 − 5 = 13 − 3 + 2 = 12" why="In addition we added the leftover, and the habit stuck." right="We are taking away, so the leftover 2 is taken away too: 10 − 2 = 8." />
 

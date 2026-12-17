@@ -30,7 +30,7 @@ describe('finger-pairs: k=7', () => {
   });
   it('торчащие пальцы обведены с шага 4, загнутые темнее', () => {
     expect(fingers(f[3])[9].cls).toBe('hl');
-    expect(fingers(f[3])[0].cls).toBe('');
+    expect(fingers(f[3])[0].cls).toBe('fold'); // загнутый палец: класс для объёмной ладошки (props.ts)
     expect(fingers(f[1])[9].cls).toBe('');
     expect(fingers(f[1])[0].html).toContain('#an-gsk2');
     expect(fingers(f[1])[9].html).toContain('#an-gsk)');

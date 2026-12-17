@@ -24,7 +24,7 @@ interface Seg { g: Element; paths: SVGGeometryElement[]; lens: number[]; total: 
 interface Job { root: HTMLElement; segs: Seg[]; i: number; t: number; move: number; from: Pt | null; wait: number; inking: boolean; after: () => void }
 type Pose = 'idle' | 'wave' | 'points' | 'cheer' | 'think' | 'oops' | 'hint' | 'place' | 'explain' | 'grab' | 'land' | 'poke' | 'poke2';
 interface StepInfo { step: number; items: Item[]; by?: string; task?: { keys: string[]; hint: string; need?: number } | null; tap?: (k: string) => void }
-interface Drop { el: SVGElement; write: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number }
+interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number }
 interface Task { an: HTMLElement; keys: string[]; hint: string; tap: (k: string) => void; done: Set<string>; idleAt: number }
 
 // поза → клип из manifest
@@ -37,6 +37,10 @@ const DRAW = ['draw_line', 'draw_circle', 'draw_scribble'];
 const NEAR = ['point', 'cheer', 'think', 'oops', 'hint', 'place', 'carry', 'explain', ...DRAW]; // клипы для анимаций: грузим, когда рисунок близко
 const BODY = { l: 84 / 320, r: 252 / 320, t: 20 / 320, b: 314 / 320 }; // тело в кадре без руки с маркером (доли кадра)
 const MAX_LEAD = 12; // столько штрихов ведёт кончик маркера, остальные проявляются рядом сами
+/* темп, чтобы ребёнок успевал следить глазами: контур лотка 1,5–2 с, число 0,6–0,8 с */
+const PEN_PX = 400; // штрих маркера, px экрана в секунду
+const PEN_MAX = 1.8, PEN_SUM = 6; // самый длинный штрих и весь рисунок, с
+const WRITE_PX = 140; // надпись, px ширины в секунду
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
@@ -308,12 +312,12 @@ export function initStage(root: HTMLElement): void {
     all.forEach((s, i) => (i % step ? segs[segs.length - 1].with.push(s) : segs.push(s)));
     let sum = 0;
     segs.forEach((s, i) => {
-      s.dur = s.paths.length ? clamp((s.total * scale) / 900, 0.09, 0.42) : 0.1;
+      s.dur = s.paths.length ? clamp((s.total * scale) / PEN_PX, 0.25, PEN_MAX) : 0.2;
       const a = i ? at(segs[i - 1], 1) : null, b = at(s, 0);
-      s.hop = a ? clamp(Math.hypot(b.x - a.x, b.y - a.y) / 1500, 0.05, 0.2) : 0;
+      s.hop = a ? clamp(Math.hypot(b.x - a.x, b.y - a.y) / 1000, 0.1, 0.35) : 0;
       sum += s.dur + s.hop;
     });
-    if (sum > 2.4) for (const s of segs) { s.dur *= 2.4 / sum; s.hop *= 2.4 / sum; }
+    if (sum > PEN_SUM) for (const s of segs) { s.dur *= PEN_SUM / sum; s.hop *= PEN_SUM / sum; }
     an.classList.add('an-pen');
     job = { root: an, segs, i: 0, t: 0, move: 0.2, from: null, wait: 0, inking: false, after };
     aim = at(segs[0], 0);
@@ -365,9 +369,10 @@ export function initStage(root: HTMLElement): void {
       if (!el) continue;
       const w = el.getBoundingClientRect().width;
       el.classList.add('an-wait');
-      drops.push({ el, write: it.kind === 't' || it.kind === 'p' || w > 90, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0 });
+      const tie = el.hasAttribute('data-m3-tie'); // пучок: рука подходит и завязывает, предмет появляется в момент отпускания (props.ts)
+      drops.push({ el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0 });
     }
-    for (const d of drops) d.dur = d.write ? clamp(d.w / 300, 0.2, 0.5) : clamp(3 / drops.length, 0.2, 0.5);
+    for (const d of drops) d.dur = d.write ? clamp(d.w / WRITE_PX, 0.65, 1.3) : clamp(4 / drops.length, 0.28, 0.65);
     dropWait = 0;
   };
   /** Фишка в руке: её внутренняя группа сдвинута так, что центр лежит на penTip (координаты сцены). */
@@ -400,23 +405,24 @@ export function initStage(root: HTMLElement): void {
     // фишка или палочка: появляется в руке, маскот несёт её (carry) и кладёт (place) в клетку
     aim = d.at;
     tip.hidden = true;
-    if (!d.on) { d.on = true; d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
+    if (!d.on) { d.on = true; if (!d.tie) d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
     const carry = man!.clips.carry, place = man!.clips.place, rel = place?.release ?? 12;
-    if (waiting || d.carry < 0.14) {
+    if (waiting || d.carry < 0.22) {
       d.carry += dt;
-      drive = carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
-      inHand(d);
+      drive = d.tie ? (place ? { name: 'place', f: 0 } : null) : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
+      if (!d.tie) inHand(d);
       return;
     }
     d.t += dt;
     const k = d.t / d.dur;
     drive = place ? { name: 'place', f: Math.min(rel, Math.floor(k * rel)) } : null;
-    if (k < 1) { inHand(d); return; }
+    if (k < 1) { if (!d.tie) inHand(d); return; }
+    if (d.tie) d.el.classList.remove('an-wait');
     // отпустил: фишка долетает до своей клетки и приземляется
     const fx = d.el.firstElementChild as SVGElement;
-    fx.style.transition = 'transform .28s cubic-bezier(.3,.6,.4,1)';
+    fx.style.transition = 'transform .36s cubic-bezier(.3,.6,.4,1)';
     fx.style.transform = '';
-    window.setTimeout(() => { fx.style.transition = ''; if (fx.getAttribute('class') === 'an-fx') fx.classList.add('an-land'); play('pop'); }, 280);
+    window.setTimeout(() => { fx.style.transition = ''; if (fx.getAttribute('class') === 'an-fx') fx.classList.add('an-land'); play('pop'); }, 360);
     next();
   };
   const next = () => {
@@ -696,7 +702,8 @@ export function initStage(root: HTMLElement): void {
     const zt = min ? 0.8 : 1;
     if (calm) { pos.x = tg.x; pos.y = tg.y; zoom = zt; place(); return; }
     if (dy && !held) pos.y -= inCol ? dy : clamp(dy, -60, 60) * 0.5; // у рисунка едет вместе со страницей, на поле мягко догоняет
-    const k = held ? 110 : rest ? 120 : 42, c = held ? 12 : rest ? 22 : 8.4;
+    const carrying = !!drops[0] && !drops[0].write; // с фишкой в руке летит чуть медленнее
+    const k = held ? 110 : carrying ? 70 : rest ? 120 : 42, c = held ? 12 : carrying ? 17 : rest ? 22 : 8.4;
     vel.x += ((tg.x - pos.x) * k - vel.x * c) * dt;
     vel.y += ((tg.y - pos.y) * k - vel.y * c) * dt;
     pos.x += vel.x * dt;
