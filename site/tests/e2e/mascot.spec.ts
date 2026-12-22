@@ -12,6 +12,7 @@ for (const width of [1280]) {
     await page.setViewportSize({ width, height: width < 700 ? 760 : 860 });
     await page.goto(TOPIC);
     await page.waitForSelector('.m3:not([hidden])');
+    await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>('details.more').forEach((d) => { d.open = true; }));
     await page.evaluate((text) => {
       const w = window as unknown as { __m3: { frames: number; worst: number; where: string } };
       const out = (w.__m3 = { frames: 0, worst: 0, where: '' });

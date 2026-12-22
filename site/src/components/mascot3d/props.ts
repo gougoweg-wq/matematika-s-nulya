@@ -20,10 +20,10 @@ const at = (el: Element | null | undefined): [number, number, number] => {
 };
 
 /** Высота монеты над клеткой по кадрам 60 fps (вниз плюс, пол 0, единицы фишки радиуса 13): бросок из руки вверх,
-    падение с гравитацией, 1–2 отскока с затуханием. hit: кадр первого касания. */
-export function coinPath(y0: number): { ys: number[]; hit: number } {
+    падение с гравитацией, 1–2 отскока с затуханием. x0: сколько лететь вбок, издалека дуга выше. hit: кадр первого касания. */
+export function coinPath(y0: number, x0 = 0): { ys: number[]; hit: number } {
   const G = 1500, dt = 1 / 60, ys: number[] = [];
-  let y = y0, v = -Math.max(260, Math.sqrt(2 * G * Math.max(0, y0 + 12))), hits = 0, hit = 0; // из руки ниже клетки: подбросить выше пола
+  let y = y0, v = -Math.max(260, Math.abs(x0) * 1.2, Math.sqrt(2 * G * Math.max(0, y0 + 12))), hits = 0, hit = 0; // из руки ниже клетки: подбросить выше пола
   for (let i = 0; i < 120; i++) {
     v += G * dt;
     y += v * dt;
@@ -191,7 +191,7 @@ export function initProps(base: string): void {
     sky().appendChild(fly);
     u.style.visibility = 'hidden'; // статичная фишка (и её тень) ждёт остановки
     const shG = layer.firstElementChild as SVGGElement, box = fly.firstElementChild as SVGSVGElement;
-    const { ys, hit } = coinPath(y0), end = ys.length - 1, t0 = performance.now(), plane = !!phys?.plane(fx), fin = plane ? Math.max(1, hit) : end;
+    const { ys, hit } = coinPath(y0, x0), end = ys.length - 1, t0 = performance.now(), plane = !!phys?.plane(fx), fin = plane ? Math.max(1, hit) : end;
     let landed = false;
     const tick = (now: number) => {
       const i = Math.min(end, Math.floor((now - t0) * 0.06)), x = x0 * Math.max(0, 1 - i / Math.max(1, hit)), y = ys[i], up = Math.min(1, -y / 30);
@@ -199,7 +199,7 @@ export function initProps(base: string): void {
         landed = true;
         land();
         // лоток и тарелка: коснулась клетки, дальше отскок, сдвиг и наклон в физике (coins.ts)
-        if (plane) { layer.remove(); fly.remove(); u.style.visibility = ''; phys!.landPlane(fx, (-x0 / Math.max(1, hit)) * 60); return; }
+        if (plane) { layer.remove(); fly.remove(); u.style.visibility = ''; phys!.landPlane(fx, Math.max(-50, Math.min(50, (-x0 / Math.max(1, hit)) * 60))); return; }
       }
       // вращение тормозит к остановке (скорость падает линейно до нуля) и кончается ровно на целом обороте: кадр 0, лицом
       const f = Math.floor(p.frames * (1 - (1 - Math.min(1, i / fin)) ** 2)) % p.frames, m = (fx as SVGGraphicsElement).getScreenCTM();

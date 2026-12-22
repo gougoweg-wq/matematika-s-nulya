@@ -1,0 +1,13 @@
+---
+// Кнопка «Послушать»: читает вслух ближайший [data-say-root]
+import { t, type Lang } from '../lib/site';
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<button type="button" class="say no-print" data-say hidden>▶ {t(lang, 'say')}</button>
+<style is:global>
+  .say { border: 1px solid var(--violet-line); background: #fff; color: var(--violet); border-radius: 999px; padding: 6px 14px; font: 600 14px var(--font-text); cursor: pointer; }
+  .say.on { background: var(--violet); color: #fff; }
+</style>
+<script>
+  import '../lib/say';
+</script>

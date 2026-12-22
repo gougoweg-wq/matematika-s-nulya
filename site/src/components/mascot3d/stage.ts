@@ -28,7 +28,7 @@ interface Seg { g: Element; paths: SVGGeometryElement[]; lens: number[]; total: 
 interface Job { root: HTMLElement; segs: Seg[]; i: number; t: number; inking: boolean; lift: boolean; after: () => void }
 type Pose = 'idle' | 'wave' | 'points' | 'cheer' | 'think' | 'oops' | 'hint' | 'place' | 'explain' | 'grab' | 'land' | 'poke' | 'poke2';
 interface StepInfo { step: number; items: Item[]; by?: string; task?: { keys: string[]; hint: string; need?: number } | null; tap?: (k: string) => void }
-interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number; held: boolean; pouch: number; pt: number }
+interface Drop { el: SVGElement; write: boolean; tie: boolean; at: Pt; ix: number; iy: number; s: number; w: number; t: number; dur: number; on: boolean; carry: number; held: boolean; pouch: number; pt: number; toss: boolean; wait: number }
 interface Task { an: HTMLElement; keys: string[]; hint: string; tap: (k: string) => void; done: Set<string>; idleAt: number }
 
 // поза → клип из manifest
@@ -391,10 +391,10 @@ export function initStage(root: HTMLElement): void {
       const w = el.getBoundingClientRect().width;
       el.classList.add('an-wait');
       const tie = el.hasAttribute('data-m3-tie'); // пучок: рука подходит и завязывает, предмет появляется в момент отпускания (props.ts)
-      const d: Drop = { el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false, pouch: -1, pt: 0 };
+      const d: Drop = { el, write: !tie && (it.kind === 't' || it.kind === 'p' || w > 90), tie, at: svgPt(svg, it.x, it.y), ix: it.x, iy: it.y, s: it.s ?? 1, w, t: 0, dur: 0, on: false, carry: 0, held: false, pouch: -1, pt: 0, toss: false, wait: 0 };
       if (d.write) d.w = lineOf(d).w;
       if (coin(it)) el.classList.add('inked'); // контур фишки не рисуется: она видна, как только снят an-wait
-      if (coin(it) && pk) { d.pouch = first ? 0 : pk.grab ?? 0; first = false; } // монету достаёт из мешочка
+      if (coin(it) && pk) { d.pouch = first ? 0 : pk.grab ?? 0; first = false; d.toss = an.dataset.an !== 'equal-scales'; } // монету достаёт из мешочка
       drops.push(d);
     }
     for (const d of drops) d.dur = d.write ? clamp(d.w / WRITE_PX, 0.65, 1.3) : clamp(4 / drops.length, 0.28, 0.65);
@@ -435,13 +435,14 @@ export function initStage(root: HTMLElement): void {
       if (d.t >= d.dur) next();
       return;
     }
-    // фишка или палочка: появляется в руке, маскот летит с ней (carry) к клетке и кладёт (place). Тело встаёт так,
+    // монета в рамку: маскот стоит сбоку от рисунка и бросает её оттуда, фишки и полную рамку он не закрывает.
+    // Остальное (палочка, пучок, монета на весы): появляется в руке, маскот летит с ней (carry) к клетке и кладёт (place). Тело встаёт так,
     // что в кадре отпускания рука ровно над клеткой
     aim = d.at;
     tip.hidden = true;
     if (!d.on) { d.on = true; if (!d.tie && d.pouch < 0) d.el.classList.remove('an-wait'); setPose('place'); play('whoosh'); }
     const carry = man!.clips.carry, place = man!.clips.place, rel = place?.release ?? 12, pk = man!.clips.pouch_take;
-    reach = place ? { name: 'place', f: rel } : null;
+    reach = place && !d.toss ? { name: 'place', f: rel } : null;
     d.held = !d.tie; // фишку за рукой ведёт кадр (loop), после того как встало тело
     // мешочек: по дороге к клетке достаёт монету, она появляется в пальцах на кадре grab
     let pf = -1;
@@ -451,7 +452,9 @@ export function initStage(root: HTMLElement): void {
       if (pf >= (pk.grab ?? 0)) d.el.classList.remove('an-wait');
       if (pf >= (pk.grab ?? 0) + POUCH_OUT) pf = d.pouch = -1;
     }
-    if (place && flying(d, d.at)) {
+    const tg = d.toss ? target() : pos; // сбоку: ждём, пока подойдёт к своему месту (не дольше секунды)
+    d.wait += dt;
+    if (d.toss ? Math.hypot(tg.x - pos.x, tg.y - pos.y) > 60 && d.wait < 1 : place && flying(d, d.at)) {
       d.carry += dt;
       drive = d.tie ? { name: 'place', f: 0 } : pf >= 0 ? { name: 'pouch_take', f: pf } : carry ? { name: 'carry', f: Math.floor(d.carry * man!.fps) % carry.frames } : null;
       return;

@@ -46,4 +46,6 @@ export type TaskTexts = {
   solution?: string[];
   mistakes?: Record<string, string>;
   we_do?: string[];
+  /** Помощь на каждом шаге we_do: общая подсказка и пояснения к частым неверным ответам (ключ: ответ). */
+  we_do_help?: { hint: string; mistakes?: Record<string, string> }[];
 };

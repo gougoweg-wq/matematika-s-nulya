@@ -20,6 +20,29 @@
    "How many does $9$ need to reach 10?",
    "How much is left to add?",
    "What is the total?"
+  ],
+  "we_do_help": [
+   {
+    "hint": "Fold down 9 of your 10 fingers. How many are still up?",
+    "mistakes": {
+     "7": "$7$ is the whole second number. The question now is: how many do you add to $9$ to get exactly 10?",
+     "2": "$9 + 2 = 11$, that is more than ten. You need exactly 10.",
+     "10": "10 is what you want to get. How many do you add to $9$ to get there?"
+    }
+   },
+   {
+    "hint": "We took 1 from the 7 and gave it to the 9. How many are left of the 7?",
+    "mistakes": {
+     "7": "You had $7$ at the start, but you already gave 1 to the 9. How many are left of the 7?",
+     "1": "We already added that 1 to $9$. How many are left of the 7?",
+     "8": "We took one away from the 7, so fewer than seven are left.",
+     "5": "Almost! We took only 1 from the 7, not 2.",
+     "16": "You jumped ahead, that is the whole answer. First say how many are left of the 7."
+    }
+   },
+   {
+    "hint": "You have a ten and 6 more. How many is that together?"
+   }
   ]
  },
  "t02": {
@@ -44,6 +67,28 @@
    "How many do you take away from $14$ to leave ten?",
    "How many are left to take away?",
    "What is the answer?"
+  ],
+  "we_do_help": [
+   {
+    "hint": "14 is a ten and 4 more. What do you take away to leave just the ten?",
+    "mistakes": {
+     "6": "$6$ is what we take away in all. First take away only a part, so that you stop exactly at 10.",
+     "10": "10 is what should be left. How many do you take from $14$ to get there?",
+     "3": "$14 - 3 = 11$, you are not at ten yet.",
+     "5": "$14 - 5 = 9$, you went past ten. You need exactly 10."
+    }
+   },
+   {
+    "hint": "We take away $6$ in all, and 4 are already gone. How many more?",
+    "mistakes": {
+     "6": "We take away $6$ in all, but 4 are already gone. How many more to take away?",
+     "4": "Those 4 are already gone. We take away $6$ in all. How many more?",
+     "8": "You jumped ahead, that is the whole answer. First say how many are left to take away."
+    }
+   },
+   {
+    "hint": "You have a ten and need to take 2 more away. What do you get?"
+   }
   ]
  },
  "t03": {
@@ -69,6 +114,29 @@
    "How many does $8$ need to reach 10?",
    "How much is left to add?",
    "What is the total?"
+  ],
+  "we_do_help": [
+   {
+    "hint": "Fold down 8 of your 10 fingers. How many are still up?",
+    "mistakes": {
+     "6": "$6$ is all the new cars. The question now is: how many do you add to $8$ to get exactly 10?",
+     "1": "$8 + 1 = 9$, that is not ten yet.",
+     "3": "$8 + 3 = 11$, that is more than ten. You need exactly 10.",
+     "10": "10 is what you want to get. How many do you add to $8$ to get there?"
+    }
+   },
+   {
+    "hint": "There are 6 new cars and 2 of them already joined the 8. How many are left?",
+    "mistakes": {
+     "6": "You had $6$ at the start, but 2 already joined the 8. How many are left?",
+     "2": "We already added those 2 to $8$. How many are left of the 6?",
+     "8": "We took two away from the 6, so fewer than six are left.",
+     "14": "You jumped ahead, that is the whole answer. First say how much is left to add."
+    }
+   },
+   {
+    "hint": "You have a ten and 4 more. How many is that together?"
+   }
   ]
  },
  "t04": {

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import 'katex/dist/katex.min.css';
+import SayButton from './SayButton.astro';
 import { t, type Lang } from '../lib/site';
 import { renderMath } from '../lib/tasks/math';
 import { formatAnswer } from '../lib/tasks/check';
@@ -29,6 +30,7 @@ function inputmode(a: Answer): string {
   if (a.type === 'decimal') return a.value >= 0 ? 'decimal' : 'text';
   return 'text';
 }
+const young = /^g0[12]/.test(topic); // ещё плохо читают: условие можно послушать
 const mathHtml = (s: string) => renderMath(s);
 ---
 
@@ -45,14 +47,20 @@ const mathHtml = (s: string) => renderMath(s);
         const tx = texts[task.id];
         const steps = set === 'we-do' ? task.we_do ?? [] : [];
         const rows = [
-          ...steps.map((s, i) => ({ answer: s.answer, prompt: tx.we_do?.[i] ?? '', final: false })),
-          { answer: task.answer, prompt: '', final: true },
+          ...steps.map((s, i) => ({ answer: s.answer, prompt: tx.we_do?.[i] ?? '', help: tx.we_do_help?.[i], final: false })),
+          { answer: task.answer, prompt: '', help: undefined, final: true },
         ];
+        // последний шаг и есть ответ задачи: второй раз его не спрашиваем
+        if (steps.length && JSON.stringify(steps.at(-1)!.answer) === JSON.stringify(task.answer)) {
+          rows.pop();
+          rows.at(-1)!.final = true;
+        }
         return (
-          <article class="card rts-task" data-id={task.id} data-mistakes={JSON.stringify(task.mistakes ?? [])}>
+          <article class="card rts-task" data-say-root data-id={task.id} data-mistakes={JSON.stringify(task.mistakes ?? [])}>
             <div class="t-head">
               <span class="tag">№ {n + 1}</span>
               <span class="tag">{t(lang, 'task.level')} {task.level}</span>
+              {young && <SayButton />}
             </div>
             <div class="t-q" dir="auto" set:html={mathHtml(tx.q)} />
             {rows.map((r, i) => (
@@ -72,6 +80,12 @@ const mathHtml = (s: string) => renderMath(s);
                   <button type="button" class="btn lime t-check">{t(lang, 'task.check')}</button>
                 </div>
                 <div class="t-fb" role="status" aria-live="polite" />
+                {r.help && (
+                  <div hidden>
+                    <div class="t-step-hint" set:html={mathHtml(r.help.hint)} />
+                    {Object.entries(r.help.mistakes ?? {}).map(([v, text]) => <div class="t-step-mistake" data-v={v} set:html={mathHtml(text)} />)}
+                  </div>
+                )}
               </div>
             ))}
             <div hidden>
@@ -87,7 +101,7 @@ const mathHtml = (s: string) => renderMath(s);
             <div class="teacher-only">
               <span class="tlabel">{t(lang, 'task.answer')}</span>
               <div dir="ltr">
-                {[...steps.map((s) => s.answer), task.answer].map(formatAnswer).join('  →  ')}
+                {rows.map((r) => (lang === 'ru' && r.answer.type === 'choice' ? 'абвгд'['abcde'.indexOf(r.answer.value)] : formatAnswer(r.answer))).join('  →  ')}
               </div>
             </div>
           </article>
@@ -100,7 +114,7 @@ const mathHtml = (s: string) => renderMath(s);
 <style>
   .rts-tasks { display: grid; gap: 14px; margin: 18px 0; }
   .rts-tasks [hidden] { display: none !important; }
-  .t-head { display: flex; gap: 8px; margin-bottom: 8px; }
+  .t-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .t-q { font-size: 1.15rem; margin-bottom: 12px; }
   .t-prompt { margin: 10px 0 6px; }
   .t-line { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -117,7 +131,6 @@ const mathHtml = (s: string) => renderMath(s);
     .rts-tasks .t-row[hidden] { display: block !important; }
     .t-check, .t-fb, .t-solbtn { display: none !important; }
     .t-input { border: 0; border-bottom: 1.5px solid #000; border-radius: 0; background: none; width: 14rem; height: 2rem; padding: 0; }
-    .rts-tasks .t-row + .t-row[data-final='1'] { display: none !important; }
     .rts-task { break-inside: avoid; }
   }
 </style>

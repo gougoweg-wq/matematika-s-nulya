@@ -1,0 +1,25 @@
+---
+// «Подробнее»: всё, без чего можно решать, спрятано под кнопкой (ТЗ 5.0). <More title="Откуда это берётся">...</More>
+interface Props { title: string }
+const print = Astro.url.pathname.includes('/print/');
+---
+<details class="more" open={print}><summary>{Astro.props.title}</summary><slot /></details>
+<style is:global>
+  .more { margin: 18px 0; }
+  .more > summary { cursor: pointer; font-weight: 600; color: var(--ink); background: var(--soft); border: 1px solid var(--violet-line); border-radius: var(--radius); padding: 13px 20px; }
+  .more[open] > summary { margin-bottom: 18px; }
+  @media print { .more::details-content { content-visibility: visible; display: block; } body.print .more > summary { display: none; } }
+</style>
+<script>
+  // переход из содержания сразу раскрывает раздел
+  const open = () => {
+    const h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let e = h && h.nextElementSibling; e && !e.matches('.mdx-section'); e = e.nextElementSibling) if (e instanceof HTMLDetailsElement && e.matches('.more')) e.open = true;
+  };
+  open();
+  addEventListener('hashchange', open);
+  // закрытый <details> не печатается
+  const was = new Map<HTMLDetailsElement, boolean>();
+  addEventListener('beforeprint', () => document.querySelectorAll<HTMLDetailsElement>('.more').forEach((d) => { was.set(d, d.open); d.open = true; }));
+  addEventListener('afterprint', () => was.forEach((o, d) => { d.open = o; }));
+</script>

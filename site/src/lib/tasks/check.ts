@@ -165,6 +165,9 @@ function sameExpr(input: string, answer: string): boolean {
 
 // ---- Проверка ----
 
+/** Буква варианта: русская раскладка тоже годится (а б в г д по порядку, «с» как латинская c). */
+const letter = (s: string) => s.toLowerCase().replace(/[).]$/, '').replace(/[абвгдс]/g, (c) => 'abcdec'['абвгдс'.indexOf(c)]);
+
 function isCorrect(input: string, answer: Answer): boolean {
   const s = normalize(input);
   if (s === '') return false;
@@ -184,7 +187,7 @@ function isCorrect(input: string, answer: Answer): boolean {
       return !answer.reduced || gcd(f[0], f[1]) === 1;
     }
     case 'choice':
-      return s.toLowerCase().replace(/[).]$/, '') === answer.value.toLowerCase();
+      return letter(s) === letter(answer.value);
     case 'multi': {
       const nums = parseList(s);
       if (!nums || nums.length !== answer.values.length) return false;
@@ -203,10 +206,11 @@ function isCorrect(input: string, answer: Answer): boolean {
 
 export function checkAnswer(input: string, answer: Answer, mistakes: Mistake[] = []): CheckResult {
   if (isCorrect(input, answer)) return { ok: true };
-  const s = normalize(input);
+  const fix = answer.type === 'choice' ? letter : (x: string) => x;
+  const s = fix(normalize(input));
   const n = parseNum(s);
   for (const m of mistakes) {
-    const ms = normalize(m.answer);
+    const ms = fix(normalize(m.answer));
     const mn = parseNum(ms);
     if (s === ms || (n !== null && mn !== null && n === mn)) return { ok: false, mistakeTag: m.tag };
   }

@@ -1,0 +1,8 @@
+---
+// Озвучка для тех, кто ещё плохо читает (1–2 класс): <Listen>текст</Listen>. Голос браузера, кнопка видна, только если он есть.
+import SayButton from '../SayButton.astro';
+---
+<div class="listen" data-say-root><slot /><SayButton /></div>
+<style is:global>
+  .listen > .say { margin-bottom: 12px; }
+</style>

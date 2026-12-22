@@ -1,18 +1,20 @@
 ---
 // «Поиграй»: игры RTS по теме, ученик выбирает по интересу. Ссылка сразу открывает тему в игре.
-import { t, type Lang } from '../lib/site';
-interface Props { lang: Lang; games: { id: string; title: string; about: string; href: string; thumb: string }[] }
+import { t, url, type Lang } from '../lib/site';
+interface Props { lang: Lang; games: { id: string; title: string; about: string; href: string; thumb: string; three: boolean; warmup: boolean }[] }
 const { lang, games } = Astro.props;
 ---
 {games.length > 0 && (
   <section class="games no-print">
     <p class="kicker">{t(lang, 'games.title')}</p>
     <p class="muted">{t(lang, 'games.sub')}</p>
+    <p class="callout" data-no3d hidden>{t(lang, 'games.no3d')} <a href={url(`${lang}/trenazher/`)}>{t(lang, 'nav.trainer')}</a></p>
     <div class="game-grid">
       {games.map((g) => (
-        <a class="game card" href={g.href} target="_blank" rel="noopener">
+        <a class="game card" data-three={g.three} href={g.href} target="_blank" rel="noopener">
           <img src={g.thumb} alt="" loading="lazy" width="640" height="360" />
           <b>{g.title}</b>
+          <span class={g.warmup ? 'tag' : 'tag key'}>{t(lang, g.warmup ? 'games.warmup' : 'games.topic')}</span>
           <span class="muted">{g.about}</span>
           <span class="btn lime">{t(lang, 'games.play')} →</span>
         </a>
@@ -25,6 +27,17 @@ const { lang, games } = Astro.props;
   .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
   .game { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; padding: 12px; }
   .game img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: var(--soft); }
+  .game[hidden] { display: none; }
+  .game .tag { align-self: flex-start; }
   .game .btn { align-self: flex-start; margin-top: auto; }
   .game:hover { outline: 3px solid var(--lime); }
 </style>
+<script>
+  // нет 3D или оно только программное (будет тормозить): такие игры не предлагаем
+  const cards = document.querySelectorAll<HTMLElement>('.game[data-three="true"]');
+  const gl = () => { try { const c = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat: true }; return !!(c.getContext('webgl2', o) || c.getContext('webgl', o)); } catch { return false; } };
+  if (cards.length && !gl()) {
+    cards.forEach((c) => { c.hidden = true; });
+    document.querySelector<HTMLElement>('[data-no3d]')!.hidden = false;
+  }
+</script>

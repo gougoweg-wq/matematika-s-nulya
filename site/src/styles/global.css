@@ -77,7 +77,9 @@ html { scroll-padding-top: 76px; }
 }
 .topbar a, .topbar button { color: rgba(255,255,255,.85); font-size: 14px; text-decoration: none; }
 .topbar button { background: none; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.topbar button[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+/* видна, только когда режим педагога включён (страница /<lang>/pedagogu/) */
+.topbar #teacher-off { display: none; background: var(--lime); color: var(--ink); border-color: var(--lime); }
+html.teacher .topbar #teacher-off { display: inline-block; }
 
 /* Раздел: фиолетовая линия, тёмный квадрат с номером лаймом, таблетка «↑ содержание» */
 .section-head { border-top: 3px solid var(--violet); margin-top: 48px; padding-top: 22px; display: flex; gap: 16px; align-items: flex-start; }
@@ -132,6 +134,9 @@ table.rts tr:nth-child(even) td { background: var(--soft); }
 html.teacher .teacher-only { display: block; }
 .teacher-only { border: 2px dashed var(--violet); border-radius: var(--radius); padding: 14px 18px; margin: 18px 0; background: #fbfaff; }
 .teacher-only > .tlabel { font: 600 12px var(--font-text); letter-spacing: .15em; text-transform: uppercase; color: var(--violet); }
+
+/* школьные слова по-английски: только для программ на английском */
+html:not(.en-terms) .en-term { display: none; }
 
 .muted { color: var(--muted); }
 footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 13px; color: var(--muted); }

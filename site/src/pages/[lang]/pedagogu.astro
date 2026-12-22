@@ -1,0 +1,23 @@
+---
+// Вход в режим педагога. Страницы нет в меню: ссылку на неё даём педагогам. Сайт статический, поэтому это не защита,
+// а способ не показывать ответы детям.
+import Base from '../../layouts/Base.astro';
+import { LANGS, t, type Lang } from '../../lib/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={t(lang, 'nav.teacher')} altPath="pedagogu/" noindex>
+  <main class="wrap">
+    <h1>{t(lang, 'nav.teacher')}</h1>
+    <p>{t(lang, 'teacher.about')}</p>
+    <p class="muted">{t(lang, 'teacher.note')}</p>
+    <p><button type="button" class="btn lime" id="teacher-on">{t(lang, 'teacher.enable')}</button></p>
+  </main>
+</Base>
+<script>
+  document.getElementById('teacher-on')!.addEventListener('click', () => {
+    try { localStorage.setItem('rts-teacher', String(Date.now())); } catch (e) {}
+    document.documentElement.classList.add('teacher');
+    location.href = '../';
+  });
+</script>

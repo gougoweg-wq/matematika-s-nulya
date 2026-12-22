@@ -71,6 +71,14 @@ describe('fraction', () => {
 });
 
 describe('choice', () => {
+  it('буква с русской раскладки', () => {
+    const a: Answer = { type: 'choice', value: 'a' };
+    const wrong = [{ answer: 'b', tag: 'x' }, { answer: 'c', tag: 'y' }];
+    for (const v of ['а', 'А', 'а)', 'a', 'A.']) expect(ok(v, a)).toBe(true);
+    expect(checkAnswer('б', a, wrong)).toEqual({ ok: false, mistakeTag: 'x' });
+    expect(checkAnswer('в', a, wrong)).toEqual({ ok: false, mistakeTag: 'y' });
+    expect(checkAnswer('с', a, wrong)).toEqual({ ok: false, mistakeTag: 'y' });
+  });
   it('регистр и скобка', () => {
     const a: Answer = { type: 'choice', value: 'b' };
     expect(ok('b', a)).toBe(true);

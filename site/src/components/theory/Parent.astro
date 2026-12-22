@@ -1,0 +1,10 @@
+---
+// Короткий блок для взрослого рядом с ребёнком: <Parent>...</Parent>
+import { t, type Lang } from '../../lib/site';
+const lang = (Astro.params.lang ?? 'ru') as Lang;
+---
+<details class="card parent" open={Astro.url.pathname.includes('/print/')}><summary>{t(lang, 'parent.title')}</summary><slot /></details>
+<style>
+  .parent { margin: 18px 0; }
+  .parent summary { cursor: pointer; font-weight: 600; color: var(--violet); }
+</style>

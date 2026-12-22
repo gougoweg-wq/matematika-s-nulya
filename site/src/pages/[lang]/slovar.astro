@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { LANGS, t, type Lang } from '../../lib/site';
-import { allEntries } from '../../lib/glossary';
+import { allEntries, entry } from '../../lib/glossary';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const list = allEntries(lang);
@@ -11,7 +11,7 @@ const list = allEntries(lang);
     <h1>{t(lang, 'glossary.title')}</h1>
     <p class="muted">{t(lang, 'glossary.sub')}</p>
     <dl class="words">
-      {list.map((w) => <div class="word" id={w.id}><dt>{w.term}</dt><dd>{w.def}{w.example && <span class="ex">{w.example}</span>}</dd></div>)}
+      {list.map((w) => <div class="word" id={w.id}><dt>{w.term}</dt><dd>{w.def}{w.example && <span class="ex">{w.example}</span>}{lang !== 'en' && <span class="en-term"> {t(lang, 'en.word')}: <b lang="en">{entry(w.id, 'en').term}</b></span>}</dd></div>)}
     </dl>
   </main>
 </Base>

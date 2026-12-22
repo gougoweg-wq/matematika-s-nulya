@@ -1,0 +1,17 @@
+---
+// Слова темы так, как их говорят в английской школе. Видно, если ученик выбрал программу на английском (html.en-terms, Base.astro).
+import { entry, langOf } from '../../lib/glossary';
+import { t } from '../../lib/site';
+interface Props { ids: string }
+const lang = langOf(Astro.url);
+const list = Astro.props.ids.split(',').map((id) => ({ w: entry(id.trim(), lang).term, en: entry(id.trim(), 'en').term }));
+---
+<div class="en-term"><div class="card school-words">
+  <p><b>{t(lang, 'en.words')}</b></p>
+  <ul>{list.map((x) => <li>{x.w}: <b lang="en">{x.en}</b></li>)}</ul>
+</div></div>
+<style>
+  .school-words { margin: 18px 0; }
+  .school-words p { margin: 0 0 8px; }
+  .school-words ul { margin: 0; columns: 2 15rem; }
+</style>

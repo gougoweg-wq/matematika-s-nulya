@@ -71,5 +71,16 @@
   "nav.glossary": "Glossary",
   "games.title": "Play",
   "games.sub": "Pick a game you like: it opens right on this topic.",
-  "games.play": "Play"
+  "games.play": "Play",
+  "teacher.off": "Teacher mode: turn off",
+  "teacher.enable": "Turn on for 12 hours",
+  "teacher.about": "You will see answers to all tasks, a 50-minute lesson plan, common mistakes and ready homework, right on the topic page.",
+  "teacher.note": "Do not turn it on on a student device: the answers become visible. Use the button in the header to turn it off, or it switches off by itself after 12 hours.",
+  "parent.title": "For grown-ups: how to explain it",
+  "en.word": "In English",
+  "en.words": "These words in English lessons",
+  "say": "Listen",
+  "games.no3d": "Some 3D games will not run on this device, so here are the ones that will. For practice on this topic, go here:",
+  "games.warmup": "Warm-up for this topic",
+  "games.topic": "On this topic"
 }

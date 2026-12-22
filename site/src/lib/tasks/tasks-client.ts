@@ -23,11 +23,14 @@ function initCard(card: HTMLElement, root: HTMLElement) {
     const fb = row.querySelector<HTMLElement>('.t-fb')!;
     const final = row.dataset.final === '1';
     const answer: Answer = JSON.parse(row.dataset.answer ?? '{}');
+    const stepHint = row.querySelector('.t-step-hint')?.innerHTML;
+    const stepText = new Map([...row.querySelectorAll<HTMLElement>('.t-step-mistake')].map((e) => [`step:${e.dataset.v}`, e.innerHTML]));
+    const known: Mistake[] = [...stepText.keys()].map((tag) => ({ answer: tag.slice(5), tag }));
     let tries = 0;
 
     const run = () => {
       if (input.readOnly || !input.value.trim()) return;
-      const res = checkAnswer(input.value, answer, final ? mistakes : []);
+      const res = checkAnswer(input.value, answer, final ? [...known, ...mistakes] : known);
       if (res.ok) {
         window.dispatchEvent(new CustomEvent('rts:answer', { detail: { ok: true, el: input } }));
         input.readOnly = true;
@@ -50,7 +53,8 @@ function initCard(card: HTMLElement, root: HTMLElement) {
       window.dispatchEvent(new CustomEvent('rts:answer', { detail: { ok: false, el: input } }));
       let html = nohint ?? '';
       const tag = res.mistakeTag;
-      if (tag && mistakeText.has(tag)) html = mistakeText.get(tag)!;
+      if (tag && (stepText.has(tag) || mistakeText.has(tag))) html = stepText.get(tag) ?? mistakeText.get(tag)!;
+      else if (stepHint && (!final || tries === 1)) html = `${bad} ${stepHint}`;
       else if (final && hints.length) html = `${bad} ${hints[Math.min(tries - 1, hints.length - 1)]}`;
       fb.className = 't-fb bad';
       fb.innerHTML = html;

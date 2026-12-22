@@ -185,7 +185,7 @@
   "example": "In 8 + □ = 13 the box is the missing addend. It is 5."
  },
  "perekhod": {
-  "term": "crossing ten (bridging ten)",
+  "term": "crossing ten (bridging through ten)",
   "def": "This is when counting takes you past the number 10. Picture a staircase: you walk up the steps and go past step number 10.",
   "example": "8 + 5: start at 8, go past 10 and arrive at 13. That is crossing ten. But 8 + 1 = 9 is not: we did not reach 10."
  },
@@ -231,8 +231,8 @@
  },
  "bolshe-menshe": {
   "term": "more and fewer",
-  "def": "More means there are lots. Fewer means there are not many. Of 9 and 4, the number 9 is bigger and 4 is smaller.",
-  "example": "There were 5 sweets, now there are 8: there are more. There were 8, now 5: there are fewer."
+  "def": "This is how we compare two groups. Make pairs: one object from each group. The group with extras has more. The other group has fewer.",
+  "example": "Ann has 5 sweets and Pete has 8. That makes 5 pairs, and Pete has 3 left over. Pete has more, Ann has fewer."
  },
  "sleva-napravo": {
   "term": "left to right",

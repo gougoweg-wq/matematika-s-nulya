@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { t, url, dir, LANGS, type Lang } from '../lib/site';
 
-interface Props { lang: Lang; title: string; description?: string; print?: boolean; altPath?: string }
-const { lang, title, description, print = false, altPath } = Astro.props;
+interface Props { lang: Lang; title: string; description?: string; print?: boolean; altPath?: string; noindex?: boolean }
+const { lang, title, description, print = false, altPath, noindex = false } = Astro.props;
 // altPath: путь страницы без префикса языка, для переключателя языков
 const other = LANGS.filter((l) => l !== lang);
 ---
@@ -14,9 +14,16 @@ const other = LANGS.filter((l) => l !== lang);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `RTS — ${t(lang, 'site')} · ${title}` : `RTS — ${t(lang, 'site')}`}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <script is:inline>
-      try { if (localStorage.getItem('rts-teacher') === '1') document.documentElement.classList.add('teacher'); } catch (e) {}
+      try {
+        const root = document.documentElement, on = Number(localStorage.getItem('rts-teacher'));
+        // режим педагога: включается на странице /<lang>/pedagogu/, сам гаснет через 12 часов
+        if (on && Date.now() - on < 12 * 36e5) root.classList.add('teacher');
+        // программа на английском: рядом с терминами показываем школьные слова
+        if (/"system":"(uk|cambridge|us|ib)"/.test(localStorage.getItem('rts-step') || '')) root.classList.add('en-terms');
+      } catch (e) {}
     </script>
   </head>
   <body class={print ? 'print' : ''}>
@@ -27,7 +34,7 @@ const other = LANGS.filter((l) => l !== lang);
           <a href={url(`${lang}/trenazher/`)}>{t(lang, 'nav.trainer')}</a>
           <a href={url(`${lang}/slovar/`)}>{t(lang, 'nav.glossary')}</a>
           <a href={url(`${lang}/poisk/`)}>{t(lang, 'nav.search')}</a>
-          <button type="button" id="teacher-toggle" aria-pressed="false">{t(lang, 'nav.teacher')}</button>
+          <button type="button" id="teacher-off">{t(lang, 'teacher.off')} ✕</button>
           {altPath !== undefined && other.map((l) => <a href={url(`${l}/${altPath}`)} hreflang={l} lang={l}>{l.toUpperCase()}</a>)}
         </div>
       </header>
@@ -37,17 +44,10 @@ const other = LANGS.filter((l) => l !== lang);
       <footer class="site"><div class="wrap">{t(lang, 'footer')} · {t(lang, 'author')} · {t(lang, 'school')}</div></footer>
     )}
     <script>
-      const btn = document.getElementById('teacher-toggle');
-      if (btn) {
-        const root = document.documentElement;
-        const sync = () => btn.setAttribute('aria-pressed', String(root.classList.contains('teacher')));
-        sync();
-        btn.addEventListener('click', () => {
-          root.classList.toggle('teacher');
-          try { localStorage.setItem('rts-teacher', root.classList.contains('teacher') ? '1' : '0'); } catch (e) {}
-          sync();
-        });
-      }
+      document.getElementById('teacher-off')?.addEventListener('click', () => {
+        document.documentElement.classList.remove('teacher');
+        try { localStorage.removeItem('rts-teacher'); } catch (e) {}
+      });
     </script>
   </body>
 </html>

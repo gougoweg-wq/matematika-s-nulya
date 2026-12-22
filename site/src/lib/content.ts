@@ -35,6 +35,8 @@ export function gamesFor(x: Topic, lang: Lang) {
       id,
       title: g.title[lang] ?? g.title.ru,
       about: g.about[lang] ?? g.about.ru,
+      three: !!g.three, // нужна 3D-графика (WebGL)
+      warmup: !!g.warmup, // тренирует то, что нужно до темы
       href: `${catalog.base}${id}/?topic=${encodeURIComponent(topic)}&lang=${lang}`,
       thumb: `${catalog.base}${id}/${lang === 'ru' ? 'thumb.webp' : 'thumb-en.webp'}`,
     };

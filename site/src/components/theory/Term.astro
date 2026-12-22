@@ -1,12 +1,13 @@
 ---
 // Термин в тексте: <Term id="desyatok">десятка</Term>. Нажал или навёл: всплывает объяснение.
 import { entry, langOf } from '../../lib/glossary';
-import { url } from '../../lib/site';
+import { t, url } from '../../lib/site';
 interface Props { id: string }
 const lang = langOf(Astro.url);
 const e = entry(Astro.props.id, lang);
+const en = lang === 'en' ? null : entry(Astro.props.id, 'en').term;
 ---
-<span class="term" tabindex="0"><slot /><span class="term-pop" role="tooltip"><b>{e.term}</b> {e.def}{e.example && <em> {e.example}</em>} <a href={url(`${lang}/slovar/#${Astro.props.id}`)}>→</a></span></span>
+<span class="term" tabindex="0"><slot /><span class="term-pop" role="tooltip"><b>{e.term}</b> {e.def}{e.example && <em> {e.example}</em>}{en && <span class="en-term"> {t(lang, 'en.word')}: <b lang="en">{en}</b>.</span>} <a href={url(`${lang}/slovar/#${Astro.props.id}`)}>→</a></span></span>
 <script>
   // Подсказка не должна вылезать за край экрана (телефон).
   const fit = (el: Element) => {

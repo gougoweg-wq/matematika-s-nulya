@@ -1,6 +1,10 @@
 ## In 30 seconds
 
+<Listen>
+
 You can already <Term id="pribavit">add</Term> within ten. But how do you work out $9 + 4$ when the answer is bigger than 10? First make exactly 10, then add what is left. Watch 1 counter hop from the 4 over to the 9: you get a <Term id="desyatok">ten</Term> and 3 more.
+
+</Listen>
 
 <MakeTen lang="en" a={9} b={4} />
 
@@ -11,7 +15,53 @@ Subtraction is the same, going down: $13 - 4 = 13 - 3 - 1 = 10 - 1 = 9$.
 
 </Callout>
 
+Now subtraction. First take away 3 to reach ten, then take away 1 more.
+
+<MakeTen lang="en" a={13} b={4} op="-" />
+
+<Parent>
+
+All you need is 5 to 10 minutes and some buttons.
+
+1. Draw a frame with 10 squares. Put 9 buttons in it and 4 more beside it.
+2. Ask: "How many more to fill the frame?" Let your child move the button.
+3. Say it together: "We had 9 and 4. Now we have 10 and 3. That is 13."
+4. A mistake? Do not give the answer. Ask: "Is the frame full? How many are beside it?"
+
+If your child does not remember the pairs that make 10 (9 and 1, 8 and 2, 7 and 3), start there: the warm-up games are below.
+
+</Parent>
+
+## Let us solve together
+
+I ask, you answer step by step. Made a mistake? That is fine, mistakes teach us.
+
+<Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="we-do" />
+
+Here you can pick your own numbers.
+
+<MakeTen lang="en" interactive />
+
+## Now on your own
+
+You can use buttons and the box. Hints appear after a wrong answer.
+
+<Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="you-do" />
+
+### Check yourself
+
+<Hinge q="9 + 6 = ?" options={[
+  { text: '14', why: 'Off by one. Step by step: 9 + 1 = 10, 5 are left, 10 + 5 = 15.' },
+  { text: '15', ok: true, why: 'Correct: 9 + 1 = 10, 5 are left of the 6, and 10 + 5 = 15.' },
+  { text: '16', why: 'You added the whole 6, but 1 of it already went into the ten. 5 are left.' },
+  { text: '10', why: 'Ten is a stop on the way. You still need to add 5.' }
+]} />
+
 ## In detail
+
+Skip this if it all makes sense. If something is unclear, open it: every step has a picture.
+
+<More title="Where it comes from: tens, objects, the rule, examples, mistakes">
 
 ### Why do you need this?
 
@@ -177,22 +227,6 @@ Draw a line and stop at ten: $9 + 6$ is a hop of 1 to ten and a hop of 5 to 15.
 
 </Methods>
 
-### Let us solve together
-
-I ask, you answer step by step. Made a mistake? That is fine, mistakes teach us.
-
-<Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="we-do" />
-
-Here you can pick your own numbers.
-
-<MakeTen lang="en" interactive />
-
-### Now on your own
-
-You can use buttons and the box. Hints appear after a wrong answer.
-
-<Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="you-do" />
-
 ### Where people often slip
 
 Lots of people slip here, and that is normal.
@@ -203,16 +237,11 @@ Lots of people slip here, and that is normal.
 
 <Mistake wrong="13 − 5 = 13 − 3 + 2 = 12" why="In addition we added the leftover, and the habit stuck." right="We are taking away, so the leftover 2 is taken away too: 10 − 2 = 8." />
 
-### Check yourself
-
-<Hinge q="9 + 6 = ?" options={[
-  { text: '14', why: 'Off by one. Step by step: 9 + 1 = 10, 5 are left, 10 + 5 = 15.' },
-  { text: '15', ok: true, why: 'Correct: 9 + 1 = 10, 5 are left of the 6, and 10 + 5 = 15.' },
-  { text: '16', why: 'You added the whole 6, but 1 of it already went into the ten. 5 are left.' },
-  { text: '10', why: 'Ten is a stop on the way. You still need to add 5.' }
-]} />
+</More>
 
 ## Going deeper
+
+<More title="Why it works, plus a star challenge">
 
 - **Why it works.** 5 buttons in two piles are still 5: $8 + 5 = 8 + (2 + 3) = (8 + 2) + 3 = 10 + 3$. And $10 + 3$ is easy because 13 is "a ten and three".
 - **Next.** In Year 2 or Grade 2 the same idea gives $38 + 5 = 38 + 2 + 3 = 40 + 3$, with a <Term id="krugloe-chislo">round number</Term> instead of ten.
@@ -232,10 +261,16 @@ Answers. 1) Smallest 11 (for example $2 + 9$), biggest 18 ($9 + 9$). 2) Two ways
 
 </Teacher>
 
+</More>
+
 ## Task bank
+
+<More title="28 tasks and a trainer">
 
 Start with level 1. If it feels easy, go to the next one. Stuck? Go back to the examples above.
 
 <Tasks lang="en" topic="g01-ari-0150-perehod-cherez-desyatok" set="bank" />
 
 <Trainer lang="en" gen="add-sub-bridge-10" />
+
+</More>
